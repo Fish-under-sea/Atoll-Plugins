@@ -4,7 +4,7 @@ import sys
 import time
 import urllib.request
 
-DST = r"D:\Fish-code\DSH-NEXT\插件\插件创作\.work\magpie-build\tools\go1.26.8.windows-amd64.zip"
+DST = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".work", "magpie-build", "tools", "go1.26.8.windows-amd64.zip"))
 SIZE = 74957586
 SOURCES = [
     "https://mirrors.ustc.edu.cn/golang/go1.26.8.windows-amd64.zip",
@@ -27,7 +27,7 @@ while have() < SIZE and time.time() < deadline:
             break
         offset = have()
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "magpie-build/1.0", "Range": "bytes=%d-" % offset})
+            req = urllib.request.Request(url, headers={"User-Agent": "atoll-magpie-build/1.0", "Range": "bytes=%d-" % offset})
             with urllib.request.urlopen(req, timeout=60) as r, open(DST, "ab") as f:
                 while True:
                     chunk = r.read(1 << 20)

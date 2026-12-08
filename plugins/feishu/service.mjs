@@ -57,7 +57,7 @@ export function createNotifier({context,fetch:request=globalThis.fetch,clock=Dat
    }catch{result={ok:false,code:'NETWORK'}}
    last={...result,at:clock()};return last;
  }
- async function test(){return post('FISH Dock 飞书测试通知：连接与签名验证。')}
+ async function test(){return post('Atoll 飞书测试通知：连接与签名验证。')}
  async function event(row){
    const settings=await config();if(row?.type!=='agent.alert'||!settings.enabled||!['waiting','done','error'].includes(row.mood)||!settings[row.mood])return {skipped:'filtered'};
    const now=clock(),key=JSON.stringify([row.mood,row.session,row.workspace,row.repo,row.project]);
@@ -67,7 +67,7 @@ export function createNotifier({context,fetch:request=globalThis.fetch,clock=Dat
    if(times.length>=20)return {skipped:'rate-limit'};
    times.push(now);sent.set(key,now);
    const status={waiting:'需要确认',done:'已完成',error:'发生错误'}[row.mood];
-   return post(`FISH Dock · ${status}\n仓库：${safe(row.repo||row.project)}\n工作区：${safe(row.workspace)}\n会话：${safe(row.session)}\n时间：${new Date(now).toISOString()}`);
+   return post(`Atoll · ${status}\n仓库：${safe(row.repo||row.project)}\n工作区：${safe(row.workspace)}\n会话：${safe(row.session)}\n时间：${new Date(now).toISOString()}`);
  }
  return {save,view,test,event,layout};
 }

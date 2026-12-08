@@ -100,7 +100,7 @@ export async function prepareKnowledgeVault({data,sourceVault=defaultSourceVault
  }finally{await fs.rm(staging,{recursive:true,force:true})}
 }
 
-export const obsidianPluginId='fish-magpie-memory';
+export const obsidianPluginId='atoll-magpie-memory';
 export const obsidianResources=['manifest.json','main.js','styles.css','rules.js'];
 // Owned release files only: never touch data.json, notes or other plugins.
 export async function deployObsidianPlugin(root,{resources=new URL('./obsidian-plugin/',import.meta.url)}={}){

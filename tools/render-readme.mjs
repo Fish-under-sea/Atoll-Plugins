@@ -15,7 +15,7 @@ const outputPrefix = 'config-'
 const versionInfo = (() => {
   try {
     const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog/stable.json'), 'utf8'))
-    const rows = (catalog.plugins || []).filter(row => row.id !== 'fish.ofm')
+    const rows = catalog.plugins || []
     if (!rows.length) return null
     const parse = v => v.split('.').map(n => Number(n) || 0)
     const cmp = (a, b) => { const A = parse(a), B = parse(b); for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] - B[i] } return 0 }
@@ -23,15 +23,15 @@ const versionInfo = (() => {
     const pick = id => (rows.find(r => r.id === id) || {}).version || ''
     return {
       version,
-      zh: `C ${pick('fish.clash')} · M ${pick('fish.magpie')} · 飞 ${pick('fish.feishu')}`,
-      en: `C ${pick('fish.clash')} · M ${pick('fish.magpie')} · F ${pick('fish.feishu')}`
+      zh: `C ${pick('atoll.clash')} · M ${pick('atoll.magpie')} · 飞 ${pick('atoll.feishu')}`,
+      en: `C ${pick('atoll.clash')} · M ${pick('atoll.magpie')} · F ${pick('atoll.feishu')}`
     }
   } catch { return null }
 })()
 if (!versionInfo) throw Error('无法从 catalog/stable.json 确定插件版本')
 const catalogVersion = versionInfo.version
 const edge = process.env.EDGE_BINARY || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'fish-readme-'))
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'atoll-readme-'))
 const browser = spawn(edge, ['--headless=new','--disable-gpu','--disable-gpu-sandbox','--disable-features=CalculateNativeWinOcclusion','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'], { stdio:'ignore' })
 const pause = () => new Promise(resolve => setTimeout(resolve, 80))
 async function until(check) { const end=Date.now()+25000; while(Date.now()<end) { const value=await check(); if(value)return value; if(browser.exitCode!==null)throw Error(`Edge exited ${browser.exitCode}`); await pause() } throw Error('浏览器就绪超时') }
@@ -69,7 +69,7 @@ try {
     }
   }
   assert.deepEqual(errors,[])
-  fs.writeFileSync(path.join(assets,'header-metadata.json'),JSON.stringify({format:'fish-dock/readme-assets',renderedWith:'Microsoft Edge CDP',assets:results},null,2)+'\n')
+  fs.writeFileSync(path.join(assets,'header-metadata.json'),JSON.stringify({format:'atoll/readme-assets',renderedWith:'Microsoft Edge CDP',assets:results},null,2)+'\n')
   console.log(JSON.stringify({images:results.length,imageLoad:true,pixelFont:true,titleOverflow:false,consoleErrors:0}))
   await call('Browser.close')
 } finally {

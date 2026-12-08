@@ -7,8 +7,8 @@
 
 | 项 | 值 |
 | --- | --- |
-| 本仓路径 | `D:\Fish-code\AGY\FISH-DOCK-Plugins` |
-| 宿主 SDK | 从 `Fish-under-sea/FISH-Dock` `main` 拉取 `sdk/{browser/bridge.js,node/plugin.mjs}` 暂存于本仓 `.work\`（如 `.work\sdk-2.5.0`），发版前核对与宿主最新钩子同步 |
+| 本仓路径 | `D:\Fish-code\FISH-DOCK-Plugins`（GitHub 远端 `Fish-under-sea/Atoll-Plugins`） |
+| 宿主 SDK | 从 `Fish-under-sea/Atoll` `main` 拉取 `sdk/{browser/bridge.js,node/plugin.mjs}` 暂存于本仓 `.work\`（如 `.work\sdk-3.0.0`），发版前核对与宿主最新钩子同步 |
 
 ## 二、本仓工具链
 
@@ -18,7 +18,7 @@
 | Node（常规 / 测试） | `C:\Program Files\nodejs\node.exe`（`v24.14.0`） | 默认 PATH 入口 |
 | Node（发 npm 专用） | `D:\Fish-code\工具\可复用工具集\Node22`（`v22.23.4` / `npm 10.9.9`） | 发 npm 前置入 `PATH` 最前 |
 | Go（Magpie 自编译） | `D:\Fish-code\工具\可复用工具集\Go`（`go1.26.8 windows/amd64`） | 对齐上游 `yetone/magpie` |
-| mihomo（Clash 内核） | `D:\Fish-code\工具\可复用工具集\mihomo\v1.19.34\mihomo.exe` | Clash 2.5.0 随包内核 |
+| mihomo（Clash 内核） | `D:\Fish-code\工具\可复用工具集\mihomo\v1.19.34\mihomo.exe` | Clash 3.0.0 随包内核 |
 | Edge + Playwright | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` + `D:\Fish-code\工具\可复用工具集\magpie-browser-1.64.1\node_modules\playwright-core` | 浏览器回归与 `tools/render-readme.mjs` 渲染 |
 | Git / GitHub CLI | `git 2.52.0`、`gh 2.89.0` | `C:\Program Files\Git\cmd\git.exe`、`C:\Program Files\GitHub CLI\gh.exe` |
 | 7-Zip | `C:\Program Files\7-Zip\7z.exe` | 归档完整性校验 |
@@ -50,5 +50,5 @@
 
 ## 六、最近一次核对
 
-- 日期：2026-11-22
+- 日期：2026-12-08
 - 核对人：Fish

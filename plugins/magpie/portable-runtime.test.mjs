@@ -6,7 +6,7 @@ import path from 'node:path';
 import {preparePortableRuntime} from './portable-runtime.mjs';
 
 test('便携启动复制独立服务并迁移旧资料，重复启动保留新资料且不改发行资源',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'fish-magpie-portable-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'atoll-magpie-portable-'));
  const source=path.join(root,'package','magpie.exe'),credentials=path.join(root,'plugin','credentials');
  await fs.mkdir(path.dirname(source),{recursive:true});await fs.writeFile(source,'binary-v1');
  const old=path.join(credentials,'magpie');await fs.mkdir(old,{recursive:true});
@@ -32,7 +32,7 @@ test('便携启动复制独立服务并迁移旧资料，重复启动保留新�
 });
 
 test('成功准备后清掉过期副本与过期复制残留：目录只剩当前副本',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),['magpie','prune'].join('-')));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),['magpie','prune'].join('-')));
  const source=path.join(root,'package','magpie.exe'),credentials=path.join(root,'plugin','credentials');
  await fs.mkdir(path.dirname(source),{recursive:true});await fs.writeFile(source,'binary-v1');
  const first=await preparePortableRuntime(source,credentials);
@@ -67,7 +67,7 @@ test('成功准备后清掉过期副本与过期复制残留：目录只剩当�
 // #46：旧版自更新留下的 magpie.exe / magpie.exe.new / magpie.before-*.exe 不算
 // 便携副本，留着永不再用。宽限期一过就清；宽限期内的（可能还有旧客户端在跑）不动。
 test('旧名自更新副本宽限期后清掉，宽限期内不动',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),['magpie','legacy'].join('-')));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),['magpie','legacy'].join('-')));
  const source=path.join(root,'package','magpie.exe'),credentials=path.join(root,'plugin','credentials');
  await fs.mkdir(path.dirname(source),{recursive:true});await fs.writeFile(source,'binary-v1');
  const first=await preparePortableRuntime(source,credentials);

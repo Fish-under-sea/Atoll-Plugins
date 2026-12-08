@@ -28,14 +28,14 @@ function render(row) {
  if (!running) opened = '';
  if (running && opened !== row.url) {
   opened = row.url;
-  void FishDock.call('gateway.open').catch(error => { opened = ''; $('error').textContent = error.message; });
+  void Atoll.call('gateway.open').catch(error => { opened = ''; $('error').textContent = error.message; });
  }
 }
 async function run(method, params = {}) {
  if (busy) return;
  busy = true;
  if (last) render(last);
- try { const row = await FishDock.call(method, params); busy = false; if (method === 'gateway.save') dirty = false; if (method !== 'gateway.open') render(row); }
+ try { const row = await Atoll.call(method, params); busy = false; if (method === 'gateway.save') dirty = false; if (method !== 'gateway.open') render(row); }
  catch (error) { busy = false; if (last) render(last); $('error').textContent = error.message; }
  finally { busy = false; if (last) { $('refresh').disabled = false; } }
 }
@@ -54,7 +54,7 @@ async function knowledgeView(){
  if(!$('knowledge'))return;
  const request=++knowledgeRequest;
  try{
-  const value=await FishDock.call('knowledge.view');
+  const value=await Atoll.call('knowledge.view');
   if(request!==knowledgeRequest)return;
   $('knowledge-show').hidden=false;
   showKnowledge(knowledgeChoice==='open'||(knowledgeChoice!=='closed'&&!value.dismissed));
@@ -83,7 +83,7 @@ if($('knowledge')){
   $('knowledge-dismiss').disabled=true;$('knowledge-dismiss').textContent='正在关闭…';
   $('knowledge-show').disabled=true;$('knowledge-show').title='正在保存关闭设置';
   $('settings').focus();
-  try{await FishDock.call('knowledge.dismiss')}
+  try{await Atoll.call('knowledge.dismiss')}
   catch(error){
    ++knowledgeRequest;knowledgeChoice='open';showKnowledge(true);
    $('knowledge-error').textContent=error.message;
@@ -92,18 +92,18 @@ if($('knowledge')){
    $('knowledge-show').disabled=false;$('knowledge-show').title='';
   }
  };
- $('knowledge-open').onclick=async()=>{try{await FishDock.call('knowledge.open');$('knowledge-status').textContent='已请求打开新库；若插件未加载，请在 Obsidian 社区插件中允许并重载 Magpie 共享记忆'}catch(error){$('knowledge-error').textContent=error.message}};
+ $('knowledge-open').onclick=async()=>{try{await Atoll.call('knowledge.open');$('knowledge-status').textContent='已请求打开新库；若插件未加载，请在 Obsidian 社区插件中允许并重载 Magpie 共享记忆'}catch(error){$('knowledge-error').textContent=error.message}};
  void knowledgeView();
 }
-// 转发宿主 Dock 主题给支持 gateway.theme 的插件（供跨源服务页面如 Magpie 实现「跟随」），旧插件静默忽略。
+// 转发宿主 Atoll 主题给支持 gateway.theme 的插件（供跨源服务页面如 Magpie 实现「跟随」），旧插件静默忽略。
 let lastDockThemeSig = '';
-if (typeof FishDock?.theme?.onChange === 'function') {
- FishDock.theme.onChange(theme => {
+if (typeof Atoll?.theme?.onChange === 'function') {
+ Atoll.theme.onChange(theme => {
   let sig = '';
   try { sig = JSON.stringify(theme); } catch { return; }
   if (!sig || sig === lastDockThemeSig) return;
   lastDockThemeSig = sig;
-  void FishDock.call('gateway.theme', theme).catch(() => {});
+  void Atoll.call('gateway.theme', theme).catch(() => {});
  });
 }
 void run('gateway.view');

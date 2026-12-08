@@ -6,12 +6,12 @@ import {obsidianResources} from '../plugins/magpie/knowledge-vault.mjs';
 const repository=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 // 发行与开发暂存共用当前插件清单，不注册退役插件。
-// autostart 是 #22 的清单行为钩子：宿主只在「随 Dock 启动」这一次传
-// FISH_PLUGIN_AUTOSTART=1；没有本机服务的插件写 false，卡面显示「无需自启动」。
+// autostart 是 #22 的清单行为钩子：宿主只在「随 Atoll 启动」这一次传
+// ATOLL_PLUGIN_AUTOSTART=1；没有本机服务的插件写 false，卡面显示「无需自启动」。
 export const definitions=[
- {key:'feishu',name:'飞书通知',directory:'.fishplugin-feishu',capabilities:['storage','events','network'],autostart:false},
- {key:'clash',name:'Clash 代理',directory:'.fishplugin-clash',capabilities:['storage','network','services','system-proxy'],autostart:true},
- {key:'magpie',name:'Magpie 网关',directory:'.fishplugin-magpie',capabilities:['storage','network','services','dialogs'],autostart:true},
+ {key:'feishu',name:'飞书通知',directory:'.atoll-plugin-feishu',capabilities:['storage','events','network'],autostart:false},
+ {key:'clash',name:'Clash 代理',directory:'.atoll-plugin-clash',capabilities:['storage','network','services','system-proxy'],autostart:true},
+ {key:'magpie',name:'Magpie 网关',directory:'.atoll-plugin-magpie',capabilities:['storage','network','services','dialogs'],autostart:true},
 ];
 // 身份表：作者是数组，不再有 maintainer。
 // build-release 与 catalog/stable.json 都从这里取，避免两处各写一份。
@@ -23,7 +23,7 @@ export const identity={
 // 仅产生供开发加载的目录，不制作 ZIP、不更新线上目录、不携带用户数据。
 export function stage({out,sdk,magpie,mihomo,only,include}={}){
  if(!path.isAbsolute(out)||fs.existsSync(out))throw Error('请使用新的绝对输出目录');
- if(!sdk||!path.isAbsolute(sdk))throw Error('请明确指定 Dock SDK 目录');
+ if(!sdk||!path.isAbsolute(sdk))throw Error('请明确指定 Atoll SDK 目录');
  const copy=(source,target)=>{if(!fs.lstatSync(source).isFile())throw Error('源资源不是普通文件');fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(source,target)};
  // 页面插件是整棵目录（package.json + page/），不是单文件，逐层复制，链接一律拒绝。
  const copyDir=(source,target)=>{fs.mkdirSync(target,{recursive:true});for(const item of fs.readdirSync(source,{withFileTypes:true})){const s=path.join(source,item.name),t=path.join(target,item.name);if(item.isDirectory())copyDir(s,t);else if(item.isFile()){if(item.name.endsWith('.cs')||item.name.includes('.test.'))continue;fs.copyFileSync(s,t)}else throw Error('源资源不是普通文件');}};
@@ -41,7 +41,7 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
    // 且含链接），不进包，否则 copyDir 会撞上非普通文件而中止。
    if(key==='magpie'&&item.name==='obsidian-plugin'&&item.isDirectory()){
     // Desktop Obsidian release files only. No npm dependencies, pairing data,
-    // dev fixtures or user vaults may hitch a ride in the Dock archive.
+    // dev fixtures or user vaults may hitch a ride in the Atoll archive.
     for(const name of obsidianResources)copy(path.join(source,name),path.join(target,name));
    }else if(item.isDirectory()&&!item.name.startsWith('.'))copyDir(source,target);
    else if(item.isFile()&&!item.name.includes('.test.')&&item.name!=='stage.mjs'&&!item.name.endsWith('.cs'))copy(source,target);
@@ -55,11 +55,11 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
   let executable=null;
   if(key==='magpie'&&magpie){copy(magpie,path.join(root,'service','magpie.exe'));executable='service/magpie.exe';}
   if(key==='clash'&&mihomo){copy(mihomo,path.join(root,'service','mihomo.exe'));executable='service/mihomo.exe';}
-  fs.writeFileSync(path.join(root,'README.md'),`# ${name}\n\n版本：2.0.0；宿主 API：1；开发预览。\n\n数据由宿主解析的 .fish-dock/${directory} 管理，按 credentials、roster、keys、config、exports、backups、tmp 分类。停用和卸载保留资料。\n\n服务按需启动，首次配置由用户确认。此目录尚未发布，不代表线上商店已提供下载。\n`);
+  fs.writeFileSync(path.join(root,'README.md'),`# ${name}\n\n版本：3.0.0；宿主 API：1；开发预览。\n\n数据由宿主解析的 .atoll/${directory} 管理，按 credentials、roster、keys、config、exports、backups、tmp 分类。停用和卸载保留资料。\n\n服务按需启动，首次配置由用户确认。此目录尚未发布，不代表线上商店已提供下载。\n`);
   const files={};
   function walk(relative=''){for(const entry of fs.readdirSync(path.join(root,relative),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const file=relative?`${relative}/${entry.name}`:entry.name;if(entry.isDirectory())walk(file);else if(entry.isFile())files[file]=hash(fs.readFileSync(path.join(root,file)));else throw Error('资源树包含链接');}}
   walk();
-  const manifest={schema:1,id:`fish.${key}`,name,version:'1.0.0',hostApi:1,platforms:['windows-x86_64'],storage:{directory,dataSchema:1},behaviors:{autostart:definition.autostart===true},backend:{runtime:'node',entry:`plugins/${key}/backend.mjs`},capabilities,pages:[{id:'main',title:name,entry:key==='magpie'?'shared/gateway-page.html':`plugins/${key}/page.html`}],files};
+  const manifest={schema:1,id:`atoll.${key}`,name,version:'3.0.0',hostApi:1,platforms:['windows-x86_64'],storage:{directory,dataSchema:1},behaviors:{autostart:definition.autostart===true},backend:{runtime:'node',entry:`plugins/${key}/backend.mjs`},capabilities,pages:[{id:'main',title:name,entry:key==='magpie'?'shared/gateway-page.html':`plugins/${key}/page.html`}],files};
   const bytes=Buffer.from(JSON.stringify(manifest,null,2)+'\n');fs.writeFileSync(path.join(root,'plugin.json'),bytes);
   resources.push({id:manifest.id,directory:key,sha256:hash(bytes),executable});
  }
@@ -68,5 +68,5 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args={};for(let index=2;index<process.argv.length;index+=2){const key=process.argv[index];if(!['--out','--sdk','--magpie','--mihomo'].includes(key)||!process.argv[index+1])throw Error('参数为 --out、--sdk 以及可选的 --magpie、--mihomo');args[key.slice(2)]=path.resolve(process.argv[index+1]);}
- console.log(JSON.stringify(stage(args).map(row=>({id:row.id,ready:!!row.executable||row.id==='fish.feishu'})),null,2));
+ console.log(JSON.stringify(stage(args).map(row=>({id:row.id,ready:!!row.executable||row.id==='atoll.feishu'})),null,2));
 }

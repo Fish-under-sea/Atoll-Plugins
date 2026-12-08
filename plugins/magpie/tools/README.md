@@ -110,7 +110,7 @@ pwsh -File tools\follow-upstream.ps1 -Patch patches\magpie-v0.1.2799+fish.16.pat
 #    解析图标路径，指向别处会报 "open ...\icon-256.png: cannot find the file"。
 pwsh -File tools\build-magpie.ps1 `
   -UpstreamRoot <构建根>\magpie-<tag> `
-  -ProductName 'magpie fish' `
+  -ProductName 'magpie atoll' `
   -WinresJson <构建根>\magpie-<tag>\build\windows\fish-winres.json `
   -Out dist\magpie-windows-amd64.exe
 ```
@@ -129,8 +129,8 @@ node tools/stage-development.mjs --out <临时目录> --sdk <Dock SDK> --magpie 
 |---|---|
 | `magpie version` | `magpie <基线 tag>+fish.<n>`（例：`v0.1.2799+fish.16`） |
 | FileVersion | `<基线去掉 v 的前三段>.<n>`（例：`0.1.2799.16`，四段数字，Windows 资源要求） |
-| ProductName | `magpie fish` |
-| FileDescription | `magpie fish (FISH Dock build)` |
+| ProductName | `magpie atoll` |
+| FileDescription | `magpie atoll (Atoll build)` |
 | manifest identity | `ai.usemagpie.magpie.fish` |
 
 这样用户装的是官方版还是我们的构建，一眼能分。

@@ -30,7 +30,7 @@ const SOURCE=`$ErrorActionPreference='Stop'
 $r=ConvertFrom-Json ([Console]::In.ReadToEnd())
 function Reply($o){$o|ConvertTo-Json -Compress}
 $sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$name="FISH Dock clash watchdog-$sid"
+$name="AtollClashProxyWatchdog-$sid"
 try{
  if($r.action -eq 'stop'){
   Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue | Out-Null
@@ -107,7 +107,7 @@ async function resolveTaskName(run=runExecFile){
   if(run===runExecFile&&cachedTaskName)return cachedTaskName;
   const r=await run('whoami',['/user','/fo','csv','/nh']);
   const m=/S-1-[0-9-]+/.exec(String(r?.stdout??''));
-  if(m){const name=`FISH Dock clash watchdog-${m[0]}`;if(run===runExecFile)cachedTaskName=name;return name}
+  if(m){const name=`AtollClashProxyWatchdog-${m[0]}`;if(run===runExecFile)cachedTaskName=name;return name}
   return '';
 }
 

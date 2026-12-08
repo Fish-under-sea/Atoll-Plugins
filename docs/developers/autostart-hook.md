@@ -6,14 +6,14 @@
 
 | 方向 | 载体 | 含义 |
 | --- | --- | --- |
-| 插件 → 宿主 | 清单里的 `behaviors.autostart` | 这颗按钮要不要出现在 Dock 插件卡上，以及出现时的两种文案 |
-| 宿主 → 插件 | 环境变量 `FISH_PLUGIN_AUTOSTART=1` | **仅"随 Dock 启动"这一次**为 `1`；其余所有启动路径都不传 |
+| 插件 → 宿主 | 清单里的 `behaviors.autostart` | 这颗按钮要不要出现在 Atoll 插件卡上，以及出现时的两种文案 |
+| 宿主 → 插件 | 环境变量 `ATOLL_PLUGIN_AUTOSTART=1` | **仅"随 Atoll 启动"这一次**为 `1`；其余所有启动路径都不传 |
 
 ## 2. 清单值与卡面
 
 | `behaviors.autostart` | 卡面表现 | 会不会传 `=1` |
 | --- | --- | --- |
-| `true` | 「随 Dock 启动 / 已关闭」两态胶囊 | 打开的那一次启动传 `1` |
+| `true` | 「随 Atoll 启动 / 已关闭」两态胶囊 | 打开的那一次启动传 `1` |
 | `false` | 灰色小字「无需自启动」，不占按钮语义 | 永不传 |
 
 - 有本机服务的插件（Clash、Magpie）写 `true`；
@@ -22,7 +22,7 @@
 
 ## 3. 语义边界（最容易写错的地方）
 
-`FISH_PLUGIN_AUTOSTART=1` 只代表一件事：**这一次是用户"随 Dock 启动"带起来的**。下列路径一律**不传**：
+`ATOLL_PLUGIN_AUTOSTART=1` 只代表一件事：**这一次是用户"随 Atoll 启动"带起来的**。下列路径一律**不传**：
 
 - 首次安装；
 - 用户在插件卡上点「启用」；
@@ -36,8 +36,8 @@
 activate:async context=>{
   service=createGateway({context,runtime:createRuntime(context),kind:'acme'});
   await service.load();
-  // 只有「随 Dock 启动」这一次把本机服务拉起来；其余路径等服务被用户点到。
-  if(process.env.FISH_PLUGIN_AUTOSTART==='1'&&service.view().state==='stopped')void service.start().catch(()=>{});
+  // 只有「随 Atoll 启动」这一次把本机服务拉起来；其余路径等服务被用户点到。
+  if(process.env.ATOLL_PLUGIN_AUTOSTART==='1'&&service.view().state==='stopped')void service.start().catch(()=>{});
 },
 ```
 
@@ -65,11 +65,11 @@ activate:async context=>{
 | --- | --- | --- |
 | 首启页面报错或空白，稍后自愈 | 宿主安装/激活期持锁，页面 RPC 被堵过 20 s 判定超时 | 页面区分「宿主太旧」与「服务正在启动」，后者退避重试（1/2/4 s × 3），不要把超时当"需要更高版本" |
 | 图标、供应商列表首启缺失 | 预装/素材还在装（上游更新循环在后台按 npm spec 装） | 素材与列表按"可缺失"设计，缺了显示占位而不是报错 |
-| 自启动那一次服务没起来 | `activate()` 里把 `FISH_PLUGIN_AUTOSTART` 判断写错，或 `view()` 没 await | 按第 3 节写法，并在自测里逐条验 |
+| 自启动那一次服务没起来 | `activate()` 里把 `ATOLL_PLUGIN_AUTOSTART` 判断写错，或 `view()` 没 await | 按第 3 节写法，并在自测里逐条验 |
 
 ## 6. 自测清单（提交前四条都要过）
 
-1. **写 `true` 的插件**：带 `FISH_PLUGIN_AUTOSTART=1` 启动 → 服务自动起来；不带 → 服务保持停止，直到用户点；
+1. **写 `true` 的插件**：带 `ATOLL_PLUGIN_AUTOSTART=1` 启动 → 服务自动起来；不带 → 服务保持停止，直到用户点；
 2. **写 `false` 的插件**：任何路径下都不读该变量，卡面显示「无需自启动」；
 3. **重复启动**：服务已在运行时再走一次自启动路径 → 不产生第二个进程；
 4. **`activate()` 里服务启动失败**（端口占用等）→ 插件仍然激活成功，页面能显示失败原因并重试；

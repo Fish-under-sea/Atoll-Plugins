@@ -16,7 +16,7 @@ test('运行中修改启动参数要先停止，失败状态脱敏且可再次�
 test('保存前验证路径和端口，损坏配置保留原文件供修复',async()=>{const f=fixture();await f.service.load();for(const patch of [{executable:'relative.exe'},{port:80},{port:'3425'},{port:65536}]){await assert.rejects(f.service.save(patch));assert.equal(f.files.size,0)}f.files.set('config/gateway.json','broken');assert.equal((await f.service.load()).state,'error');assert.equal(f.files.get('config/gateway.json'),'broken')});
 test('启动中停止等待并回收同一个实例，拒绝并发再次启动',async()=>{
  let ready,stops=0,starts=0;
- const service=createGateway({context:{storage:{read:async()=>null}},kind:'ofm',defaultExecutable:'C:/service.mjs',
+ const service=createGateway({context:{storage:{read:async()=>null}},kind:'service',defaultExecutable:'C:/service.mjs',
   runtime:{start:async()=>{starts++;return new Promise(resolve=>{ready=()=>resolve({url:'http://127.0.0.1:38080/',stop:async()=>{stops++}})})}}});
  await service.load();const starting=service.start(),stopping=service.stop();
  assert.equal(service.view().state,'stopping');
@@ -27,20 +27,20 @@ test('白名单启动错误明确且不回显底层敏感输出，错误就绪�
  const f=fixture();await f.service.load();await f.service.save({executable:'C:/x',port:24568});
  await f.service.start();assert.equal(f.service.view().state,'error');assert.equal(f.stats().stops,1);
  assert.match(f.service.view().error,/就绪地址/);
- const service=createGateway({context:{storage:{}},kind:'ofm',defaultExecutable:'C:/x',
+ const service=createGateway({context:{storage:{}},kind:'service',defaultExecutable:'C:/x',
   runtime:{start:async()=>{const error=serviceError('PORT_IN_USE');error.message='token-secret';throw error}}});
  await service.start();assert.match(service.view().error,/端口已被占用/);assert.doesNotMatch(service.view().error,/token-secret/);
 });
 test('内置服务路径跟随新资源根，自定义绝对路径不被替换',async()=>{
  let saved;
  const context={storage:{read:async()=>saved,write:async(c,n,value)=>{saved=value}}};
- const a=createGateway({context,runtime:{},kind:'ofm',defaultExecutable:'C:/old/service.mjs'});
+ const a=createGateway({context,runtime:{},kind:'service',defaultExecutable:'C:/old/service.mjs'});
  await a.load();await a.save({port:38081});
- const b=createGateway({context,runtime:{},kind:'ofm',defaultExecutable:'D:/中文 路径/service.mjs'});
+ const b=createGateway({context,runtime:{},kind:'service',defaultExecutable:'D:/中文 路径/service.mjs'});
  assert.equal((await b.load()).executable,'D:/中文 路径/service.mjs');
  await b.save({executable:'E:/custom/service.mjs'});
  assert.equal((await a.load()).executable,'E:/custom/service.mjs');
- saved=JSON.stringify({executable:`C:/old/packages/fish.ofm/1.0.0/${'a'.repeat(64)}/service/packages/desktop/service-host.mjs`,port:38080});
+ saved=JSON.stringify({executable:`C:/old/packages/atoll.service/3.0.0/${'a'.repeat(64)}/service/packages/desktop/service-host.mjs`,port:38080});
  assert.equal((await b.load()).executable,'D:/中文 路径/service.mjs');
 });
 

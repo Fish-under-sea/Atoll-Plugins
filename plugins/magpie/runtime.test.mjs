@@ -20,7 +20,7 @@ test('启动已取消时不创建资料或启动子进程',async()=>{
 });
 
 test('无效服务文件与占用端口提供确定错误；失败后不留下服务副本',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-preflight-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-preflight-'));
  const runtime=createRuntime({dataDirectory:root,secrets:{read:async()=> 'a'.repeat(64)}});
  await assert.rejects(runtime.start({executable:path.join(root,'missing.exe'),port:await freePort()}),{code:'EXECUTABLE_MISSING'});
  await assert.rejects(runtime.start({executable:root,port:await freePort()}),{code:'EXECUTABLE_INVALID'});
@@ -34,7 +34,7 @@ test('无效服务文件与占用端口提供确定错误；失败后不留下�
 
 // 先占住服务端口，再复制运行时、拉起子进程：端口在手，几十秒的 TOCTOU 窗口不存在。
 test('服务端口在准备运行时之前已被占住，子进程失败后释放',{timeout:60000},async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-bind-first-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-bind-first-'));
  const file=path.join(root,'fixture.exe');await fs.writeFile(file,'not a real executable');
  const port=await freePort();const runtime=createRuntime({dataDirectory:root,secrets:{read:async()=>'a'.repeat(64)}});
  let held='unprobed';
@@ -54,7 +54,7 @@ test('服务端口在准备运行时之前已被占住，子进程失败后释�
 
 // 端口被占时在绑定阶段就失败：既不复制运行副本，也没有子进程被拉起再回滚。
 test('端口被占在绑定阶段失败，不复制运行副本',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-bind-fail-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-bind-fail-'));
  const file=path.join(root,'fixture.exe');await fs.writeFile(file,'not executed');
  const occupied=net.createServer();occupied.listen(0,'127.0.0.1');await once(occupied,'listening');
  try{
@@ -68,7 +68,7 @@ test('端口被占在绑定阶段失败，不复制运行副本',async()=>{
 
 // 失败必须落盘：原始 code、阶段、端口、时间，进程重启后仍可查。
 test('启动失败写 gateway-error.log，含 code/阶段/端口/时间并跨实例保留',{timeout:60000},async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-errorlog-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-errorlog-'));
  const file=path.join(root,'fixture.exe');await fs.writeFile(file,'not a real executable');
  const port=await freePort();
  await createRuntime({dataDirectory:root,secrets:{read:async()=>'a'.repeat(64)}}).start({executable:file,port}).catch(()=>{});
@@ -133,7 +133,7 @@ test('重试白名单只放过换时机可能成功的失败；旧包路径可�
  for(const code of ['EXECUTABLE_MISSING','EXECUTABLE_INVALID','DATA_UNWRITABLE','DATA_MIGRATION_FAILED','SETTINGS_INVALID','RUNTIME_INTEGRITY','INVALID_READY_URL','STOP_FAILED'])
   assert.equal(isRetryableFailure(code),false,code);
  assert.equal(isRetryableFailure(undefined),true);
- for(const value of ['C:/Users/a/AppData/Local/Fish/packages/fish.magpie/2.1.1/abc/service/magpie.exe','D:\\Fish\\packages\\fish.magpie\\2.1.0\\deadbeef\\service\\magpie.exe'])
+ for(const value of ['C:/Users/a/AppData/Local/Atoll/packages/atoll.magpie/3.0.0/abc/service/magpie.exe','D:\\Atoll\\packages\\atoll.magpie\\3.0.0\\deadbeef\\service\\magpie.exe','C:/Users/a/AppData/Local/Fish/packages/fish.magpie/2.1.1/abc/service/magpie.exe'])
   assert.equal(packagedExecutablePath(value),true,value);
  for(const value of ['C:/Users/me/tools/magpie.exe',`C:/x/credentials/magpie-runtime/magpie-${'a'.repeat(64)}.exe`,undefined,''])
   assert.equal(packagedExecutablePath(value),false,String(value));
@@ -142,19 +142,19 @@ test('重试白名单只放过换时机可能成功的失败；旧包路径可�
 // The native worker gets a synthetic home before importing the runtime. Never
 // start the production adapter against the test runner's real Agent profiles.
 test('正式 Magpie 隔离资料：内部页面、鉴权、重启和嵌入回归',
- {skip:!process.env.FISH_TEST_MAGPIE,timeout:120000},t=>runNative(t,'native-check.mjs'));
+ {skip:!process.env.ATOLL_TEST_MAGPIE,timeout:120000},t=>runNative(t,'native-check.mjs'));
 test('正式1.0.2旧MCP保持运行时新版可启动，停止不影响旧MCP与资料',
- {skip:!process.env.FISH_TEST_MAGPIE||!process.env.FISH_TEST_PREVIOUS_MAGPIE,timeout:60000},t=>runNative(t,'upgrade-check.mjs'));
+ {skip:!process.env.ATOLL_TEST_MAGPIE||!process.env.ATOLL_TEST_PREVIOUS_MAGPIE,timeout:60000},t=>runNative(t,'upgrade-check.mjs'));
 async function runNative(t,fixture){
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie 中文 space-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie 中文 space-'));
  const env={};
  for(const key of ['SystemRoot','WINDIR','COMSPEC','SystemDrive','PATHEXT'])if(process.env[key])env[key]=process.env[key];
  Object.assign(env,{PATH:[path.join(process.env.SystemRoot||'C:/Windows','System32'),path.dirname(process.execPath)].join(path.delimiter),
   TEMP:root,TMP:root,HOME:root,USERPROFILE:root,APPDATA:path.join(root,'roaming'),LOCALAPPDATA:path.join(root,'local'),
   XDG_CONFIG_HOME:path.join(root,'xdg'),XDG_CACHE_HOME:path.join(root,'cache'),XDG_DATA_HOME:path.join(root,'data'),XDG_STATE_HOME:path.join(root,'state'),
   CODEX_HOME:path.join(root,'codex'),CLAUDE_CONFIG_DIR:path.join(root,'claude'),DSH_HOME:path.join(root,'dsh'),
-  FISH_TEST_ROOT:root,FISH_TEST_MAGPIE:path.resolve(process.env.FISH_TEST_MAGPIE)});
- for(const key of ['FISH_TEST_PLAYWRIGHT','FISH_TEST_BROWSER','FISH_TEST_EVIDENCE','FISH_TEST_PREVIOUS_MAGPIE','FISH_TEST_CURRENT_MAGPIE'])if(process.env[key])env[key]=path.resolve(process.env[key]);
+  ATOLL_TEST_ROOT:root,ATOLL_TEST_MAGPIE:path.resolve(process.env.ATOLL_TEST_MAGPIE)});
+ for(const key of ['ATOLL_TEST_PLAYWRIGHT','ATOLL_TEST_BROWSER','ATOLL_TEST_EVIDENCE','ATOLL_TEST_PREVIOUS_MAGPIE','ATOLL_TEST_CURRENT_MAGPIE'])if(process.env[key])env[key]=path.resolve(process.env[key]);
  const worker=spawn(process.execPath,[fileURLToPath(new URL(`./fixtures/${fixture}`,import.meta.url))],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});
  t.after(async()=>{if(worker.exitCode===null){const killer=spawn('taskkill.exe',['/PID',String(worker.pid),'/T','/F'],{stdio:'ignore',windowsHide:true});await once(killer,'exit')}});
  let output='';worker.stdout.on('data',chunk=>{output+=chunk});worker.stderr.on('data',chunk=>{output+=chunk});
@@ -175,13 +175,13 @@ test('#30 网关端口不再在非共享时随机挑，也不许再按 lan 分�
 });
 // 启动成功要回传网关端口与回退标记——2.2.2 在 return 那一行用了只在 try 里声明的
 // 变量，启动成功后抛 ReferenceError，插件永远报服务异常。这条用例真起一个
-// magpie：没有 FISH_MAGPIE_EXE 时跳过（CI 上没有二进制）。
-test('端口都空闲时启动成功并回传网关端口',{timeout:120000,skip:!process.env.FISH_MAGPIE_EXE&&'没有 FISH_MAGPIE_EXE'},async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-boot-ok-'));
+// magpie：没有 ATOLL_MAGPIE_EXE 时跳过（CI 上没有二进制）。
+test('端口都空闲时启动成功并回传网关端口',{timeout:120000,skip:!process.env.ATOLL_MAGPIE_EXE&&'没有 ATOLL_MAGPIE_EXE'},async()=>{
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-boot-ok-'));
  const port=await freePort();let gatewayPort=await freePort();
  while(gatewayPort===port)gatewayPort=await freePort();
  const runtime=createRuntime({dataDirectory:root,secrets:{read:async()=>'a'.repeat(64)}});
- const instance=await runtime.start({executable:process.env.FISH_MAGPIE_EXE,port,gatewayPort});
+ const instance=await runtime.start({executable:process.env.ATOLL_MAGPIE_EXE,port,gatewayPort});
  try{
   assert.ok(Number.isInteger(instance.gatewayPort)&&instance.gatewayPort>0,'要回传实际监听的网关端口');
   assert.equal(typeof instance.gatewayPortFellBack,'boolean','要回传是否回退');
@@ -191,7 +191,7 @@ test('端口都空闲时启动成功并回传网关端口',{timeout:120000,skip:
 });
 test('#37 magpie 的 stdout 落进 magpie.log，超过 1 MB 滚动成 .1',async()=>{
  const {createTailLog}=await import('./runtime.mjs');
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-log-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-log-'));
  const file=path.join(root,'magpie.log');
  const tail=createTailLog({file,limit:1024});
  await tail.write('a'.repeat(700));
@@ -205,7 +205,7 @@ test('#37 magpie 的 stdout 落进 magpie.log，超过 1 MB 滚动成 .1',async(
 // #46：滚动前先删 .1。Windows 上 rename 到已存在的文件会失败，失败后继续 append，
 // 这段轮转就等于没写。用一条超过 1 MB 的日志 + 一份旧 .1 验证真的换掉了。
 test('gateway error 日志超过 1 MB 先删 .1 再滚',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-errorroll-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-errorroll-'));
  const log=path.join(root,'gateway-error.log');
  await fs.writeFile(log,'x'.repeat(1024*1024+1));
  await fs.writeFile(log+'.1','older-archive');
@@ -218,7 +218,7 @@ test('gateway error 日志超过 1 MB 先删 .1 再滚',async()=>{
 // #46：TEMP/TMP 指向 <插件数据目录>/tmp，旧版把 bun 缓存在 tmp/magpie 里留着。
 // 启动前清掉一天前的残留，正在写的（mtime 新）不动。
 test('pruneCache 清掉一天前的 TEMP 残留，留下正在用的',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-cache-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-cache-'));
  const stale=path.join(root,'magpie');await fs.mkdir(stale);
  await fs.writeFile(path.join(stale,'bun-cache'),'x');
  const fresh=path.join(root,'mihomo.tmp');await fs.writeFile(fresh,'x');
@@ -233,7 +233,7 @@ test('pruneCache 清掉一天前的 TEMP 残留，留下正在用的',async()=>{
 // Dock#86：tmp 里也有宿主自己的记账文件（目录说明、两份事务日志），再旧也不归
 // 插件清理；删了目录说明，2.2.0 宿主换版本会在提交阶段失败。
 test('pruneCache 不动宿主写在 tmp 里的目录说明和事务日志',async()=>{
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-cache-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-cache-'));
  const old=new Date(Date.now()-3*24*60*60*1000);
  const host=['README.md','storage-transaction.json','version-transaction.json'];
  for(const name of host){const file=path.join(root,name);await fs.writeFile(file,'host');await fs.utimes(file,old,old)}

@@ -11,7 +11,7 @@ const refused = msg => REVEAL_REFUSED + msg;
 
 // §7.1 全表：targetOf 6 例。
 test('targetOf 展开 ~、拒特殊路径、保留 WSL UNC', () => {
-  assert.equal(targetOf(refused('~\\.fish-dock\\x'), home), path.normalize(`${home}\\.fish-dock\\x`));
+  assert.equal(targetOf(refused('~\\.atoll\\x'), home), path.normalize(`${home}\\.atoll\\x`));
   assert.equal(targetOf(refused('~/x'), home), path.normalize(`${home}/x`));
   assert.equal(targetOf(refused('~'), home), path.normalize(home));
   assert.equal(targetOf(refused('\\\\?\\C:\\x'), home), null);

@@ -267,8 +267,8 @@ test('P1：宿主能力缺席时 autobackup/choose 用 PowerShell 兜底（注�
  }finally{await proxy.stop();await closeServer(up.server)}
 });
 
-test('FISH_MAGPIE_REVEAL=0 时整体关闭：reveal 路由原样透传 400',async()=>{
- const prev=process.env.FISH_MAGPIE_REVEAL;process.env.FISH_MAGPIE_REVEAL='0';
+test('ATOLL_MAGPIE_REVEAL=0 时整体关闭：reveal 路由原样透传 400',async()=>{
+ const prev=process.env.ATOLL_MAGPIE_REVEAL;process.env.ATOLL_MAGPIE_REVEAL='0';
  const up=await fakeUpstream((req,res)=>{res.writeHead(400,{'content-type':'application/json'});res.end(JSON.stringify({error:REVEAL_REFUSED+'~\\x'}))});
  const opened=[];
  const port=await freePort();
@@ -277,7 +277,7 @@ test('FISH_MAGPIE_REVEAL=0 时整体关闭：reveal 路由原样透传 400',asyn
   const res=await fetch(`http://127.0.0.1:${port}/api/library/reveal`,{method:'POST',headers:{origin:`http://127.0.0.1:${port}`,'sec-fetch-site':'same-origin'},body:'{}'});
   assert.equal(res.status,400);
   assert.equal(opened.length,0,'开关关闭时不接力');
- }finally{await proxy.stop();await closeServer(up.server);if(prev===undefined)delete process.env.FISH_MAGPIE_REVEAL;else process.env.FISH_MAGPIE_REVEAL=prev}
+ }finally{await proxy.stop();await closeServer(up.server);if(prev===undefined)delete process.env.ATOLL_MAGPIE_REVEAL;else process.env.ATOLL_MAGPIE_REVEAL=prev}
 });
 
 test('本知识库的 obsidian 链接由适配层直接拉起，不转发给 magpie',async()=>{

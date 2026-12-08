@@ -7,12 +7,12 @@ body:
       value: |
         **提交前五关**（缺一项维护者会打回）：
         1. **查重**：按「插件名 + 现象 + 版本号」搜过，同问题的证据补到原 issue，不新开；
-        2. **标签两类都要打**：类型标签（`bug` / `performance` / `ui` / `accessibility` / `enhancement` / `documentation` / `question` / `tooling`）**+ 插件标签**（`magpie` / `clash` / `feishu` / `ofm` / `catalog`）——**覆盖了几个插件就打几个**，标签不表达版本；
+        2. **标签两类都要打**：类型标签（`bug` / `performance` / `ui` / `accessibility` / `enhancement` / `documentation` / `question` / `tooling`）**+ 插件标签**（`magpie` / `clash` / `feishu` / `catalog`）——**覆盖了几个插件就打几个**，标签不表达版本；
         3. **是否维护者**：必答；
         4. **版本**：用右侧栏 **Milestone** 表达（插件版本以 `catalog/stable.json` 为准），维护者必挂；
         5. **侧边栏六项**：Assignees / Labels / Projects / Milestone / Relationships / Development 提交后逐项补齐。
 
-        **宿主本身**的问题请提到 [`Fish-under-sea/FISH-Dock`](https://github.com/Fish-under-sea/FISH-Dock/issues)。
+        **宿主本身**的问题请提到 [`Fish-under-sea/Atoll`](https://github.com/Fish-under-sea/Atoll/issues)。
         规则全文见 [CONTRIBUTING.md](../blob/main/.github/CONTRIBUTING.md)。
 
   - type: checkboxes
@@ -38,13 +38,12 @@ body:
     id: plugin
     attributes:
       label: 涉及哪些插件（可多选）
-      description: 选了几个，右侧栏就要打上几个同名插件标签（`magpie` / `clash` / `feishu` / `ofm` / `catalog`）。覆盖两个就打两个，不许只打一个。
+      description: 选了几个，右侧栏就要打上几个同名插件标签（`magpie` / `clash` / `feishu` / `catalog`）。覆盖两个就打两个，不许只打一个。
       multiple: true
       options:
         - magpie（Magpie 网关 / 内置页面插件 / 预装基线）
         - clash（Clash 代理）
         - feishu（飞书通知）
-        - ofm（OFM 本地模型，已退役，仅历史条目）
         - catalog（商店目录 / 发版校验 / npm，不针对单个插件）
     validations:
       required: true
@@ -90,8 +89,8 @@ body:
     id: fix-version
     attributes:
       label: 预修复版本（维护者必填）
-      description: 与右侧栏 **Milestone** 同一个号（插件版本，如 `2.2.2`）；定不下来写「待定」。非维护者写「非维护者」。
-      placeholder: 2.2.2
+      description: 与右侧栏 **Milestone** 同一个号（插件版本，如 `3.0.0`）；定不下来写「待定」。非维护者写「非维护者」。
+      placeholder: 3.0.0
     validations:
       required: true
 
@@ -100,7 +99,7 @@ body:
     attributes:
       label: 插件版本与宿主版本
       description: 两个都要；知道的话再写驱动版本（magpie 上游 tag / 补丁号、mihomo 版本）。
-      placeholder: 插件 2.2.1 / 宿主 2.1.1 / magpie v0.1.2799+fish.15
+      placeholder: 插件 3.0.0 / 宿主 3.0.0 / magpie v0.1.5940+fish.54
     validations:
       required: true
 

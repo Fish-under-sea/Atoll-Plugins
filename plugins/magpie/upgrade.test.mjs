@@ -8,7 +8,7 @@ import {preparePortableRuntime} from './portable-runtime.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function fixture(){
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-upgrade-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-upgrade-'));
  const source=path.join(root,'source','magpie.exe'),credentials=path.join(root,'credentials');
  await fs.mkdir(path.dirname(source),{recursive:true});await fs.writeFile(source,'fixture-v1');
  return {root,source,credentials};

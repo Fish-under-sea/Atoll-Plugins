@@ -36,7 +36,7 @@ test('#50 任务动作用 wscript 隐藏启动，不再把 node.exe 交给任务
  try{
   const leasePath=join(dir,'system-proxy.json');
   await writeFile(leasePath,'{}');
-  const {calls,exec}=capture({ok:true,act:'started',name:'FISH Dock clash watchdog-S-1-5-21-1'});
+  const {calls,exec}=capture({ok:true,act:'started',name:'AtollClashProxyWatchdog-S-1-5-21-1'});
   const result=await start({leasePath,mihomoPid:4242,port:7895,ownerPid:99,exec,host:'C:\\Windows\\System32\\wscript.exe'});
   assert.equal(result.ok,true);
   assert.equal(result.act,'started');
@@ -44,7 +44,7 @@ test('#50 任务动作用 wscript 隐藏启动，不再把 node.exe 交给任务
   const {source,payload}=calls[0];
   // 任务名固定由当前用户 SID 拼出，多用户机器不会互相覆盖。
   assert.match(source,/\[System\.Security\.Principal\.WindowsIdentity\]::GetCurrent\(\)\.User\.Value/);
-  assert.ok(source.includes('$name="FISH Dock clash watchdog-$sid"'));
+  assert.ok(source.includes('$name="AtollClashProxyWatchdog-$sid"'));
   // 动作：wscript + 启动器 + node + watchdog.mjs + 工作目录 + 5 个参数；taskName 运行时替换。
   assert.equal(payload.exec,'C:\\Windows\\System32\\wscript.exe');
   assert.equal(payload.cwd,dirname(scriptPath));
@@ -133,7 +133,7 @@ test('C8 执行器失败如实返回 ok:false，不假装任务已建好',async(
  const {exec}=capture({ok:false,message:'Access is denied'});
  exec.mock=null;
  const failed=async()=>({code:1,stdout:JSON.stringify({ok:false,message:'Access is denied'})});
- const result=await start({leasePath:join(tmpdir(),'fish-clash-wd-missing','x.json'),exec:failed});
+ const result=await start({leasePath:join(tmpdir(),'atoll-clash-wd-missing','x.json'),exec:failed});
  assert.equal(result.ok,true);
  assert.equal(result.act,'no-lease','路径不存在时先判租约，连执行器都不调用');
  const dir=await mkdtemp(join(tmpdir(),'clash-wd-fail-'));
@@ -150,10 +150,10 @@ test('C8 看门狗退出时用 schtasks 删除自己的任务（execFile，不�
  const {deleteTask}=await import('./watchdog.mjs');
  const calls=[];
  const run=(file,args,options,callback)=>{calls.push({file,args,options});callback(null,'','')};
- const result=await deleteTask('FISH Dock clash watchdog-S-1-5-21-1',run);
+ const result=await deleteTask('AtollClashProxyWatchdog-S-1-5-21-1',run);
  assert.deepEqual(result,{ok:true});
  assert.deepEqual(calls[0].file,'schtasks');
- assert.deepEqual(calls[0].args,['/Delete','/TN','FISH Dock clash watchdog-S-1-5-21-1','/F']);
+ assert.deepEqual(calls[0].args,['/Delete','/TN','AtollClashProxyWatchdog-S-1-5-21-1','/F']);
  assert.equal(calls[0].options.windowsHide,true);
  const skipped=await deleteTask('',run);
  assert.deepEqual(skipped,{ok:true,skipped:true});
@@ -168,10 +168,10 @@ test('stop 默认走轻量 schtasks /Delete：容忍任务不存在与关机 0xC
   return {code:1,stdout:'',stderr:'错误: 系统找不到指定的文件。'};
  };
  const missing=await stop({run});
- assert.deepEqual(missing,{ok:true,act:'removed',name:'FISH Dock clash watchdog-S-1-5-21-999-1001'});
- assert.ok(calls.some(c=>c[0]==='schtasks'&&c[1]==='/Delete'&&c[3]==='FISH Dock clash watchdog-S-1-5-21-999-1001'&&c[4]==='/F'));
+ assert.deepEqual(missing,{ok:true,act:'removed',name:'AtollClashProxyWatchdog-S-1-5-21-999-1001'});
+ assert.ok(calls.some(c=>c[0]==='schtasks'&&c[1]==='/Delete'&&c[3]==='AtollClashProxyWatchdog-S-1-5-21-999-1001'&&c[4]==='/F'));
 
  const shutdownRun=async()=>({code:3221225794,stdout:'',stderr:''});
- const interrupted=await stop({run:shutdownRun,taskName:'FISH Dock clash watchdog-S-1-5-21-999-1001'});
- assert.deepEqual(interrupted,{ok:true,act:'shutdown-interrupted',name:'FISH Dock clash watchdog-S-1-5-21-999-1001'});
+ const interrupted=await stop({run:shutdownRun,taskName:'AtollClashProxyWatchdog-S-1-5-21-999-1001'});
+ assert.deepEqual(interrupted,{ok:true,act:'shutdown-interrupted',name:'AtollClashProxyWatchdog-S-1-5-21-999-1001'});
 });

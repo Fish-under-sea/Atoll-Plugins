@@ -9,10 +9,10 @@ import {once} from 'node:events';
 import {stage,definitions} from './stage-development.mjs';
 
 test('真实宿主 SDK 加载三个暂存 backend，跨工作目录握手、激活、读取和停用',
- {skip:!process.env.FISH_TEST_SDK,timeout:30000},async t=>{
- const root=fs.mkdtempSync(path.join(os.tmpdir(),'fish SDK 中文 空格-'));
+ {skip:!process.env.ATOLL_TEST_SDK,timeout:30000},async t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'atoll SDK 中文 空格-'));
  const staged=path.join(root,'resources');
- stage({out:staged,sdk:process.env.FISH_TEST_SDK});
+ stage({out:staged,sdk:process.env.ATOLL_TEST_SDK});
  for(const definition of definitions){
   const data=path.join(root,'data',definition.directory);fs.mkdirSync(data,{recursive:true});
   const child=spawn(process.execPath,[path.join(staged,definition.key,'plugins',definition.key,'backend.mjs')],
@@ -38,7 +38,7 @@ test('真实宿主 SDK 加载三个暂存 backend，跨工作目录握手、激�
    const id=++sequence,timer=setTimeout(()=>reject(Error(`协议超时：${definition.key}/${method}`)),5000);
    pending.set(id,{resolve,reject,timer});send({id,method,params});
   });
-  await request('host.hello',{protocol:1,pluginId:`fish.${definition.key}`,dataDirectory:data,capabilities:definition.capabilities});
+  await request('host.hello',{protocol:1,pluginId:`atoll.${definition.key}`,dataDirectory:data,capabilities:definition.capabilities});
   assert.equal((await request('plugin.activate')).active,true);
   const method=definition.key==='feishu'?'feishu.view':definition.key==='clash'?'clash.view':'gateway.view';
   const view=await request(method);

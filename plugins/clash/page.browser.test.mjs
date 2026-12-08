@@ -9,17 +9,17 @@ import {pathToFileURL} from 'node:url';
 
 // 真实 Chromium + 与 Dock 相同的 allow-scripts iframe。
 // 显式启用；数据只写入唯一测试目录，绝不读取用户订阅或改变系统代理。
-const enabled=!!process.env.FISH_TEST_EDGE&&!!process.env.FISH_TEST_PLAYWRIGHT;
+const enabled=!!process.env.ATOLL_TEST_EDGE&&!!process.env.ATOLL_TEST_PLAYWRIGHT;
 test('真实 sandbox 页面：按钮、回车、错误反馈、多订阅落盘与配置保存',{
- skip:enabled?false:'设置 FISH_TEST_EDGE 和 FISH_TEST_PLAYWRIGHT 以启用真实浏览器测试',timeout:45000
+ skip:enabled?false:'设置 ATOLL_TEST_EDGE 和 ATOLL_TEST_PLAYWRIGHT 以启用真实浏览器测试',timeout:45000
 },async()=>{
  const require=createRequire(import.meta.url);
- const {chromium}=require(resolve(process.env.FISH_TEST_PLAYWRIGHT));
- const repo=process.env.FISH_TEST_RESOURCE_ROOT?pathToFileURL(resolve(process.env.FISH_TEST_RESOURCE_ROOT)+sep):new URL('../../',import.meta.url);
+ const {chromium}=require(resolve(process.env.ATOLL_TEST_PLAYWRIGHT));
+ const repo=process.env.ATOLL_TEST_RESOURCE_ROOT?pathToFileURL(resolve(process.env.ATOLL_TEST_RESOURCE_ROOT)+sep):new URL('../../',import.meta.url);
  const {createClash}=await import(new URL('plugins/clash/service.mjs',repo));
  const {readAppearance,savePatch,saveWallpaper}=await import(new URL('plugins/clash/appearance-store.mjs',repo));
- const bridge=await readFile(resolve(process.env.FISH_TEST_BRIDGE),'utf8');
- const root=await mkdtemp(join(resolve(process.env.FISH_TEST_TMP), 'clash-browser-'));
+ const bridge=await readFile(resolve(process.env.ATOLL_TEST_BRIDGE),'utf8');
+ const root=await mkdtemp(join(resolve(process.env.ATOLL_TEST_TMP), 'clash-browser-'));
  const dataDirectory=join(root,'data');await mkdir(dataDirectory,{recursive:true});
  const calls=[],browserErrors=[];
  const storage={
@@ -36,9 +36,9 @@ test('真实 sandbox 页面：按钮、回车、错误反馈、多订阅落盘�
    if(req.url==='/'){
     res.setHeader('Content-Type','text/html; charset=utf-8');
     res.end(`<iframe id="plugin" sandbox="allow-scripts" src="/ticket/plugins/clash/page.html" style="width:1100px;height:1100px"></iframe><script>
-     window.addEventListener('message',event=>{const row=event.data;if(row?.type!=='fish:call')return;
+     window.addEventListener('message',event=>{const row=event.data;if(row?.type!=='atoll:call')return;
       fetch('/rpc',{method:'POST',body:JSON.stringify(row)}).then(r=>r.json()).then(result=>
-       event.source.postMessage({type:'fish:result',ticket:row.ticket,id:row.id,...result},'*'));
+       event.source.postMessage({type:'atoll:result',ticket:row.ticket,id:row.id,...result},'*'));
      });</script>`);return;
    }
    if(req.url==='/rpc'){
@@ -65,7 +65,7 @@ test('真实 sandbox 页面：按钮、回车、错误反馈、多订阅落盘�
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const profile=join(root,'edge');await mkdir(profile,{recursive:true});
- const edge=spawn(process.env.FISH_TEST_EDGE,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check',
+ const edge=spawn(process.env.ATOLL_TEST_EDGE,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check',
   '--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
  let browser;
  try{
@@ -166,15 +166,15 @@ test('真实 sandbox 页面：按钮、回车、错误反馈、多订阅落盘�
 });
 
 test('真实 sandbox 页面（严格 CSP）：外观背景图片上传走 createImageBitmap 且区分解码失败',{
- skip:enabled?false:'设置 FISH_TEST_EDGE 和 FISH_TEST_PLAYWRIGHT 以启用真实浏览器测试',timeout:45000
+ skip:enabled?false:'设置 ATOLL_TEST_EDGE 和 ATOLL_TEST_PLAYWRIGHT 以启用真实浏览器测试',timeout:45000
 },async()=>{
  const require=createRequire(import.meta.url);
- const {chromium}=require(resolve(process.env.FISH_TEST_PLAYWRIGHT));
- const repo=process.env.FISH_TEST_RESOURCE_ROOT?pathToFileURL(resolve(process.env.FISH_TEST_RESOURCE_ROOT)+sep):new URL('../../',import.meta.url);
+ const {chromium}=require(resolve(process.env.ATOLL_TEST_PLAYWRIGHT));
+ const repo=process.env.ATOLL_TEST_RESOURCE_ROOT?pathToFileURL(resolve(process.env.ATOLL_TEST_RESOURCE_ROOT)+sep):new URL('../../',import.meta.url);
  const {createClash}=await import(new URL('plugins/clash/service.mjs',repo));
  const {readAppearance,savePatch,saveWallpaper}=await import(new URL('plugins/clash/appearance-store.mjs',repo));
- const bridge=await readFile(resolve(process.env.FISH_TEST_BRIDGE),'utf8');
- const root=await mkdtemp(join(resolve(process.env.FISH_TEST_TMP), 'clash-wall-browser-'));
+ const bridge=await readFile(resolve(process.env.ATOLL_TEST_BRIDGE),'utf8');
+ const root=await mkdtemp(join(resolve(process.env.ATOLL_TEST_TMP), 'clash-wall-browser-'));
  const dataDirectory=join(root,'data');await mkdir(dataDirectory,{recursive:true});
  const browserErrors=[];
  const storage={
@@ -187,9 +187,9 @@ test('真实 sandbox 页面（严格 CSP）：外观背景图片上传走 create
    if(req.url==='/'){
     res.setHeader('Content-Type','text/html; charset=utf-8');
     res.end(`<iframe id="plugin" sandbox="allow-scripts" src="/ticket/plugins/clash/page.html" style="width:1100px;height:900px"></iframe><script>
-     window.addEventListener('message',event=>{const row=event.data;if(row?.type!=='fish:call')return;
+     window.addEventListener('message',event=>{const row=event.data;if(row?.type!=='atoll:call')return;
       fetch('/rpc',{method:'POST',body:JSON.stringify(row)}).then(r=>r.json()).then(result=>
-       event.source.postMessage({type:'fish:result',ticket:row.ticket,id:row.id,...result},'*'));
+       event.source.postMessage({type:'atoll:result',ticket:row.ticket,id:row.id,...result},'*'));
      });</script>`);return;
    }
    if(req.url==='/rpc'){
@@ -219,7 +219,7 @@ test('真实 sandbox 页面（严格 CSP）：外观背景图片上传走 create
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const profile=join(root,'edge');await mkdir(profile,{recursive:true});
- const edge=spawn(process.env.FISH_TEST_EDGE,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check',
+ const edge=spawn(process.env.ATOLL_TEST_EDGE,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check',
   '--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
  let browser;
  try{
@@ -259,28 +259,28 @@ test('真实 sandbox 页面（严格 CSP）：外观背景图片上传走 create
 
 
 test('真实 sandbox 页面：Dock Glass Follow 跟随与深色字体单独设置生效且无强调色', {
- skip: enabled ? false : '设置 FISH_TEST_EDGE 和 FISH_TEST_PLAYWRIGHT 以启用真实浏览器测试', timeout: 45000,
+ skip: enabled ? false : '设置 ATOLL_TEST_EDGE 和 ATOLL_TEST_PLAYWRIGHT 以启用真实浏览器测试', timeout: 45000,
 }, async () => {
  const require = createRequire(import.meta.url);
- const { chromium } = require(resolve(process.env.FISH_TEST_PLAYWRIGHT));
- const base = process.env.FISH_TEST_TMP || undefined;
+ const { chromium } = require(resolve(process.env.ATOLL_TEST_PLAYWRIGHT));
+ const base = process.env.ATOLL_TEST_TMP || undefined;
  const tempDir = await mkdtemp(join(base || resolve('.'), 'clash-browser-follow-'));
- const bridgeRaw = await readFile(resolve(process.env.FISH_TEST_BRIDGE), 'utf8');
- // 在隔离测试的 bridge 注入最小 FishDock.theme API，以与新版宿主一致的方式派发 fish:theme。
+ const bridgeRaw = await readFile(resolve(process.env.ATOLL_TEST_BRIDGE), 'utf8');
+ // 在隔离测试的 bridge 注入最小 Atoll.theme API，以与新版宿主一致的方式派发 atoll:theme。
  const bridge = bridgeRaw
   .replace(
-   "if (row.type === 'fish:theme') {",
-   "if (row.type === 'fish:theme') {\n      window.__fishTestCurTheme = row;\n      window.__fishTestThemeListeners?.forEach((fn) => fn(row));",
+   "if (row.type === 'atoll:theme') {",
+   "if (row.type === 'atoll:theme') {\n      window.__atollTestCurTheme = row;\n      window.__atollTestThemeListeners?.forEach((fn) => fn(row));",
   )
   .replace(
    'Object.freeze({ call, setLayout, openExternal, windows, fileDrop, dock })',
    `Object.freeze({ call, setLayout, openExternal, windows, fileDrop, dock,
     theme: Object.freeze({
-      current: () => window.__fishTestCurTheme || null,
+      current: () => window.__atollTestCurTheme || null,
       onChange(fn) {
-        (window.__fishTestThemeListeners ||= new Set()).add(fn);
-        if (window.__fishTestCurTheme) fn(window.__fishTestCurTheme);
-        return () => window.__fishTestThemeListeners.delete(fn);
+        (window.__atollTestThemeListeners ||= new Set()).add(fn);
+        if (window.__atollTestCurTheme) fn(window.__atollTestCurTheme);
+        return () => window.__atollTestThemeListeners.delete(fn);
       },
     }) })`,
   );
@@ -303,9 +303,9 @@ test('真实 sandbox 页面：Dock Glass Follow 跟随与深色字体单独设�
    res.setHeader('Content-Type', 'text/html; charset=utf-8');
    res.end(`<iframe id="plugin" sandbox="allow-scripts" src="/ticket/plugins/clash/page.html" style="width:980px;height:820px"></iframe><script>
     window.addEventListener('message', event => {
-     const row = event.data; if (row?.type !== 'fish:call') return;
+     const row = event.data; if (row?.type !== 'atoll:call') return;
      fetch('/rpc', { method: 'POST', body: JSON.stringify(row) }).then(r => r.json()).then(result =>
-      event.source.postMessage({ type: 'fish:result', ticket: row.ticket, id: row.id, ...result }, '*'));
+      event.source.postMessage({ type: 'atoll:result', ticket: row.ticket, id: row.id, ...result }, '*'));
     });
    </script>`);
    return;
@@ -349,7 +349,7 @@ test('真实 sandbox 页面：Dock Glass Follow 跟随与深色字体单独设�
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
   browser = await chromium.launch({
-   executablePath: process.env.FISH_TEST_EDGE,
+   executablePath: process.env.ATOLL_TEST_EDGE,
    headless: true,
    args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
@@ -360,7 +360,7 @@ test('真实 sandbox 页面：Dock Glass Follow 跟随与深色字体单独设�
   assert.ok(frame, 'sandbox iframe loaded');
 
   const pushTheme = (payload) => page.evaluate((p) => {
-   document.getElementById('plugin').contentWindow.postMessage({ type: 'fish:theme', ticket: 'ticket', ...p }, '*');
+   document.getElementById('plugin').contentWindow.postMessage({ type: 'atoll:theme', ticket: 'ticket', ...p }, '*');
   }, payload);
 
   await pushTheme({

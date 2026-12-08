@@ -115,7 +115,7 @@ export async function startObsidianBridge({data,upstreamPort,key,fetcher=fetch})
      res.end(JSON.stringify({error:'未与本机 Magpie 配对或配对已失效，请重新配对后重试',paired:false}));
      return;
     }
-    fail(reply.status>=400&&reply.status<600?reply.status:502,'Magpie 无法完成请求，请在 Dock 检查服务与模型配置');
+    fail(reply.status>=400&&reply.status<600?reply.status:502,'Magpie 无法完成请求，请在 Atoll 检查服务与模型配置');
     return;
    }
    if(route==='chat'){await textStream(reply,res,controller.signal);return}

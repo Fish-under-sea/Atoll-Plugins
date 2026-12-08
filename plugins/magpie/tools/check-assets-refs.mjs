@@ -31,7 +31,7 @@ const GLOBALS = new Set([
   'Image', 'Audio', 'Option', 'Worker', 'WebSocket', 'XMLHttpRequest', 'DOMParser',
   'TextEncoder', 'TextDecoder', 'crypto', 'performance', 'self', 'top', 'parent',
   'module', 'exports', 'require', 'process', 'Buffer', '__dirname', '__filename', 'global',
-  'FishDock', 'magpie', 'bootPrefs',
+  'Atoll', 'magpie', 'bootPrefs',
 ]);
 
 // 只关心脚本：Go/文档里的同名标识符与页面运行时无关。

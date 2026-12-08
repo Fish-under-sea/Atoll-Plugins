@@ -1,23 +1,23 @@
 # 液态玻璃与主题联动 Hook（Liquid Glass Hooks）
 
-> 面向插件作者。包含两套一脉相承的机制：**① FISH Dock 宿主全局主题与玻璃联动（`window.FishDock.theme`）**，供所有 Dock 内部插件页与外部原生窗口使用；**② Magpie 宿主扩展页专用液态玻璃钩子（`magpie.onGlass`）**，供跑在 Magpie 沙箱帧里的页面插件使用。
+> 面向插件作者。包含两套一脉相承的机制：**① Atoll 宿主全局主题与玻璃联动（`window.Atoll.theme`）**，供所有 Atoll 内部插件页与外部原生窗口使用；**② Magpie 宿主扩展页专用液态玻璃钩子（`magpie.onGlass`）**，供跑在 Magpie 沙箱帧里的页面插件使用。
 
 ---
 
-## 第一部分：FISH Dock 宿主玻璃与主题联动（`window.FishDock.theme`）
+## 第一部分：Atoll 宿主玻璃与主题联动（`window.Atoll.theme`）
 
-适用目标：FISH Dock 2.3.x 及以后（随 `sdk/browser/bridge.js` 自动注入）。无论插件页嵌入 Dock 设置面板还是运行在独立外部原生窗口，宿主都会在就绪及外观变更时下发 `fish:theme` 消息。
+适用目标：Atoll 3.0.0 及以后（随 `sdk/browser/bridge.js` 自动注入）。无论插件页嵌入 Atoll 设置面板还是运行在独立外部原生窗口，宿主都会在就绪及外观变更时下发 `atoll:theme` 消息。
 
-### 1.1 最省事的接入：`FishDock.theme.follow()`
+### 1.1 最省事的接入：`Atoll.theme.follow()`
 
 如果你的页面使用常见卡片容器（`.card` / `.panel` / `.grp`）与原生控件（`button` / `input` / `select`），只需在入口 JS 调一次：
 
 ```js
 // 开启自动跟随：宿主处于玻璃模式时自动注入透明底与毛玻璃规则；传 false 可关闭
-window.FishDock.theme.follow(true)
+window.Atoll.theme.follow(true)
 ```
 
-开启后，桥接脚本会在 `<head>` 注入 `<style data-fish-dock-follow="1">`，在 `:root[data-dock-glass="1"]` 时自动把 `body` 设为透明底，并为 `.card` / `.panel` / `.grp` 与表单控件应用 `--dock-glass-card`、`--dock-glass-card-blur`、`--dock-glass-control` 与 `--dock-glass-border`。
+开启后，桥接脚本会在 `<head>` 注入 `<style data-atoll-follow="1">`，在 `:root[data-dock-glass="1"]` 时自动把 `body` 设为透明底，并为 `.card` / `.panel` / `.grp` 与表单控件应用 `--dock-glass-card`、`--dock-glass-card-blur`、`--dock-glass-control` 与 `--dock-glass-border`。
 
 ### 1.2 `<html>` 状态属性
 
@@ -56,10 +56,10 @@ window.FishDock.theme.follow(true)
 
 ```js
 // 读取当前快照：{ mode, dockMode, colors, appearance } | null
-const snap = window.FishDock.theme.current()
+const snap = window.Atoll.theme.current()
 
 // 订阅变更（若已有快照会立即回调一次）；返回取消订阅函数
-const off = window.FishDock.theme.onChange(theme => {
+const off = window.Atoll.theme.onChange(theme => {
   console.log(theme.mode, theme.dockMode, theme.appearance?.glass)
 })
 ```
@@ -179,5 +179,5 @@ const off = magpie.onGlass((glass) => { /* 重新上色 / 重算布局 */ })
 
 ### 2.6 现状与参考实现
 
-- 宿主侧 `FishDock.theme` 随 FISH Dock 2.3.x `sdk/browser/bridge.js` 下发；Magpie 侧 `magpie.onGlass` 自 2.4.0（`fish.36`）下发，至 2.4.9（`fish.49`）已完成 163 条静态表面规则覆盖（由 `plugins/magpie/tools/glass-surfaces.mjs` 扫描生成）及 `--fish-glass-tint`、`--wall-veil`、`--ctl-fg` 等多层级调色解耦。
+- 宿主侧 `Atoll.theme` 随 Atoll 3.0.0 `sdk/browser/bridge.js` 下发；Magpie 侧 `magpie.onGlass` 已完成静态表面规则覆盖（由 `plugins/magpie/tools/glass-surfaces.mjs` 扫描生成）及 `--fish-glass-tint`、`--wall-veil`、`--ctl-fg` 等多层级调色解耦。
 - 参考实现：本仓 `plugins/clash/page.css` 的 `@supports` 段与 `plugins/magpie` 的 `fish-glass.css`——同一套变量与降级写法，可以直接对照抄。

@@ -14,7 +14,7 @@ const check=(condition,message)=>{if(!condition)throw Error(message)};
 // 但宿主一加载 sdk.mjs 就 SyntaxError，握手阶段直接退出。所以归档校验必须补一道
 // 语法门：把每个 .mjs 落到临时目录后跑 node --check，用 stdio:'ignore' 避免管道。
 function checkModuleSyntax(name,source){
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'fish-verify-'));
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'atoll-verify-'));
  try{
   const file=path.join(dir,path.posix.basename(name));
   fs.writeFileSync(file,source);
@@ -72,15 +72,15 @@ export function verifyArchive(bytes) {
   }
  }
  const required={
-  'fish.clash':'service/mihomo.exe',
-  'fish.magpie':'service/magpie.exe',
+  'atoll.clash':'service/mihomo.exe',
+  'atoll.magpie':'service/magpie.exe',
  }[manifest.id];
  if(required)check(files.has(required),`服务入口缺失：${required}`);
- if(manifest.id==='fish.magpie'){
+ if(manifest.id==='atoll.magpie'){
   const base='plugins/magpie/obsidian-plugin/';
   for(const name of obsidianResources)check(files.has(base+name),`Obsidian 插件入口缺失：${name}`);
   const obsidian=JSON.parse(files.get(base+'manifest.json').toString('utf8'));
-  check(obsidian.id==='fish-magpie-memory'&&obsidian.isDesktopOnly===true&&/^\d+\.\d+\.\d+$/.test(obsidian.version),'Obsidian 插件清单无效');
+  check(obsidian.id==='atoll-magpie-memory'&&obsidian.isDesktopOnly===true&&/^\d+\.\d+\.\d+$/.test(obsidian.version),'Obsidian 插件清单无效');
   for(const name of files.keys())if(name.startsWith(base))check(obsidianResources.includes(name.slice(base.length)),'Obsidian 发行资源不在白名单');
  }
  return {id:manifest.id,version:manifest.version,files:files.size,bytes:bytes.length,sha256:hash(bytes)};
@@ -88,18 +88,18 @@ export function verifyArchive(bytes) {
 export function verifyRelease({dist,npm}) {
  const catalog=JSON.parse(fs.readFileSync(path.join(dist,'stable.json'),'utf8'));
  const sums=new Map(fs.readFileSync(path.join(dist,'SHA256SUMS.txt'),'utf8').trim().split(/\r?\n/).map(line=>{
-  const match=/^([a-f0-9]{64})  ([a-z]+\.fish-plugin)$/.exec(line);check(match,'摘要列表格式无效');return [match[2],match[1]];
+  const match=/^([a-f0-9]{64})  ([a-z]+\.atoll-plugin)$/.exec(line);check(match,'摘要列表格式无效');return [match[2],match[1]];
  }));
  const results=[];
  for(const entry of catalog.plugins){
-  check(/^fish\.(feishu|clash|magpie)$/.test(entry.id),'目录插件 ID 无效');
-  const key=entry.id.slice(5),name=`${key}.fish-plugin`,bytes=fs.readFileSync(path.join(dist,name)),result=verifyArchive(bytes);
+  check(/^atoll\.(feishu|clash|magpie)$/.test(entry.id),'目录插件 ID 无效');
+  const key=entry.id.replace(/^atoll\./,''),name=`${key}.atoll-plugin`,bytes=fs.readFileSync(path.join(dist,name)),result=verifyArchive(bytes);
   check(result.id===entry.id&&result.version===entry.version,'包和目录的身份或版本不一致');
   check(result.sha256===entry.sha256&&result.sha256===sums.get(name)&&result.bytes===entry.bytes,'归档与目录/摘要列表不一致');
   if(npm){
    check(hash(fs.readFileSync(path.join(npm,key,name)))===result.sha256,'npm 与插件归档字节不一致');
    const pkg=JSON.parse(fs.readFileSync(path.join(npm,key,'package.json'),'utf8'));
-   check(pkg.version===entry.version&&pkg.name===`@fish-under-sea/fish-dock-plugin-${key}`,'npm 包身份或版本不一致');
+   check(pkg.version===entry.version&&pkg.name===`@fish-under-sea/atoll-plugin-${key}`,'npm 包身份或版本不一致');
   }
   results.push(result);
  }

@@ -7,7 +7,7 @@
 下载资源通过校验、安装提交时生成目录及说明。更新提交时使用该次发行版本刷新；更新失败恢复旧版说明。单纯下载失败不改活动目录。
 
 ```text
-.fish-dock/
+.atoll/
 ├── README.md
 ├── host/
 │   ├── README.md
@@ -18,7 +18,7 @@
 │   ├── exports/README.md
 │   ├── backups/README.md
 │   └── tmp/README.md
-├── .fishplugin-ourfreemodel/
+├── .atoll-plugin-magpie/
 │   ├── README.md
 │   ├── credentials/README.md
 │   ├── roster/README.md
@@ -31,24 +31,24 @@
     └── 同样的分类与说明
 ```
 
-仅为实际安装的插件创建数据目录。未安装的飞书、Clash、Magpie 不创建凭据占位目录，不自动填充或复制任何真实密钥。官方目录映射见 [开发者 README](developers/README.md)；OFM 已退役，其历史目录按当时版本口径保留。
+仅为实际安装的插件创建数据目录。未安装的飞书、Clash、Magpie 不创建凭据占位目录，不自动填充或复制任何真实密钥。官方目录映射见 [开发者 README](developers/README.md)。
 
 ## 2. 数据根 README 模板
 
 下列模板中的双花括号字段由安装器替换，值只能来自已校验清单和宿主版本信息，不从凭据文件读取。
 
 ```markdown
-# FISH Dock 数据目录
+# Atoll 数据目录
 
-Dock 版本：{{dockVersion}}
+Atoll 版本：{{dockVersion}}
 目录规范版本：{{storageSchemaVersion}}
 说明生成器版本：{{generatorVersion}}
 
-本目录保存本机 Dock 与已安装插件的持久化身份、凭据、花名册、密钥和配置。默认根为系统当前用户目录下的 .fish-dock；显式启动设置优先于 FISH_DOCK_HOME，其次使用系统默认。所有插件沿用同一宿主解析结果。
+本目录保存本机 Atoll 与已安装插件的持久化身份、凭据、花名册、密钥和配置。默认根为系统当前用户目录下的 .atoll；显式启动设置优先于 ATOLL_HOME，其次使用系统默认。所有插件沿用同一宿主解析结果。
 
-host 保存 Dock 自有数据。官方插件目录使用 .fishplugin- 前缀，第三方插件目录使用 .plugin.<publisher>.<name>。插件数据互不自动转移。
+host 保存 Atoll 自有数据。官方插件目录使用 .atoll-plugin- 前缀，第三方插件目录使用 .plugin.<publisher>.<name>。插件数据互不自动转移。
 
-切换数据根请使用 Dock 数据位置功能，由宿主停用服务、备份、复制并校验后切换。导入导出使用相对路径重新定位，不依赖原机器用户名或盘符。
+切换数据根请使用 Atoll 数据位置功能，由宿主停用服务、备份、复制并校验后切换。导入导出使用相对路径重新定位，不依赖原机器用户名或盘符。
 
 README 由版本管理自动刷新。个人补充请另存 USER-NOTES.md；说明中不要填写真实密钥或完整账号凭据。
 ```
@@ -60,11 +60,11 @@ README 由版本管理自动刷新。个人补充请另存 USER-NOTES.md；说�
 
 插件 ID：{{pluginId}}
 插件版本：{{pluginVersion}}
-Dock 版本：{{dockVersion}}
+Atoll 版本：{{dockVersion}}
 数据 schema：{{dataSchemaVersion}}
 存储目录键：{{storageDirectoryKey}}
 
-本目录由 Dock 在统一 .fish-dock 根目录下分配。使用宿主提供的路径，不自行拼接绝对路径。
+本目录由 Atoll 在统一 .atoll 根目录下分配。使用宿主提供的路径，不自行拼接绝对路径。
 
 credentials：原始凭据与刷新令牌。
 roster：账号花名册和账号关联信息。
@@ -90,7 +90,7 @@ tmp：安装、导入和导出的受控暂存。
 
 所属 ID：{{ownerId}}
 所属版本：{{ownerVersion}}
-Dock 版本：{{dockVersion}}
+Atoll 版本：{{dockVersion}}
 数据 schema：{{dataSchemaVersion}}
 目录分类：{{categoryName}}
 
@@ -98,7 +98,7 @@ Dock 版本：{{dockVersion}}
 
 {{operationNotes}}
 
-当前目录由统一存储上下文定位。复制恢复与导入导出通过 Dock 执行；说明不记录机器绝对路径或真实密钥。本说明随所属版本更新。
+当前目录由统一存储上下文定位。复制恢复与导入导出通过 Atoll 执行；说明不记录机器绝对路径或真实密钥。本说明随所属版本更新。
 ```
 
 | 分类 | `categoryDescription` | `operationNotes` |

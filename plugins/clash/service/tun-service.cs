@@ -1,5 +1,5 @@
-// FISH Dock · Clash TUN 服务宿主
-// 以 LocalSystem 身份持有 mihomo 内核，让普通权限的 Dock 也能开启 TUN。
+// Atoll · Clash TUN 服务宿主
+// 以 LocalSystem 身份持有 mihomo 内核，让普通权限的 Atoll 也能开启 TUN。
 //
 // 权限模型（与 clash-verge 的 Service Mode 同构）：
 //   service.ini —— 安装时由管理员写入：kernel（托管复制到 ProgramData 的只读内核）、
@@ -15,9 +15,9 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32;
 
-public sealed class FishClashTunService : ServiceBase
+public sealed class AtollClashTunService : ServiceBase
 {
-    private const string ServiceId = "FishClashTun";
+    private const string ServiceId = "AtollClashTun";
     private const double HostGoneGraceSeconds = 15.0;
     private const double PowerResumeGraceSeconds = 25.0;
     private Process child;
@@ -52,7 +52,7 @@ public sealed class FishClashTunService : ServiceBase
         Transient
     }
 
-    public FishClashTunService()
+    public AtollClashTunService()
     {
         ServiceName = ServiceId;
         CanStop = true;
@@ -77,7 +77,7 @@ public sealed class FishClashTunService : ServiceBase
 
     protected override void OnStart(string[] args)
     {
-        baseDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "FishDock", "clash-tun");
+        baseDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Atoll", "clash-tun");
         jobPath = Path.Combine(baseDir, "job.ini");
         serviceIniPath = Path.Combine(baseDir, "service.ini");
         logPath = Path.Combine(baseDir, "service.log");
@@ -437,6 +437,6 @@ public sealed class FishClashTunService : ServiceBase
 
     public static void Main()
     {
-        ServiceBase.Run(new FishClashTunService());
+        ServiceBase.Run(new AtollClashTunService());
     }
 }

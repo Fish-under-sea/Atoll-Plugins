@@ -1,14 +1,14 @@
-# 提交 issue 与 PR 的规则（FISH-DOCK-Plugins 插件仓）
+# 提交 issue 与 PR 的规则（Atoll-Plugins 插件仓）
 
 > 本仓管官方插件本体与商店目录（`catalog/stable.json` 是插件版本与摘要的唯一权威）。
-> **宿主（桌面 Dock 本身）的问题提到 `Fish-under-sea/FISH-Dock`**；插件只在宿主里表现出来的问题，先判断是哪一侧的契约。
+> **宿主（Atoll 桌面端本身）的问题提到 `Fish-under-sea/Atoll`**；插件只在宿主里表现出来的问题，先判断是哪一侧的契约。
 > 模板见 `.github/ISSUE_TEMPLATE/`：通用 issue 用 `issue.yml`。两条路都要过下面五关。
 
 ## 零、版本用 Milestone 表达
 
-- **版本 = 仓库的 Milestone**（右侧栏 Milestone 里选 `2.2.2` 这种），**不是标签**。
-- 插件版本号以 `catalog/stable.json` 为准；Milestone 写的是**计划在哪个插件版本修掉**（三插件同版发布，所以通常就是下一个 `2.x.y`）。
-- 一个 issue 只挂**一个** milestone；标签只表达**类型**，不表达版本；不要造「2.2.2 修复」这类版本标签。
+- **版本 = 仓库的 Milestone**（右侧栏 Milestone 里选 `3.0.0` 这种），**不是标签**。
+- 插件版本号以 `catalog/stable.json` 为准；Milestone 写的是**计划在哪个插件版本修掉**（例如 `3.0.x`）。
+- 一个 issue 只挂**一个** milestone；标签只表达**类型**，不表达版本；不要造「3.0.0 修复」这类版本标签。
 
 ## 一、先查重（必做）
 
@@ -40,7 +40,6 @@
 | `magpie` | Magpie 网关插件本体、内置页面插件（签到 / 探针）、预装基线、`service/magpie.exe` |
 | `clash` | Clash 代理插件（内核、订阅、节点、规则与连接页） |
 | `feishu` | 飞书通知插件（机器人、事件筛选、签名） |
-| `ofm` | OFM 本地模型插件——**已退役**，只用于标注历史条目 |
 | `catalog` | 商店目录、发版校验、npm 发包这类**不针对单个插件**的仓库级事务 |
 
 规则细节：

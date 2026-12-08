@@ -10,7 +10,7 @@ function fixture() {
  const main={dataset:{}},calls=[];
  let view={enabled:true,waiting:true,done:false,error:true,configured:true,signing:true,layout:'single',last:null};
  const context={document:{getElementById:id=>elements[id],querySelector:()=>main,querySelectorAll:()=>[]},
-  FishDock:{setLayout(){},call:async(method,params)=>{
+  Atoll:{setLayout(){},call:async(method,params)=>{
    calls.push({method,params});
    if(method==='feishu.save')view={...view,...params,configured:!params.clear};
    return view;

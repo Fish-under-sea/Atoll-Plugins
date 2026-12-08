@@ -7,7 +7,7 @@ const http=require('node:http');
 // 加载阶段就失败（Obsidian 只报「插件加载失败」，不给原因）。这里降级为
 // 可选：拿不到就退化成内置的最简实现，插件仍能打开，只是少了 GC 的辅助函数。
 let rules=null;
-try{ rules=require('./rules'); }catch(error){ console.error('[fish-magpie-memory] rules.js 缺失或损坏：'+(error&&error.message)); }
+try{ rules=require('./rules'); }catch(error){ console.error('[atoll-magpie-memory] rules.js 缺失或损坏：'+(error&&error.message)); }
 function fallbackRoleAgents(view){
  if(!view||!Array.isArray(view.agents))return [];
  return view.agents.map(a=>({id:a.id,name:a.name||a.id})).filter(a=>a.id);
@@ -22,7 +22,7 @@ function fallbackStatusLines(st,max=20){
  for(const m of (st.messages||[]).slice(-max)){const who=m.tool?m.tool:m.role||'';out.push(who?`${who} · ${m.text||''}`:(m.text||''))}
  return out;
 }
-const VIEW='fish-magpie-memory';
+const VIEW='atoll-magpie-memory';
 
 // The pairing file stays outside the vault. Never persist tokens with saveData().
 async function connection(vault){
@@ -104,18 +104,18 @@ class MagpieView extends ItemView{
  getDisplayText(){return 'Magpie 共享记忆'}
  getIcon(){return 'bird'}
  async onOpen(){
-  const root=this.contentEl;root.empty();root.addClass('fish-magpie');
-  root.createEl('h3',{text:'Magpie 共享记忆'});
-  root.createDiv({cls:'fish-note',text:'本机共用一个知识库。找记忆不发送笔记。对话与整理选文会交给下方「对话模型」；学习、整理、做梦这三件事交给下方「记忆 Agent」，不选模型。'});
+  const root=this.contentEl;root.empty();root.addClass('atoll-magpie');
+  root.createEl('h3',{text:'Atoll · Magpie 共享记忆'});
+  root.createDiv({cls:'atoll-note',text:'本机共用一个知识库。找记忆不发送笔记。对话与整理选文会交给下方「对话模型」；学习、整理、做梦这三件事交给下方「记忆 Agent」，不选模型。'});
   // Two kinds of action with two kinds of choice: a conversation picks a
   // model (the chat bridge), a memory task picks an agent (the memory
   // bridge). They are labelled apart so neither is mistaken for the other.
-  const chatRow=root.createDiv({cls:'fish-controls'});
-  chatRow.createEl('span',{cls:'fish-label',text:'对话模型'});
+  const chatRow=root.createDiv({cls:'atoll-controls'});
+  chatRow.createEl('span',{cls:'atoll-label',text:'对话模型'});
   this.select=chatRow.createEl('select',{attr:{'aria-label':'对话模型'}});this.select.addEventListener('change',()=>{this.model=this.select.value});
   this.button(chatRow,'刷新模型',()=>this.loadModels());
-  const agentRow=root.createDiv({cls:'fish-controls'});
-  agentRow.createEl('span',{cls:'fish-label',text:'记忆 Agent'});
+  const agentRow=root.createDiv({cls:'atoll-controls'});
+  agentRow.createEl('span',{cls:'atoll-label',text:'记忆 Agent'});
   this.roleSel=agentRow.createEl('select',{attr:{'aria-label':'记忆任务'}});
   for(const [v,t] of [['learn','学习对话'],['organize','整理记忆'],['dream','做梦']])this.roleSel.createEl('option',{text:t,value:v});
   this.roleSel.addEventListener('change',()=>{this.loadAgents();this.pollStatus()});
@@ -123,20 +123,20 @@ class MagpieView extends ItemView{
   this.agentSel.addEventListener('change',()=>{this.agent=this.agentSel.value});
   this.button(agentRow,'刷新 Agent',()=>this.loadAgents());
   this.button(agentRow,'重新配对检查',()=>this.checkPairing());
-  this.log=root.createDiv({cls:'fish-messages',attr:{'aria-label':'对话与检索结果','aria-live':'polite'}});
+  this.log=root.createDiv({cls:'atoll-messages',attr:{'aria-label':'对话与检索结果','aria-live':'polite'}});
   this.input=root.createEl('textarea',{attr:{placeholder:'输入问题或要查找的记忆','aria-label':'问题或记忆关键词'}});
-  const actions=root.createDiv({cls:'fish-controls'});
+  const actions=root.createDiv({cls:'atoll-controls'});
   this.send=this.button(actions,'发送',()=>this.chat());this.search=this.button(actions,'找记忆',()=>this.searchMemory());
   this.tidy=this.button(actions,'整理选文',()=>this.tidySelection());this.stop=this.button(actions,'停止',()=>this.controller?.abort());this.stop.disabled=true;
-  const memory=root.createDiv({cls:'fish-controls'});
+  const memory=root.createDiv({cls:'atoll-controls'});
   this.run=this.button(memory,'运行记忆任务',()=>this.runAgent());
   this.stopRun=this.button(memory,'停止记忆任务',()=>this.stopAgent());this.stopRun.disabled=true;
   this.pruneNow=this.button(memory,'清理 Magpie 对话',()=>this.pruneNow_());
-  const saves=root.createDiv({cls:'fish-controls'});
+  const saves=root.createDiv({cls:'atoll-controls'});
   this.button(saves,'保存新笔记',()=>this.saveNote());this.button(saves,'保存为记忆',()=>this.saveMemory());
   this.button(saves,'清空对话',()=>{if(this.controller)return;this.messages=[];this.result='';this.log.empty()});
-  this.status=root.createDiv({cls:'fish-status',attr:{role:'status'}});
-  this.runLog=root.createDiv({cls:'fish-run',attr:{'aria-label':'记忆任务进度','aria-live':'polite'}});
+  this.status=root.createDiv({cls:'atoll-status',attr:{role:'status'}});
+  this.runLog=root.createDiv({cls:'atoll-run',attr:{'aria-label':'记忆任务进度','aria-live':'polite'}});
   await Promise.all([this.loadModels(),this.loadAgents()]);
   await this.pollStatus();
  }
@@ -144,10 +144,10 @@ class MagpieView extends ItemView{
  showError(e){
   if(e?.name==='AbortError'){this.status.setText('已停止，本次未完成的回复不加入对话');return}
   if(e?.pairingError||e?.statusCode===401||e?.statusCode===403||e?.code==='ENOENT'){
-   this.status.setText(`未配对：${e.message}。请在 Dock / Magpie 完成知识库配对后点击「重新配对检查」。`);
+   this.status.setText(`未配对：${e.message}。请在 Atoll / Magpie 完成知识库配对后点击「重新配对检查」。`);
    return;
   }
-  this.status.setText(`${e.message}。请确认 Dock 中 Magpie 已启动，再刷新重试。`);
+  this.status.setText(`${e.message}。请确认 Atoll 中 Magpie 已启动，再刷新重试。`);
  }
  async checkPairing(){
   if(this.controller)return;
@@ -183,7 +183,7 @@ class MagpieView extends ItemView{
   }catch(e){this.showError(e)}
  }
  busy(on){this.send.disabled=on;this.search.disabled=on;this.tidy.disabled=on;this.select.disabled=on;this.stop.disabled=!on}
- message(role,text){const box=this.log.createDiv({cls:'fish-message'});box.createEl('strong',{cls:'fish-role',text:role});return box.createDiv({cls:'fish-answer',text})}
+ message(role,text){const box=this.log.createDiv({cls:'atoll-message'});box.createEl('strong',{cls:'atoll-role',text:role});return box.createDiv({cls:'atoll-answer',text})}
  async chat(prompt=this.input.value){
   if(this.controller||!prompt.trim())return;if(!this.model)throw Error('请先选择可用模型');
   const pending=[...this.messages,{role:'user',content:prompt}];
@@ -200,7 +200,7 @@ class MagpieView extends ItemView{
   if(this.controller)return;const q=this.input.value.trim();if(!q)return;
   this.controller=new AbortController();this.busy(true);this.status.setText('正在本机查找…');
   try{const result=await call(this.app.vault,'/api/fish-vault/search',{q},{signal:this.controller.signal});this.message('找记忆',q);
-   for(const hit of result.hits||[]){const b=this.log.createEl('button',{cls:'fish-hit',text:`${hit.title||hit.id||'记忆'}\n${hit.text||hit.snippet||''}`});if(hit.path)b.addEventListener('click',()=>this.app.workspace.openLinkText(hit.path,'',false));else b.disabled=true}
+   for(const hit of result.hits||[]){const b=this.log.createEl('button',{cls:'atoll-hit',text:`${hit.title||hit.id||'记忆'}\n${hit.text||hit.snippet||''}`});if(hit.path)b.addEventListener('click',()=>this.app.workspace.openLinkText(hit.path,'',false));else b.disabled=true}
    this.status.setText((result.hits||[]).length?`找到 ${result.hits.length} 条；未调用模型`:'没有找到匹配内容；可换一个关键词');
   }finally{this.controller=null;this.busy(false)}
  }
@@ -243,7 +243,7 @@ class MagpieView extends ItemView{
   try{st=await call(this.app.vault,'/api/fish-vault/memory/agents/status?role='+role)}catch(e){this.showError(e);return}
   const lines=rules?rules.statusLines(st):fallbackStatusLines(st);
   this.runLog.empty();
-  for(const line of lines)this.runLog.createDiv({cls:'fish-runline',text:line});
+  for(const line of lines)this.runLog.createDiv({cls:'atoll-runline',text:line});
   const running=!!st?.running;
   this.stopRun.disabled=!running;this.run.disabled=running;
   if(running)this.poll=setTimeout(()=>this.pollStatus(),2000);

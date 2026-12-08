@@ -39,17 +39,17 @@ function launchGateway(port){
   .finally(()=>{launching=null;});
  return launching;
 }
-const plugin=createPlugin({id:'fish.magpie',activate:async context=>{
+const plugin=createPlugin({id:'atoll.magpie',activate:async context=>{
  pluginContext=context;
  const runtime=createRuntime(context,{sourceVault:defaultSourceVault(),connectObsidian:true,dockTheme:dockThemeBridge,onGlassState:on=>{magpieGlassOn=!!on}});
  // gateway 会把启动异常换成人话（原始 code 就丢了），这里留一份给失败日志和重试判定。
  const tracked={async start(options){try{return await runtime.start(options)}catch(error){lastFailure=error;throw error}}};
  service=createGateway({context,runtime:tracked,kind:'magpie',defaultExecutable:defaultExecutable});await service.load();
  await repairPackagedExecutable();
- // 宿主只在「随 Dock 启动」这一次传 FISH_PLUGIN_AUTOSTART=1（#22）。那一次把
+ // 宿主只在「随 Atoll 启动」这一次传 ATOLL_PLUGIN_AUTOSTART=1（#22）。那一次把
  // 本机服务拉起来；安装、点启用、回滚都不传 1，服务等用户自己点。
  const autostartView=service.view();
- if(process.env.FISH_PLUGIN_AUTOSTART==='1'&&autostartView.state==='stopped')void launchGateway(autostartView.port);
+ if(process.env.ATOLL_PLUGIN_AUTOSTART==='1'&&autostartView.state==='stopped')void launchGateway(autostartView.port);
 },deactivate:async()=>{await service?.stop()},commands:{
  'knowledge.view':async()=>{
   const data=path.join(pluginContext.dataDirectory,'credentials','magpie-runtime','data'),{root}=vaultPaths(data);

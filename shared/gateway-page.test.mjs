@@ -15,7 +15,7 @@ function fixture({knowledge=false,callKnowledge}={}) {
  const calls=[],timers=[];
  const context={document:{getElementById:id=>elements[id],body:{dataset:{}}},
   setTimeout:callback=>{timers.push(callback);return timers.length},clearTimeout(){},
-  FishDock:{call:async(method,params)=>{
+  Atoll:{call:async(method,params)=>{
    calls.push({method,params});if(fail&&method==='gateway.save')throw Error('保存失败');
    if(method.startsWith('knowledge.')){
     if(callKnowledge)return callKnowledge(method,params);
@@ -129,7 +129,7 @@ test('读取提示状态失败保持隐藏，设置入口可重试',async()=>{
 });
 
 
-test('gateway-page 转发 FishDock.theme 并同步 magpieGlassOn 与透明 CSS 规则', async () => {
+test('gateway-page 转发 Atoll.theme 并同步 magpieGlassOn 与透明 CSS 规则', async () => {
  let onTheme = null;
  const calls = [];
  const elements = Object.fromEntries(
@@ -142,7 +142,7 @@ test('gateway-page 转发 FishDock.theme 并同步 magpieGlassOn 与透明 CSS �
  const context = {
   document: { getElementById: (id) => elements[id], documentElement: docEl, body: { dataset: {} } },
   setTimeout: () => 1, clearTimeout() {},
-  FishDock: {
+  Atoll: {
    theme: { onChange(fn) { onTheme = fn; } },
    call: async (method, params) => {
     calls.push({ method, params });
@@ -156,7 +156,7 @@ test('gateway-page 转发 FishDock.theme 并同步 magpieGlassOn 与透明 CSS �
  await flush();
 
  assert.equal(docEl.dataset.magpieGlass, '1', 'magpieGlassOn=true 时设置 data-magpie-glass=1');
- assert.equal(typeof onTheme, 'function', '订阅了 FishDock.theme.onChange');
+ assert.equal(typeof onTheme, 'function', '订阅了 Atoll.theme.onChange');
  const snap = { dockMode: 'glass', appearance: { glass: { enabled: true, cardOp: 22 } } };
  onTheme(snap);
  onTheme(structuredClone(snap));

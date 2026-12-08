@@ -6,14 +6,14 @@ import {once} from 'node:events';
 import {createInterface} from 'node:readline';
 import http from 'node:http';
 import assert from 'node:assert/strict';
-const current=process.env.FISH_TEST_CURRENT_MAGPIE;
+const current=process.env.ATOLL_TEST_CURRENT_MAGPIE;
 const {preparePortableRuntime}=await import(current?pathToFileURL(path.join(current,'plugins/magpie/portable-runtime.mjs')):new URL('../portable-runtime.mjs',import.meta.url));
 const {createRuntime}=await import(current?pathToFileURL(path.join(current,'plugins/magpie/runtime.mjs')):new URL('../runtime.mjs',import.meta.url));
 import {freePort} from '../embed-proxy.mjs';
 
-const root=process.env.FISH_TEST_ROOT;
+const root=process.env.ATOLL_TEST_ROOT;
 assert.ok(root&&process.env.HOME===root&&process.env.USERPROFILE===root);
-const previous=process.env.FISH_TEST_PREVIOUS_MAGPIE;
+const previous=process.env.ATOLL_TEST_PREVIOUS_MAGPIE;
 const {preparePortableRuntime:oldPrepare}=await import(pathToFileURL(path.join(previous,'plugins/magpie/portable-runtime.mjs')));
 const source=path.join(previous,'service/magpie.exe'),credentials=path.join(root,'credentials');
 const legacy=await oldPrepare(source,credentials);
@@ -31,7 +31,7 @@ let seq=0;const ask=(method,params)=>new Promise((resolve,reject)=>{const id=++s
 let instance;
 try{
  await once(mcp,'spawn');
- await ask('initialize',{protocolVersion:'2024-11-05',capabilities:{},clientInfo:{name:'fish-upgrade-fixture',version:'1.0.0'}});
+ await ask('initialize',{protocolVersion:'2024-11-05',capabilities:{},clientInfo:{name:'atoll-upgrade-fixture',version:'3.0.0'}});
  mcp.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
  await ask('ping');
  // 旧发行代码在同一场景向固定目标替换字节时确实被 Windows 阻止。
@@ -40,11 +40,11 @@ try{
   await assert.rejects(fs.rename(probe,legacy.executable),e=>['EPERM','EACCES','EBUSY'].includes(e.code));
   await fs.unlink(probe);
  }
- const prepared=await preparePortableRuntime(process.env.FISH_TEST_MAGPIE,credentials);
+ const prepared=await preparePortableRuntime(process.env.ATOLL_TEST_MAGPIE,credentials);
  assert.notEqual(prepared.executable,legacy.executable);assert.equal(prepared.data,legacy.data);
  await ask('ping');assert.equal(mcp.exitCode,null);
  const values=new Map(),context={dataDirectory:root,secrets:{read:async(c,n)=>values.get(`${c}/${n}`),write:async(c,n,v)=>values.set(`${c}/${n}`,v)}};
- instance=await createRuntime(context).start({executable:process.env.FISH_TEST_MAGPIE,port:await freePort()});
+ instance=await createRuntime(context).start({executable:process.env.ATOLL_TEST_MAGPIE,port:await freePort()});
  const response=await fetch(instance.url,{redirect:'manual'});assert.equal(response.status,303);
  await instance.stop();instance=null;
  await ask('ping');assert.equal(mcp.exitCode,null,'停止 Dock 服务不得结束外部旧 MCP');

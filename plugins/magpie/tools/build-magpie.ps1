@@ -1,10 +1,10 @@
-# 可复现构建脚本：magpie Windows amd64。
+﻿# 可复现构建脚本：magpie Windows amd64。
 # 依据上游 Makefile 的 release-windows 目标（两段式：launcher .com + 主 exe）。
 # 本机无 make，故手写等价流程；本机 Schannel 坏，go 只走 GOPROXY（goproxy.cn），不用 curl/IWR。
 #
 # 用法：
 #   pwsh -File build-magpie.ps1                                  # 干净基线，版本标识跟随下面默认的 tag
-#   pwsh -File build-magpie.ps1 -VersionTag v0.1.2336+fish.3 -FileVersion 0.1.2336.3 -ProductName "magpie fish"
+#   pwsh -File build-magpie.ps1 -VersionTag v0.1.5940+fish.54 -FileVersion 0.1.5940.54 -ProductName "magpie atoll"
 #   pwsh -File build-magpie.ps1 -UpstreamRoot ..\upstream-2336    # 上游升级时指向新 tag 的 worktree
 [CmdletBinding()]
 param(
@@ -12,7 +12,7 @@ param(
   # 留空即读它；显式传则覆盖。
   [string]$VersionTag = '',
   [string]$FileVersion = '',
-  [string]$ProductName = 'magpie',
+  [string]$ProductName = 'magpie atoll',
   # 自带的 winres.json（带 fish 标记的版本资源）；留空用 upstream 的 build/windows/winres.json
   [string]$WinresJson = '',
   # 上游源码目录；留空用本目录旁的 upstream

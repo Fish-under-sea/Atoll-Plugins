@@ -13,11 +13,11 @@ function setStatus(kind,text){
 function applyLayout(layout){
  document.querySelector('main').dataset.layout=layout;
  document.querySelectorAll('[data-layout]').forEach(button=>{if(button.tagName==='BUTTON')button.setAttribute('aria-pressed',String(button.dataset.layout===layout))});
- FishDock.setLayout(layout);
+ Atoll.setLayout(layout);
 }
 for(const button of document.querySelectorAll('button[data-layout]'))button.onclick=async()=>{
  button.disabled=true;
- try{const value=await FishDock.call('feishu.layout',{layout:button.dataset.layout});applyLayout(value.layout)}
+ try{const value=await Atoll.call('feishu.layout',{layout:button.dataset.layout});applyLayout(value.layout)}
  catch{setStatus('bad','布局保存失败，请重试')}
  finally{button.disabled=false}
 };
@@ -57,17 +57,17 @@ $('settings').addEventListener('submit',event=>{
  void run(async()=>{
   const config=Object.fromEntries(flags.map(key=>[key,$(key).checked]));
   Object.assign(config,{webhook:$('webhook').value,secret:$('secret').value,clearSecret:$('clearSecret').checked});
-  paint(await FishDock.call('feishu.save',config));
+  paint(await Atoll.call('feishu.save',config));
   return '配置已保存';
  });
 });
 $('test').onclick=()=>run(async()=>{
- const answer=await FishDock.call('feishu.test');
- paint(await FishDock.call('feishu.view'));
+ const answer=await Atoll.call('feishu.test');
+ paint(await Atoll.call('feishu.view'));
  if(!answer.ok)return {tone:'bad',text:`测试发送失败，错误码：${answer.code}`};
  return '测试通知已发送';
 });
-$('refresh').onclick=()=>run(async()=>paint(await FishDock.call('feishu.view')));
+$('refresh').onclick=()=>run(async()=>paint(await Atoll.call('feishu.view')));
 /* 清除两步确认：打开时焦点落在「取消」，Esc 与取消都退回「清除」按钮；
    确认后由 run() 的 finally 在解禁之后把焦点放回「清除」（见上面的 refocus）。 */
 function setExpanded(open){$('clear').setAttribute('aria-expanded',String(open))}
@@ -78,10 +78,10 @@ $('cancel-clear').onclick=closeClear;
 $('clear-confirm').onkeydown=event=>{if(event.key==='Escape'){event.preventDefault();closeClear()}};
 $('confirm-clear').onclick=()=>run(async()=>{
  const settings=Object.fromEntries(flags.map(key=>[key,$(key).checked]));
- paint(await FishDock.call('feishu.save',{...settings,enabled:false,clear:true}));
+ paint(await Atoll.call('feishu.save',{...settings,enabled:false,clear:true}));
  $('clear-confirm').hidden=true;
  setExpanded(false);
  refocus='clear';
  return '机器人凭据已清除，自动通知已关闭';
 });
-void run(async()=>paint(await FishDock.call('feishu.view')));
+void run(async()=>paint(await Atoll.call('feishu.view')));

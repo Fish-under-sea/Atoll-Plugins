@@ -11,14 +11,14 @@ import {preparePortableRuntime} from '../portable-runtime.mjs';
 import {checkRelay} from './relay-check.mjs';
 import {checkVault} from './vault-check.mjs';
 
-const root=process.env.FISH_TEST_ROOT;
+const root=process.env.ATOLL_TEST_ROOT;
 assert.ok(root&&process.env.HOME===root&&process.env.USERPROFILE===root);
 const values=new Map(),context={dataDirectory:root,secrets:{read:async(c,n)=>values.get(`${c}/${n}`),write:async(c,n,v)=>values.set(`${c}/${n}`,v)}};
 // Native background catalog/news requests are refused locally, never forwarded.
 const deny=http.createServer((req,res)=>{res.writeHead(502);res.end()});
 deny.on('connect',(req,socket)=>socket.end('HTTP/1.1 502 Bad Gateway\r\n\r\n'));
 deny.listen(0,'127.0.0.1');await once(deny,'listening');
-const portable=await preparePortableRuntime(process.env.FISH_TEST_MAGPIE,path.join(root,'credentials'));
+const portable=await preparePortableRuntime(process.env.ATOLL_TEST_MAGPIE,path.join(root,'credentials'));
 await fs.writeFile(path.join(portable.data,'settings.json'),JSON.stringify({noAutoUpdate:true,noAccountDiscovery:true,noStats:true,noUsageStats:true,noWSLAgents:true,proxy:`http://127.0.0.1:${deny.address().port}`,lang:'en'}));
 const fixture=path.join(root,'内部插件 usage glance');await fs.mkdir(path.join(fixture,'page'),{recursive:true});
 await fs.writeFile(path.join(fixture,'package.json'),JSON.stringify({name:'magpie-usage-glance',version:'0.1.0',magpie:{page:{title:'Usage glance',titles:{zh:'用量速览'},file:'page/index.html'},permissions:['usage:summary']}}));
@@ -35,7 +35,7 @@ async function login(){
  return entry.headers.get('set-cookie').split(';')[0];
 }
 try{
- instance=await runtime.start({executable:process.env.FISH_TEST_MAGPIE,port,gatewayPort});
+ instance=await runtime.start({executable:process.env.ATOLL_TEST_MAGPIE,port,gatewayPort});
  const cookie=await login(),origin=new URL(instance.url).origin;
  // Native authentication and the Dock cookie-injecting proxy are different
  // boundaries: test both, not a stale 401 expectation on the trusted proxy.
@@ -63,14 +63,14 @@ try{
  assert.equal(framed.status,403);
  console.log('PASS native: token files + relative bridge/app 200; native unauthenticated API 401; Dock proxy supplies cookie; same-token assets only; allowed read 0 calls; undeclared/framed read 403');
  const scriptResponse=await fetch(origin+'/app.js',{headers:{cookie}});assert.equal(scriptResponse.status,200);
- const script=await scriptResponse.text();new Script(script);assert.match(script,/版本由 FISH Dock 插件管理/);
+ const script=await scriptResponse.text();new Script(script);assert.match(script,/版本由 Atoll 插件管理/);
  assert.ok(script.includes("about.querySelectorAll('.update-pill-row,.update-auto-row"),'更新控件由定点 DOM 处理移除，普通配置行不切掉');
  const update=await (await fetch(origin+'/api/update/check',{method:'POST',headers:{cookie}})).json();assert.equal(update.managed,true);
 
- if(process.env.FISH_TEST_PLAYWRIGHT){
-  const {chromium}=createRequire(import.meta.url)(process.env.FISH_TEST_PLAYWRIGHT);
-  browser=await chromium.launch({headless:true,...(process.env.FISH_TEST_BROWSER?{executablePath:process.env.FISH_TEST_BROWSER}:{})});
-  const evidence=process.env.FISH_TEST_EVIDENCE;if(evidence)await fs.mkdir(evidence,{recursive:true});
+ if(process.env.ATOLL_TEST_PLAYWRIGHT){
+  const {chromium}=createRequire(import.meta.url)(process.env.ATOLL_TEST_PLAYWRIGHT);
+  browser=await chromium.launch({headless:true,...(process.env.ATOLL_TEST_BROWSER?{executablePath:process.env.ATOLL_TEST_BROWSER}:{})});
+  const evidence=process.env.ATOLL_TEST_EVIDENCE;if(evidence)await fs.mkdir(evidence,{recursive:true});
   for(const baseline of [true,false]){
    const bc=await browser.newContext(),tab=await bc.newPage(),errors=[],failures=[];
    // A normal browser prompts for loopback access; the Tauri shell has its
@@ -110,7 +110,7 @@ try{
     assert.deepEqual(restrictions,{network:false,storage:false,parentAccess:false});
      await outer.locator('#prefs').dispatchEvent('click');
      await outer.locator('[data-set="about"]').dispatchEvent('click');
-     await outer.locator('#about').getByText('版本由 FISH Dock 插件管理，请在 Dock 插件页更新').waitFor({state:'attached'});
+     await outer.locator('#about').getByText('版本由 Atoll 插件管理，请在 Atoll 插件页更新').waitFor({state:'attached'});
      assert.equal(await outer.locator('.update-auto-row, .update-every-row, .update-download-row, .update-restart-row, .update-pill-row').count(),0);
      assert.equal(await outer.locator('#about > .row').first().locator('button').count(),0);
      assert.equal(await outer.locator('.whatsnew-row').count(),0);
@@ -131,13 +131,13 @@ try{
   assert.deepEqual(await child.evaluate(async()=>{let network=false,parentAccess=false;try{await fetch('/api/state');network=true}catch{}try{void parent.document;parentAccess=true}catch{}return {network,parentAccess}}),{network:false,parentAccess:false});
   await bc.close();
   console.log('PASS browser: adding self-only ancestors rejects Dock nesting; token-scoped pages render 0 calls; external network/storage/parent access remain blocked even in another embedding page');
- }else console.log('SKIP browser: set FISH_TEST_PLAYWRIGHT to the installed playwright module');
+ }else console.log('SKIP browser: set ATOLL_TEST_PLAYWRIGHT to the installed playwright module');
 
  await checkVault({data:portable.data,origin,cookie,gatewayPort:instance.gatewayPort});
  await checkRelay({origin,cookie,data:portable.data});
  await instance.stop();assert.equal(instance.alive(),false);
  await assert.rejects(fetch(origin+'/',{signal:AbortSignal.timeout(1000)}));
- instance=await runtime.start({executable:process.env.FISH_TEST_MAGPIE,port,gatewayPort});
+ instance=await runtime.start({executable:process.env.ATOLL_TEST_MAGPIE,port,gatewayPort});
  const newCookie=await login();
  assert.equal((await fetch(origin+entry.url)).status,404);
  const next=await (await fetch(origin+'/api/plugin-pages',{headers:{cookie:newCookie}})).json();

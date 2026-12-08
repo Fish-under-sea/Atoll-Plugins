@@ -80,8 +80,8 @@ export async function embedProxy({port,upstreamPort,key='',retries=2,delays=[120
  openFolder=(target,options)=>openInExplorer(target,spawn,process.platform,options),chooseFolder=null,
  fallbackChoice=defaultFallbackChoice,home=os.homedir(),obsidian=null,dockTheme=null,onGlassState=null}){
  const sockets=new Set(),sseClients=new Set(),lifetime=new AbortController();
- const revealEnabled=String(process.env.FISH_MAGPIE_REVEAL??'')!=='0';
- // Dock 把管理页装在跨站 iframe 里（宿主是 tauri://），浏览器不会把 magpie 那条
+ const revealEnabled=String(process.env.ATOLL_MAGPIE_REVEAL??'')!=='0';
+ // Atoll 把管理页装在跨站 iframe 里（宿主是 tauri://），浏览器不会把 magpie 那条
  // SameSite=None/Partitioned 的鉴权 cookie 带回来：HTML 能出来，boot.js / app.css
  // 全 401，用户看到的就是「界面全错、内容空白、字体回退」。这里由代理在转发时
  // 无条件补上鉴权 cookie——浏览器带不带都不影响，页面恢复。
@@ -129,7 +129,7 @@ export async function embedProxy({port,upstreamPort,key='',retries=2,delays=[120
   }
   if(/^\/api\/(?:update|whatsnew)(?:\/|$)/.test(pathname)){
    req.resume();res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});
-   res.end(JSON.stringify({managed:true,state:'managed',releases:[],message:'版本由 FISH Dock 插件管理'}));return;
+   res.end(JSON.stringify({managed:true,state:'managed',releases:[],message:'版本由 Atoll 插件管理'}));return;
   }
   const headers={...req.headers};let body;
   const revealPath=revealEnabled&&(REVEAL_ROUTES.has(pathname)||pathname==='/api/library/browser/setup');
@@ -264,7 +264,7 @@ export async function embedProxy({port,upstreamPort,key='',retries=2,delays=[120
        const output=Buffer.from(managedUpdateScript(raw));
        delete headers['transfer-encoding'];delete headers.etag;delete headers['content-encoding'];headers['content-length']=String(output.length);headers['cache-control']='no-store';
        res.writeHead(200,headers);res.end(output);
-      }catch{res.writeHead(502);res.end('Magpie 管理页版本与 Dock 适配层不匹配')}
+      }catch{res.writeHead(502);res.end('Magpie 管理页版本与 Atoll 适配层不匹配')}
       return;
      }
      let text=raw;

@@ -27,10 +27,10 @@ const PID_REUSE_SLACK_MS=5000;
 // 停止时「探活 + 收尾」的加总预算（C6）：控制器永远不回时，stop() 必须在 2 秒内返回。
 // 系统代理已经在第一件事里还回去了，这里的等待只为把内核状态说准，不值得拖住页面。
 const KERNEL_STOP_BUDGET_MS=1600;
-// 解释器候选：FISH_PWSH 覆盖（tun.mjs 也用这个）→ powsh → Windows PowerShell 5.1
+// 解释器候选：ATOLL_PWSH 覆盖（tun.mjs 也用这个）→ pwsh → Windows PowerShell 5.1
 // （5.1 同样能算 Get-Process 的 StartTime；没有 pwsh 的机器不能让清理能力整个失效）。
 function powershellCandidates() {
-  const list=[process.env.FISH_PWSH,'pwsh','powershell.exe'].filter(value=>typeof value==='string'&&value.trim());
+  const list=[process.env.ATOLL_PWSH,'pwsh','powershell.exe'].filter(value=>typeof value==='string'&&value.trim());
   return [...new Set(list)];
 }
 function defaultProcessStartedAt(pid) {
@@ -307,7 +307,7 @@ export function createClash({context,runtime,request:injectedRequest,fetch:fetch
   async function config() {
     if(!loading)loading=(async()=>{
       const saved=JSON.parse(await context.storage.read('config','clash.json')||'{}');
-      const legacy=/\/packages\/fish\.clash\/\d+\.\d+\.\d+\/[a-f0-9]{64}\/service\/mihomo\.exe$/i;
+      const legacy=/\/packages\/(?:atoll|fish)\.clash\/\d+\.\d+\.\d+\/[a-f0-9]{64}\/service\/mihomo\.exe$/i;
       const bundled=saved.bundled===true||legacy.test(String(saved.kernel).replaceAll('\\','/'));
       const tunEnabled=saved.tun?.enable===true;
       settings={kernel:saved.kernel??defaultKernel,mixedPort:saved.mixedPort??defaults.mixedPort,

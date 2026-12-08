@@ -129,9 +129,9 @@
  INVALID_PAYLOAD:'插件页面请求无法序列化为 JSON：请重试；仍失败请打开插件日志查看原因',
  COMMAND_FAILED:'这次操作插件没能完成：请重试；仍失败请打开插件日志查看原因',
   NOT_ACTIVE:'插件尚未启用：回到插件页启用后重试',
-  UNKNOWN_METHOD:'宿主与插件版本不匹配（页面要的方法插件没有）：请更新插件到 2.2.0 后重试',
-  CAPABILITY_REQUIRED:'宿主与插件版本不匹配（插件没声明所需能力）：请更新插件到 2.2.0 后重试',
-  BAD_HANDSHAKE:'插件没能与 Dock 完成握手：请重新安装该插件；仍失败请打开插件日志',
+  UNKNOWN_METHOD:'宿主与插件版本不匹配（页面要的方法插件没有）：请更新插件到 3.0.0 后重试',
+  CAPABILITY_REQUIRED:'宿主与插件版本不匹配（插件没声明所需能力）：请更新插件到 3.0.0 后重试',
+  BAD_HANDSHAKE:'插件没能与 Atoll 完成握手：请重新安装该插件；仍失败请打开插件日志',
   HANDSHAKE_REQUIRED:'插件会话尚未就绪：请关闭并重新打开插件页面后重试',
   OPERATION_ERROR:'插件操作未完成：请刷新后重试；仍失败请打开插件日志查看原因'};
  // 宿主自己的两句话没有错误码，按原文折叠：15 秒 RPC 上限撞上时，用户看到的必须是
@@ -361,7 +361,7 @@
   error='';say('');lastError=null;revision++;
   draw();schedule();
   try{
-   const result=await FishDock.call(`clash.${method}`,params);
+   const result=await Atoll.call(`clash.${method}`,params);
    applyView(result);afterSuccess(method,params);
    return true;
   }catch(e){
@@ -377,7 +377,7 @@
   const controller=new AbortController();
   ops.set(key,{controller,since:Date.now(),label,method,params});
   const prev=view;apply();error='';say('');lastError=null;revision++;draw();
-  try{const result=await FishDock.call(`clash.${method}`,params);applyView(result);return true}
+  try{const result=await Atoll.call(`clash.${method}`,params);applyView(result);return true}
   catch(e){revert?.();applyView(prev);error=`${label}失败：${reason(e)}；未生效，已回到原状态`;lastError=null;return false}
   finally{ops.delete(key);draw();schedule()}
  }
@@ -390,7 +390,7 @@
   if(polling||composing){if(composing)pendingDraw=true;schedule();return}
   polling=true;const requestedRevision=revision;
   try{
-   const next=await FishDock.call('clash.view');
+   const next=await Atoll.call('clash.view');
    if(requestedRevision===revision){
     applyView(next);lastUpdatedAt=Date.now();pollFails=0;
     // H1：结构性变化才整块重绘，否则只改进读数节点。
@@ -522,7 +522,7 @@
   const envHint='为 AGY / CLI 工具写入用户环境变量 HTTP_PROXY / HTTPS_PROXY / NO_PROXY';
   return card('网络设置',`<div class="switch-list">
    <div class="switch-row"><strong>系统代理</strong>
-    ${button('proxy',system?'关闭':'开启',`role="switch" aria-checked="${system}" title="${esc(proxyReason||'由 Dock 写入，停止内核时还原')}"`,opBusy||(!view.running&&!system))}</div>
+    ${button('proxy',system?'关闭':'开启',`role="switch" aria-checked="${system}" title="${esc(proxyReason||'由 Atoll 写入，停止内核时还原')}"`,opBusy||(!view.running&&!system))}</div>
    <div class="switch-row"><strong>TUN 虚拟网卡</strong>
     ${button('tun-toggle',view.tunSwitching?'切换中…':tun?'关闭':'开启',`role="switch" aria-checked="${tun}" title="${esc(tunHint)}"`,opBusy||!view.configured||(!tunInstalled&&!tun)||(!view.running&&!tun))}</div>
    <div class="switch-row"><strong>环境变量代理</strong>
@@ -705,14 +705,14 @@
  // ── 外观：背景图片 + 分区域液态玻璃 + 字体颜色 ──
  // look 与 view 分开：外观是界面偏好，不是内核状态，所以它不随 clash.view 的轮询回传，
  // 内核没起来时也能调；轮询只改 data-live 节点，不会重绘这里，滑块拖动期间不会被拉回。
- // 三个区域与 appearance.mjs 的 GLASS_REGIONS 同源；「跟随」对接 FISH Dock 宿主玻璃/字体 Hook。
+ // 三个区域与 appearance.mjs 的 GLASS_REGIONS 同源；「跟随」对接 Atoll 宿主玻璃/字体 Hook。
  const GLASS_PRESETS={follow:'跟随',off:'关闭',light:'轻透',balanced:'均衡',clear:'全透',custom:'自定义'};
  const GLASS_REGIONS=[['main','卡片','概览卡、订阅卡、TUN 框与确认条'],['overlay','浮层','下拉列表与撤销条'],['control','控件','按钮、输入框与下拉']];
  const clampNum=(v,lo,hi,fb)=>{const n=Number(v);return Number.isFinite(n)?Math.min(hi,Math.max(lo,Math.round(n))):fb};
  let look=null,lookErr='',lookSeq=0;
- let dockTheme=typeof FishDock!=='undefined'?FishDock?.theme?.current?.()??null:null;
- if(typeof FishDock!=='undefined'&&typeof FishDock?.theme?.onChange==='function'){
-  FishDock.theme.onChange(t=>{
+ let dockTheme=typeof Atoll!=='undefined'?Atoll?.theme?.current?.()??null:null;
+ if(typeof Atoll!=='undefined'&&typeof Atoll?.theme?.onChange==='function'){
+  Atoll.theme.onChange(t=>{
    dockTheme=t;
    applyLook();
    if(section==='appearance'&&(look?.glass?.preset==='follow'||look?.fontFollow||look?.fontDarkOn))draw();
@@ -742,7 +742,7 @@
  }
  async function loadLook(){
   const seq=++lookSeq;
-  try{const next=await FishDock.call('clash.appearance');if(seq!==lookSeq)return;look=next;lookErr='';applyLook();if(section==='appearance')draw()}
+  try{const next=await Atoll.call('clash.appearance');if(seq!==lookSeq)return;look=next;lookErr='';applyLook();if(section==='appearance')draw()}
   catch(e){if(seq!==lookSeq)return;lookErr=reason(e);if(section==='appearance')draw()}
  }
  // applyLook 只写 CSS 变量：不重建 DOM，所以拖动滑块时是连续的画面，不是一帧一帧重绘。
@@ -830,7 +830,7 @@
    </div></div>`;
   let fontBody='';
   if(a.fontFollow){
-   fontBody='<p class="fc-hint">当前跟随 FISH Dock 宿主字体颜色设置。</p>';
+   fontBody='<p class="fc-hint">当前跟随 Atoll 宿主字体颜色设置。</p>';
   }else{
    fontBody=`<div class="fc-row"><span class="fc-name">深色单独设置</span>
     <div class="segmented" role="group" aria-label="深色单独设置">
@@ -858,13 +858,13 @@
     <p class="muted small">遮挡越高，壁纸越淡、文字越清楚；0 是完全不遮。</p>
    </section>
    <section class="look-card"><h3>液态玻璃</h3>
-    <p class="muted small">支持一键「跟随」Dock 玻璃，或按区域单独调；不透明度 100% 且模糊 0 就是原来的实底。</p>
+    <p class="muted small">支持一键「跟随」Atoll 玻璃，或按区域单独调；不透明度 100% 且模糊 0 就是原来的实底。</p>
     <div class="segmented look-presets" role="group" aria-label="液态玻璃预设">${presets}</div>
-    ${active==='follow'?'<p class="fc-hint">当前跟随 FISH Dock 宿主玻璃设置；拖动下方滑块将切换为自定义。</p>':''}
+    ${active==='follow'?'<p class="fc-hint">当前跟随 Atoll 宿主玻璃设置；拖动下方滑块将切换为自定义。</p>':''}
     ${regions}
    </section>
    <section class="look-card"><h3>字体颜色</h3>
-    <p class="muted small">支持「跟随」Dock 主题，或自定义浅色/深色两套配色；只影响 Clash 面板自己的文字。</p>
+    <p class="muted small">支持「跟随」Atoll 主题，或自定义浅色/深色两套配色；只影响 Clash 面板自己的文字。</p>
     ${fontModeRow}${fontBody}
    </section>
   </div>
@@ -876,7 +876,7 @@
   if(!look)return false;
   const seq=++lookSeq;
   try{
-   const next=await FishDock.call('clash.appearanceSave',change);
+   const next=await Atoll.call('clash.appearanceSave',change);
    // 竞态：后发的提交已经发出时，先发的旧响应一律作废，
    // 否则界面/通知会被旧值盖回去（连点预设、快拖滑块时必现）。
    if(seq!==lookSeq)return false;
@@ -887,7 +887,7 @@
  async function setWallpaper(body){
   const seq=++lookSeq;
   try{
-   const next=await FishDock.call('clash.appearanceWallpaper',body);
+   const next=await Atoll.call('clash.appearanceWallpaper',body);
    if(seq!==lookSeq)return false;
    look=next;lookErr='';applyLook();draw();
    say(body.remove?'背景图片已移除':'背景图片已更新','ok');
@@ -1169,7 +1169,7 @@
   nodeTesting=true;say('');error='';draw();
   const controller=new AbortController();ops.set('testNodes',{controller,since:Date.now(),label:'节点测速'});
   try{
-   const result=await raceAbort(FishDock.call('clash.nodeTest',{group:currentGroup()?.name??''}),controller);
+   const result=await raceAbort(Atoll.call('clash.nodeTest',{group:currentGroup()?.name??''}),controller);
    for(const row of result?.delays??[])nodeDelays[row.name]=row.delay;
   }catch(e){if(!(e&&e.__cancelled))error=`节点测速失败：${reason(e)}`}
   finally{nodeTesting=false;ops.delete('testNodes');draw();schedule()}
@@ -1178,14 +1178,14 @@
   if(ipBusy)return;
   ipBusy=true;ipAsked=true;ipError='';if(refresh)ip=null;draw();
   const controller=new AbortController();ops.set('ip',{controller,since:Date.now(),label:'查询出口 IP'});
-  try{ip=await raceAbort(FishDock.call('clash.ipInfo',{refresh}),controller)??null;lastUpdatedAt=Date.now();pollFails=0}
+  try{ip=await raceAbort(Atoll.call('clash.ipInfo',{refresh}),controller)??null;lastUpdatedAt=Date.now();pollFails=0}
   catch(e){if(!(e&&e.__cancelled)){ip=null;ipError=`查询出口 IP 失败：${reason(e)}`;lastError={method:'ipInfo',params:{refresh}}}}
   finally{ipBusy=false;ops.delete('ip');draw();schedule()}
  }
  async function testSites(){
   if(sitesBusy||anyOp())return;
   sitesBusy=true;draw();
-  try{sites=await FishDock.call('clash.siteTest')}
+  try{sites=await Atoll.call('clash.siteTest')}
   catch(e){sites=null;error=`网站测试失败：${reason(e)}`;lastError={method:'siteTest',params:{}}}
   finally{sitesBusy=false;draw();schedule()}
  }
@@ -1221,7 +1221,7 @@
   applyView({...view,subscriptions:prevRows.map(s=>s.id===id?{...s,enabled:want}:{...s,enabled:want?false:s.enabled})});
   error='';say('');lastError=null;revision++;draw();schedule();
   try{
-   const result=await FishDock.call('clash.subscriptionToggle',{id,enabled:want});
+   const result=await Atoll.call('clash.subscriptionToggle',{id,enabled:want});
    applyView(result);
    say(want?'已启用该订阅，内核已就地切换':'已停用该订阅','ok');
    return true;
@@ -1319,7 +1319,7 @@
     const seq=++lookSeq;
     void (async()=>{
      try{
-      const next=await FishDock.call('clash.appearanceSave',{glass:{preset:name}});
+      const next=await Atoll.call('clash.appearanceSave',{glass:{preset:name}});
       if(seq!==lookSeq)return;
       look=next;lookErr='';applyLook();draw();
       // 不弹通知：预设高亮与滑块数值本身就是即时反馈，再说话只会滞后和说谎。

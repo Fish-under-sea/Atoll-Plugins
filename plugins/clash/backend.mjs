@@ -53,7 +53,7 @@ async function autostartKernel(defaultKernel){
   }
  }
 }
-createPlugin({id:'fish.clash',activate:async context=>{
+createPlugin({id:'atoll.clash',activate:async context=>{
  storage=context.storage;
  // TUN 服务目录固定在 ProgramData，跨插件升级不随目录移动。
  const programData=process.env.ProgramData||'C:/ProgramData';
@@ -63,9 +63,9 @@ createPlugin({id:'fish.clash',activate:async context=>{
  const kernel=fileURLToPath(new URL('../../service/mihomo.exe',import.meta.url));
  const defaultKernel=(await stat(kernel).catch(()=>null))?.isFile()?kernel:'';
  service=createClash({context,runtime,pluginVersion:await pluginVersion(),defaultKernel});
- // 宿主只在「随 Dock 启动」这一次传 FISH_PLUGIN_AUTOSTART=1（#22）；安装、点启用、回滚
+ // 宿主只在「随 Atoll 启动」这一次传 ATOLL_PLUGIN_AUTOSTART=1（#22）；安装、点启用、回滚
  // 与手动启动都不传 1。自启动判定放在最前面，activate 立刻返回，剩下的交给后台。
- if(process.env.FISH_PLUGIN_AUTOSTART==='1')void autostartKernel(defaultKernel);
+ if(process.env.ATOLL_PLUGIN_AUTOSTART==='1')void autostartKernel(defaultKernel);
  // 启动自愈：上一次 Dock 被强杀时留下的系统代理租约要先还原，否则没有代理进程的
  // 机器上整台电脑的网都指向 127.0.0.1（#clash 遗留代理）。这里只触发一次、失败只记
  // 日志不抛——插件进程起不来标签页就跟着消失（#14 现象 C/E）。start() 会等同一个

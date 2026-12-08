@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { iniText, iniRead, validateJob, serviceRoot, jobIniPath, serviceIniPath, hostLeasePath, managedKernelPath, createTun, SERVICE_ID } from './tun.mjs';
 
-const HOME = 'D:/synthetic/.fish-dock/.fishplugin-clash';
+const HOME = 'D:/synthetic/.atoll/.atoll-plugin-clash';
 
 test('ini 读写往返，忽略注释与空行', () => {
   const text = iniText({ enabled: 1, config: 'C:/x/y.json' });
@@ -13,14 +13,14 @@ test('ini 读写往返，忽略注释与空行', () => {
 });
 
 test('job 只接受 home 内的 mihomo-runtime.json，越界与改名的都拒', () => {
-  assert.equal(validateJob({ config: `${HOME}/tmp/mihomo-runtime.json`, home: HOME }), 'D:\\synthetic\\.fish-dock\\.fishplugin-clash\\tmp\\mihomo-runtime.json');
+  assert.equal(validateJob({ config: `${HOME}/tmp/mihomo-runtime.json`, home: HOME }), 'D:\\synthetic\\.atoll\\.atoll-plugin-clash\\tmp\\mihomo-runtime.json');
   assert.throws(() => validateJob({ config: 'C:/Windows/System32/drivers/etc/hosts', home: HOME }), /数据目录内/);
   assert.throws(() => validateJob({ config: `${HOME}/tmp/evil.json`, home: HOME }), /文件名不合法/);
   assert.throws(() => validateJob({ config: '', home: HOME }), /缺少配置路径/);
 });
 
 test('服务路径固定在 ProgramData，job 与 service.ini 分离', () => {
-  assert.equal(serviceRoot('C:/ProgramData'), 'C:\\ProgramData\\FishDock\\clash-tun');
+  assert.equal(serviceRoot('C:/ProgramData'), 'C:\\ProgramData\\Atoll\\clash-tun');
   assert.ok(serviceIniPath('C:/ProgramData').endsWith('service.ini'));
   assert.ok(jobIniPath('C:/ProgramData').endsWith('job.ini'));
 });
@@ -80,7 +80,7 @@ test('enable 写 job.ini 并在服务日志确认启动；disable 写 enabled=0'
 test('C7 TUN 开启写宿主租约、关闭删除，路径与 service.ini 的 home 同源', async () => {
   const f = fixture({ ini: { kernel: 'C:/k/mihomo.exe', home: HOME } });
   const tun = createTun({ programData: 'C:/ProgramData', exec: f.exec, platform: 'win32', io: f.io });
-  assert.equal(hostLeasePath(HOME), 'D:\\synthetic\\.fish-dock\\.fishplugin-clash\\host.json');
+  assert.equal(hostLeasePath(HOME), 'D:\\synthetic\\.atoll\\.atoll-plugin-clash\\host.json');
   await tun.enable({ config: `${HOME}/tmp/mihomo-runtime.json`, hostPid: 4242 });
   assert.equal(f.hostWrites.length, 1);
   assert.equal(f.hostWrites[0].path, hostLeasePath(HOME));
@@ -109,7 +109,7 @@ test('enable 拒绝越界配置，不写 job.ini', async () => {
 test('非 Windows 平台安装直接报错，服务名固定', async () => {
   const tun = createTun({ programData: 'C:/ProgramData', platform: 'linux', io: fixture().io });
   await assert.rejects(tun.install({ kernel: 'x', home: HOME }), /仅支持 Windows/);
-  assert.equal(SERVICE_ID, 'FishClashTun');
+  assert.equal(SERVICE_ID, 'AtollClashTun');
 });
 
 test('iniRead 自动剥离 UTF-8 BOM', () => {

@@ -1,4 +1,4 @@
-// 独立看门狗：Dock 被强杀（或更新时宿主直接消失）以后，插件进程没了，没人再去
+// 独立看门狗：Atoll 被强杀（或更新时宿主直接消失）以后，插件进程没了，没人再去
 // 恢复系统代理——注册表还指着 127.0.0.1:<mixedPort>，内核要么已经死了（彻底断网），
 // 要么还挂着但没人管（节点一换就回环）。这个进程由「任务计划」拉起（watchdog-task.mjs），
 // 独立于宿主给插件建的 Job，只干一件事：父进程一消失，就把系统代理还原、把内核结束掉。
@@ -104,8 +104,8 @@ if($r.action -eq 'read'){
   catch{Reply @{ok=$false;key=$k;win32=(Code $_.Exception);message=[string]$_.Exception.Message};exit 0}
  }
  try{
-  Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class FishEnvBroadcast{[DllImport("user32.dll",SetLastError=true,CharSet=CharSet.Unicode)]public static extern IntPtr SendMessageTimeoutW(IntPtr hWnd,uint Msg,UIntPtr wParam,string lParam,uint fuFlags,uint uTimeout,out UIntPtr lpdwResult);}';
-  $res=[UIntPtr]::Zero;[void][FishEnvBroadcast]::SendMessageTimeoutW([IntPtr]0xffff,0x001A,[UIntPtr]::Zero,'Environment',2,1500,[ref]$res)
+  Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class AtollEnvBroadcast{[DllImport("user32.dll",SetLastError=true,CharSet=CharSet.Unicode)]public static extern IntPtr SendMessageTimeoutW(IntPtr hWnd,uint Msg,UIntPtr wParam,string lParam,uint fuFlags,uint uTimeout,out UIntPtr lpdwResult);}';
+  $res=[UIntPtr]::Zero;[void][AtollEnvBroadcast]::SendMessageTimeoutW([IntPtr]0xffff,0x001A,[UIntPtr]::Zero,'Environment',2,1500,[ref]$res)
  }catch{}
  Reply @{ok=$true}
 }`;

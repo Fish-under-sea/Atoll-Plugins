@@ -1,12 +1,12 @@
 # 插件开发者指南
 
-当前协议为 v1。目录里当前是飞书 **2.2.0**、Clash **2.5.0**、Magpie **2.5.0**（后者原生标识 `v0.1.4650+fish.50`，要求宿主 ≥ 2.3.4）——Magpie 具备四区域液态玻璃与 Dock 主题/玻璃「跟随」联动、顶部服务条玻璃自动透明、强调色与玻璃底色解耦、多层级字体调色（含 `--ctl-fg` 与全局占位符）命中、「外观」独立分页、原生服务内置记忆 Agent（含紫色晶石 Obsidian 图标与审阅计数同步）与 Obsidian `.obsidian` 统一工作区；Clash 内置 `mihomo v1.19.34`，具备多订阅管理与套餐信息伪节点过滤、系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）与 TUN 双模式通用高性能 DNS/Sniffer 管线、独立 GitHub/npm 分流与故障转移代理组、自愈看门狗、Windows TUN 虚拟网卡服务控制与独立外观设置（含 Dock 玻璃与字体「跟随」、深色字体单独设置与沙箱 CSP 兼容壁纸上传）。作者用数组、不再有维护者字段。OFM 已退役（2026-10-25 暂停维护，2.3.0 起移出官方目录与活动构建链），历史适配层见 [docs/archive/ofm](../archive/ofm/README.md) ，不再随目录发行。两个内置件按 npm 包登记、不单独发行：`@fish-under-sea/magpie-checkin-relay-probe`（签到与中转站探针合一的页面插件）与 `@fish-under-sea/magpie-purge`（破甲），首装与后续更新都交给 magpie 自己的更新循环，Dock 不随包分发它们的目录。两者的源码分别在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge) 。源码已接入独立后台、分类存储和业务页面；发行资源与线上索引由插件仓 Release 提供。
+当前协议为 v1。目录里当前是飞书 **3.0.0**、Clash **3.0.0**、Magpie **3.0.0**（要求宿主 Atoll ≥ 3.0.0）——Magpie 具备四区域液态玻璃与 Atoll 主题/玻璃「跟随」联动、顶部服务条玻璃自动透明、强调色与玻璃底色解耦、多层级字体调色（含 `--ctl-fg` 与全局占位符）命中、「外观」独立分页、原生服务内置记忆 Agent（含紫色晶石 Obsidian 图标与审阅计数同步）与 Obsidian `.obsidian` 统一工作区；Clash 内置 `mihomo v1.19.34`，具备多订阅管理与套餐信息伪节点过滤、系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）与 TUN 双模式通用高性能 DNS/Sniffer 管线、独立 GitHub/npm 分流与故障转移代理组、自愈看门狗、Windows TUN 虚拟网卡服务控制与独立外观设置（含 Atoll 玻璃与字体「跟随」、深色字体单独设置与沙箱 CSP 兼容壁纸上传）。作者用数组、不再有维护者字段。两个内置件按 npm 包登记、不单独发行：`@fish-under-sea/magpie-checkin-relay-probe`（签到与中转站探针合一的页面插件）与 `@fish-under-sea/magpie-purge`（破甲），首装与后续更新都交给 magpie 自己的更新循环，Atoll 不随包分发它们的目录。两者的源码分别在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge) 。源码已接入独立后台、分类存储和业务页面；发行资源与线上索引由插件仓 Release 提供。
 
 ## 仓库边界
 
-Dock 仓维护桌面宿主、Node SDK、浏览器桥、安装更新与回滚、Windhawk、「插件」管理页和标签排序。本仓维护 `plugins/feishu`、`plugins/clash`、`plugins/magpie`、`shared`、`tools/`、商店目录和插件文档。
+Atoll 仓（`Fish-under-sea/Atoll`）维护桌面宿主、Node SDK、浏览器桥、安装更新与回滚、Windhawk、「插件」管理页和标签排序。本仓（`Fish-under-sea/Atoll-Plugins`）维护 `plugins/feishu`、`plugins/clash`、`plugins/magpie`、`shared`、`tools/`、商店目录和插件文档。
 
-不要把业务页面重新写入 Dock 设置页，也不要把源码目录当成用户数据目录。正常发行版默认不预装这些插件；调试版通过明确的开发目录装载。
+不要把业务页面重新写入 Atoll 设置页，也不要把源码目录当成用户数据目录。正常发行版默认不预装这些插件；调试版通过明确的开发目录装载。
 
 ## 清单
 
@@ -33,7 +33,7 @@ Dock 仓维护桌面宿主、Node SDK、浏览器桥、安装更新与回滚、W
 
 ## 后台 SDK
 
-复制 Dock 的 `sdk/node/plugin.mjs` 到插件中，然后：
+复制 Atoll 的 `sdk/node/plugin.mjs` 到插件中，然后：
 
 ```javascript
 import {createPlugin} from './sdk.mjs';
@@ -58,21 +58,21 @@ createPlugin({
 
 ## 行为钩子
 
-清单里的 `behaviors.autostart` 决定这颗开关在 Dock 插件卡上出不出现，也是插件侧唯一要看的钩子（2.0.0 起）：
+清单里的 `behaviors.autostart` 决定这颗开关在 Atoll 插件卡上出不出现，也是插件侧唯一要看的钩子：
 
 | 清单值 | 卡面 | 宿主传的环境变量 |
 | --- | --- | --- |
-| `true` | 「随 Dock 启动 / 已关闭」两态胶囊 | 打开的那次启动传 `FISH_PLUGIN_AUTOSTART=1` |
+| `true` | 「随 Atoll 启动 / 已关闭」两态胶囊 | 打开的那次启动传 `ATOLL_PLUGIN_AUTOSTART=1` |
 | `false` | 灰色小字「无需自启动」，不占按钮语义 | 不传 |
 
-规则只有一条：**`FISH_PLUGIN_AUTOSTART=1` 只代表「随 Dock 启动」这一次**。安装、点启用、回滚、手动启动都不传 1，服务等用户自己点。`activate()` 末尾按这个语义拉起本机服务，未配置或已在运行时保持原样：
+规则只有一条：**`ATOLL_PLUGIN_AUTOSTART=1` 只代表「随 Atoll 启动」这一次**。安装、点启用、回滚、手动启动都不传 1，服务等用户自己点。`activate()` 末尾按这个语义拉起本机服务，未配置或已在运行时保持原样：
 
 ```javascript
 activate:async context=>{
   service=createGateway({context,runtime:createRuntime(context),kind:'acme'});
   await service.load();
-  // 只有「随 Dock 启动」这一次把本机服务拉起来。
-  if(process.env.FISH_PLUGIN_AUTOSTART==='1'&&service.view().state==='stopped')void service.start().catch(()=>{});
+  // 只有「随 Atoll 启动」这一次把本机服务拉起来。
+  if(process.env.ATOLL_PLUGIN_AUTOSTART==='1'&&service.view().state==='stopped')void service.start().catch(()=>{});
 },
 ```
 
@@ -83,24 +83,24 @@ activate:async context=>{
 
 完整契约（清单值 ↔ 卡面 ↔ 环境变量三者的边界、`activate()` 的正确写法、首启为什么会"看起来失败"、提交前四条自测）见 **[自启动按钮钩子](autostart-hook.md)**。本节只留结论，改动请改那份文档。
 
-## Dock 外部原生窗口 Hook（2.2.0）
+## Atoll 外部原生窗口 Hook
 
-第三方插件显式调用 Hook 后，由 Dock 创建处于主 Dock 外部的第二个原生窗口，插件绘制其中的业务界面。**没有插件请求创建时，Dock 不创建、不绘制第二窗口，也不预建隐藏 WebView。** 外部原生窗口与设置面板内部插件页是两种独立承载模式。
+第三方插件显式调用 Hook 后，由 Atoll 创建处于主窗口外部的第二个原生窗口，插件绘制其中的业务界面。**没有插件请求创建时，Atoll 不创建、不绘制第二窗口，也不预建隐藏 WebView。** 外部原生窗口与设置面板内部插件页是两种独立承载模式。
 
-完整的能力声明、浏览器与 Node API、按需创建、文件拖入、关闭回收和接入验收见 **[Dock 外部原生窗口 Hook](native-window-hook.md)**。该接口随 Dock 2.2.0 发布，旧宿主不支持；当前实现仍在验收。
+完整的能力声明、浏览器与 Node API、按需创建、文件拖入、关闭回收和接入验收见 **[Atoll 外部原生窗口 Hook](native-window-hook.md)**。
 
 ## 液态玻璃与主题联动 Hook
 
-无论是跑在 Dock 内部 / 外部原生窗口的页面（`window.FishDock.theme`、`FishDock.theme.follow()`、`data-dock-glass`、`--dock-glass-*`），还是跑在 Magpie 沙箱帧里的扩展页（`magpie.glass()`、`magpie.onGlass()`、`data-magpie-glass`、`--magpie-glass-<region>-fill/-blur`、`--fish-glass-tint`、`--wall-veil`、`--ctl-fg`），都通过统一的玻璃与主题钩子随宿主外观自动切换。
+无论是跑在 Atoll 内部 / 外部原生窗口的页面（`window.Atoll.theme`、`Atoll.theme.follow()`、`data-dock-glass`、`--dock-glass-*`），还是跑在 Magpie 沙箱帧里的扩展页（`magpie.glass()`、`magpie.onGlass()`、`data-magpie-glass`、`--magpie-glass-<region>-fill/-blur`、`--fish-glass-tint`、`--wall-veil`、`--ctl-fg`），都通过统一的玻璃与主题钩子随宿主外观自动切换。
 
 完整的 CSS 变量表、状态属性、JS 订阅接口、三条硬约束与降级写法见 **[液态玻璃与主题联动 Hook](liquid-glass-hooks.md)**。
 
 ## 页面 SDK
 
-页面只使用宿主注入的 `window.FishDock.call(method,params)`：
+页面只使用宿主注入的 `window.Atoll.call(method,params)`：
 
 ```javascript
-const view=await window.FishDock.call('weather.view');
+const view=await window.Atoll.call('weather.view');
 ```
 
 宿主用票据绑定插件 ID、活动版本与启用状态。业务页面运行在独立来源的 sandbox iframe；来源和发送窗口需要同时匹配，页面不能指定其他插件身份。停用、卸载与版本切换撤销旧票据。页面需要显示加载、空状态、错误与重试，保留键盘焦点和可访问名称。
@@ -113,7 +113,7 @@ Magpie 的 `gateway.open` 是宿主提供的特定管理页入口，地址只接
 
 `plugins/magpie/preinstall.mjs` 的默认基线包含 **百度搭子 DuMate**：包名 `magpie-dumate`、provider id `dumate`，显式安装串为 `github:R227BOUT/magpie-dumate`。该来源来自本机已登记的 spec；公开仓库 [R227BOUT/magpie-dumate](https://github.com/R227BOUT/magpie-dumate) 的 `package.json`（核实时为 0.3.0）、源码和 MIT 许可证均已核对，源码归档可公开下载，不推测 npm scope，也不把截图标识当作提交号。
 
-这里的“内置”仅指默认登记：Dock 不分发个人已安装目录或登录凭据，实际安装与更新由 Magpie 自己的更新循环按 GitHub spec 获取。新装登记，升级按基线差集补登记；已有同包 npm 条目或同仓库 GitHub spec 不重复登记，`off`、`options`、钉住的 npm 版本与 GitHub `#ref` 原样保留。基线对齐后用户移除的条目不会因重启加回；`FISH_DOCK_MAGPIE_PREINSTALL=0` 可关闭预装登记。登记成功不代表安装或登录完成，用户需自行授权，真实供应商调用另行确认。
+这里的“内置”仅指默认登记：Atoll 不分发个人已安装目录或登录凭据，实际安装与更新由 Magpie 自己的更新循环按 GitHub spec 获取。新装登记，升级按基线差集补登记；已有同包 npm 条目或同仓库 GitHub spec 不重复登记，`off`、`options`、钉住的 npm 版本与 GitHub `#ref` 原样保留。基线对齐后用户移除的条目不会因重启加回；`ATOLL_MAGPIE_PREINSTALL=0` 可关闭预装登记。登记成功不代表安装或登录完成，用户需自行授权，真实供应商调用另行确认。
 
 ## Magpie 的页面插件
 
@@ -143,14 +143,14 @@ Magpie 的 `gateway.open` 是宿主提供的特定管理页入口，地址只接
 
 ## 开发验证
 
-先按 [项目 README](../../README.md) 暂存开发目录，并用显式 Node、独立 `.fish-dock` 与调试宿主加载。
+先按 [项目 README](../../README.md) 暂存开发目录，并用显式 Node、独立 `.atoll` 与调试宿主加载。
 
 ```powershell
 node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.test.mjs' 'plugins/magpie/*.test.mjs' 'shared/*.test.mjs' 'tools/*.test.mjs'
 node --test 'plugins/magpie/obsidian-plugin/*.test.cjs'
 ```
 
-`FISH_TEST_MAGPIE`、`FISH_TEST_MIHOMO`、`FISH_TEST_SDK`、`FISH_TEST_EDGE` 与 `FISH_TEST_PLAYWRIGHT` 用于启用真实服务或浏览器 UI 验收。验证首次配置、保存失败、业务错误后的继续操作、端口占用、启动就绪、停止、连续启停、卸载保留资料，以及升级失败回滚。前端单测通过后，再用真实 WebView 核对页面加载、布局切换与键盘操作。
+`ATOLL_TEST_MAGPIE`、`ATOLL_TEST_MIHOMO`、`ATOLL_TEST_SDK`、`ATOLL_TEST_EDGE` 与 `ATOLL_TEST_PLAYWRIGHT` 用于启用真实服务或浏览器 UI 验收。验证首次配置、保存失败、业务错误后的继续操作、端口占用、启动就绪、停止、连续启停、卸载保留资料，以及升级失败回滚。前端单测通过后，再用真实 WebView 核对页面加载、布局切换与键盘操作。
 
 发行制作、固定来源与商店更新顺序见 [维护者指南](../maintainers/README.md)。
 

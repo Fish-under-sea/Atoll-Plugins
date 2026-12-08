@@ -7,7 +7,7 @@ import {PREINSTALLED,addPreinstalled,ensurePreinstallState,markerName,packageOf,
 
 const utf8=file=>fs.readFile(file,'utf8');
 async function sandbox(){
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-preinstall-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-preinstall-'));
  const data=path.join(root,'data');
  await fs.mkdir(data,{recursive:true});
  return {root,data,list:path.join(data,'plugins.json'),marker:path.join(data,markerName)};
@@ -240,10 +240,10 @@ test('plugins.json 结构无效时直接报错，不写出半份清单',()=>{
  assert.throws(()=>addPreinstalled({raw:'not json'}),/JSON/);
 });
 
-test('开关只认 FISH_DOCK_MAGPIE_PREINSTALL=0',()=>{
+test('开关只认 ATOLL_MAGPIE_PREINSTALL=0',()=>{
  assert.equal(preinstallEnabled({}),true);
- assert.equal(preinstallEnabled({FISH_DOCK_MAGPIE_PREINSTALL:'1'}),true);
- assert.equal(preinstallEnabled({FISH_DOCK_MAGPIE_PREINSTALL:'0'}),false);
+ assert.equal(preinstallEnabled({ATOLL_MAGPIE_PREINSTALL:'1'}),true);
+ assert.equal(preinstallEnabled({ATOLL_MAGPIE_PREINSTALL:'0'}),false);
 });
 
 test('首次登记写清单与标记；再跑一次直接跳过，不动磁盘',async()=>{

@@ -8,7 +8,7 @@ import {createSubscriptionRuntime,downloadSubscription,parseUserInfo,subscriptio
 const id='sub-00000000-0000-0000-0000-000000000001';
 const yaml='proxies:\n  - name: same\n    type: ss\n    server: 127.0.0.1\n    port: 9\n    cipher: aes-128-gcm\n    password: synthetic-only\n';
 async function temporary(t) {
- const root=await mkdtemp(join(tmpdir(),'fish-clash-中文 '));t.after(()=>rm(root,{recursive:true,force:true}));return root;
+ const root=await mkdtemp(join(tmpdir(),'atoll-clash-中文 '));t.after(()=>rm(root,{recursive:true,force:true}));return root;
 }
 test('download uses bounded real loopback HTTP transport and rejects HTTP errors, redirects and oversize responses',async t=>{
  let mode='ok',received;
@@ -82,10 +82,10 @@ test('legacy provider cache migration copies only the named cache, and deletion 
  await runtime.removeSubscription(id);
  assert.equal(await readFile(join(root,'config','providers','subscription.yaml'),'utf8'),yaml);
 });
-test('native mihomo validates real YAML and prefixed nodes, rejects HTML and retains last-good cache',{skip:!process.env.FISH_TEST_MIHOMO,timeout:40000},async t=>{
+test('native mihomo validates real YAML and prefixed nodes, rejects HTML and retains last-good cache',{skip:!process.env.ATOLL_TEST_MIHOMO,timeout:40000},async t=>{
  const root=await temporary(t);let payload=yaml;
  const runtime=createSubscriptionRuntime({dataDirectory:root},{fetch:async()=>new Response(payload)});
- const c={id,kernel:process.env.FISH_TEST_MIHOMO,url:'https://example.test/synthetic'};
+ const c={id,kernel:process.env.ATOLL_TEST_MIHOMO,url:'https://example.test/synthetic'};
  const result=await runtime.updateSubscription(c);assert.equal(result.nodeCount,1);
  assert.equal(await readFile(subscriptionPath(root,id),'utf8'),yaml);
  payload='<html>Login required: token=synthetic</html>';

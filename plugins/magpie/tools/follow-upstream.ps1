@@ -1,4 +1,4 @@
-# 跟随上游 magpie：解析最新 tag → 取源码 → 重放我们的补丁 → 出冲突清单。
+﻿# 跟随上游 magpie：解析最新 tag → 取源码 → 重放我们的补丁 → 出冲突清单。
 #
 # 上游是 24h loop（忙时一小时好几个 tag），所以**基线一律由脚本解析，不写死**：
 # 仓库里任何「当前基线是 vX」的常量都会过期，第 -Tag 参数只是临时覆盖用。
@@ -105,7 +105,7 @@ SRC = r'$url'
 def have(): return os.path.getsize(DST) if os.path.exists(DST) else 0
 for attempt in range(120):
     got = have()
-    req = urllib.request.Request(SRC, headers={'User-Agent': 'fish-dock', 'Range': 'bytes=%d-' % got})
+    req = urllib.request.Request(SRC, headers={'User-Agent': 'atoll', 'Range': 'bytes=%d-' % got})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
             with open(DST, 'ab' if got else 'wb') as f:
@@ -249,7 +249,7 @@ try {
     patch      = Split-Path -Leaf $Patch
     versionTag = $versionTag
     fileVersion= $fileVersion
-    product    = 'magpie fish'
+    product    = 'magpie atoll'
     result     = if ($conflicts.Count) { 'conflicts' } else { 'clean' }
     counts     = [ordered]@{
       files        = $totalFiles

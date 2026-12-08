@@ -14,7 +14,7 @@ const PURGE_SPEC=`${PURGE_PKG}@latest`;
 
 const utf8=file=>fs.readFile(file,'utf8');
 async function sandbox(){
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-builtin-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-builtin-'));
  return {root,data:path.join(root,'data')};
 }
 

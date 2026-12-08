@@ -6,7 +6,7 @@ import path from 'node:path';
 import {DEFAULT_GATEWAY_PORT,gatewayAddr,gatewayHost,gatewayPortCandidates,readMagpiePrefs} from './network.mjs';
 
 async function dataWith(contents){
- const root=await fs.mkdtemp(path.join(process.env.FISH_TEST_TMP||os.tmpdir(),'magpie-network-'));
+ const root=await fs.mkdtemp(path.join(process.env.ATOLL_TEST_TMP||os.tmpdir(),'magpie-network-'));
  if(contents!==undefined)await fs.writeFile(path.join(root,'settings.json'),contents,'utf8');
  return root;
 }

@@ -23,7 +23,7 @@ export const errorMessages = Object.freeze({
  READY_TIMEOUT: '等待服务就绪超时，请检查依赖或端口后重试',
  INVALID_READY_URL: '服务就绪地址无效，请检查适配包与服务版本是否匹配',
  STOP_FAILED: '服务退出尚未完成，请重试停止',
- // ── 宿主页桥（fish:call）的拒收：宿主自 2.4.4 起立即回码，不再静默丢弃 ──
+ // ── 宿主页桥（atoll:call）的拒收：宿主立即回码，不再静默丢弃 ──
  PAYLOAD_TOO_LARGE: '单次请求超过宿主页桥上限（2 MiB）：请把图片压小或分次提交后重试',
  INVALID_METHOD: '插件页面请求的方法名无效（不能以 host. 或 plugin. 开头）：请更新插件到最新版本后重试',
  TOO_MANY_REQUESTS: '插件页面同时在途的请求过多（上限 16）：请等上一批操作完成后再试',
@@ -89,9 +89,9 @@ export const errorMessages = Object.freeze({
  // 这几条不是插件业务码，画面上的下一步也按用户能做的事写，不写协议黑话。
  COMMAND_FAILED: '这次操作插件没能完成：请重试；仍失败请打开插件日志查看原因',
  NOT_ACTIVE: '插件尚未启用：回到插件页启用后重试',
- UNKNOWN_METHOD: '宿主与插件版本不匹配（页面要的方法插件没有）：请更新插件到 2.2.0 后重试',
- CAPABILITY_REQUIRED: '宿主与插件版本不匹配（插件没声明所需能力）：请更新插件到 2.2.0 后重试',
- BAD_HANDSHAKE: '插件没能与 Dock 完成握手：请重新安装该插件；仍失败请打开插件日志',
+ UNKNOWN_METHOD: '宿主与插件版本不匹配（页面要的方法插件没有）：请更新插件到 3.0.0 后重试',
+ CAPABILITY_REQUIRED: '宿主与插件版本不匹配（插件没声明所需能力）：请更新插件到 3.0.0 后重试',
+ BAD_HANDSHAKE: '插件没能与 Atoll 完成握手：请重新安装该插件；仍失败请打开插件日志',
  HANDSHAKE_REQUIRED: '插件会话尚未就绪：请关闭并重新打开插件页面后重试',
  OPERATION_ERROR: '插件操作未完成：请刷新后重试；仍失败请打开插件日志查看原因',
  // ── 兜底：只有一个，其余命中不到码的场景全部落到这里 ──

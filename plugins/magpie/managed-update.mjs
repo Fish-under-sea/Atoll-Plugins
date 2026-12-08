@@ -25,12 +25,12 @@ export async function prepareManagedUpdates(data){
 // 精确适配固定版本的管理脚本，保留原生协议、鉴权与内部插件更新。
 export function managedUpdateScript(source){
  const anchors=['async function renderUpdate(r, u) {','function renderUpdateBadge('];
- if(!anchors.every(a=>source.includes(a)))throw Error('Magpie 管理页更新入口已变更，请更新 Dock 适配层');
+ if(!anchors.every(a=>source.includes(a)))throw Error('Magpie 管理页更新入口已变更，请更新 Atoll 适配层');
  source=source.replace('async function renderUpdate(r, u) {',`async function renderUpdate(r, u) {
  r.querySelector('.val')?.querySelectorAll('button').forEach(b=>b.remove());
  const managedWho=r.querySelector('.who');
  const managedNote=managedWho?.querySelector('.sub')||managedWho?.appendChild(el('div','sub'));
- if(managedNote)managedNote.textContent='版本由 FISH Dock 插件管理，请在 Dock 插件页更新';
+ if(managedNote)managedNote.textContent='版本由 Atoll 插件管理，请在 Atoll 插件页更新';
  return;
 `);
  source=source.replace(/(function renderUpdateBadge\([^)]*\)\s*\{)/,`$1\n document.querySelector('#update')?.setAttribute('hidden',''); document.querySelector('.update-wrap')?.setAttribute('hidden',''); return;\n`);

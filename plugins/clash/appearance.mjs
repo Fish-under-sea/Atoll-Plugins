@@ -185,7 +185,7 @@ export function patch(appearance, change) {
  return next;
 }
 
-// resolveDockGlass 把 FISH Dock 宿主下发的 theme 快照映射成 Clash 三区域坐标。
+// resolveDockGlass 把 Atoll 宿主下发的 theme 快照映射成 Clash 三区域坐标。
 export function resolveDockGlass(dockTheme) {
  const g = dockTheme?.appearance?.glass;
  const enabled = !!(g?.enabled || dockTheme?.dockMode === 'glass');

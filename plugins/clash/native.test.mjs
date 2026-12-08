@@ -17,8 +17,8 @@ async function port() {
  const value=server.address().port;await new Promise(r=>server.close(r));return value;
 }
 test('native SafePath: two credentials providers outside config home, same-name selection and isolated reload',
- {skip:!process.env.FISH_TEST_MIHOMO,timeout:25000},async t=>{
- const root=await mkdtemp(join(tmpdir(),'fish-clash-native 中文 '));
+ {skip:!process.env.ATOLL_TEST_MIHOMO,timeout:25000},async t=>{
+ const root=await mkdtemp(join(tmpdir(),'atoll-clash-native 中文 '));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const context={dataDirectory:root,storage:{
   read:async(c,n)=>readFile(join(root,c,n),'utf8').catch(e=>{if(e.code==='ENOENT')return null;throw e}),
@@ -29,7 +29,7 @@ test('native SafePath: two credentials providers outside config home, same-name 
  await writeFile(subscriptionPath(root,idA),payload('same','  - name: 剩余流量：228.87 GB\n    type: ss\n    server: 127.0.0.1\n    port: 9\n    cipher: aes-128-gcm\n    password: synthetic-only\n'));
  await writeFile(subscriptionPath(root,idB),payload('same','  - name: Traffic Reset：18 Days Left\n    type: ss\n    server: 127.0.0.1\n    port: 9\n    cipher: aes-128-gcm\n    password: synthetic-only\n'));
  const runtime=createRuntime({...context,geoDir}),controllerPort=await port(),mixedPort=await port(),secret='synthetic-test-only';
- const instance=await runtime.start({kernel:process.env.FISH_TEST_MIHOMO,controllerPort,mixedPort,secret,
+ const instance=await runtime.start({kernel:process.env.ATOLL_TEST_MIHOMO,controllerPort,mixedPort,secret,
   subscriptions:[{id:idA,enabled:true},{id:idB,enabled:true}]});
  t.after(()=>instance.stop());
  const request=async(path,method='GET',body)=>{
@@ -68,7 +68,7 @@ test('native SafePath: two credentials providers outside config home, same-name 
   proxy:{enable:async()=>{},restore:async()=>{},active:()=>false},
   envProxy:{enable:async()=>{},restore:async()=>{},active:()=>false}
  };
- await context.storage.write('config','clash.json',JSON.stringify({kernel:process.env.FISH_TEST_MIHOMO,mixedPort,controllerPort,envProxy:false,tun:{enable:false,stack:'mixed'}}));
+ await context.storage.write('config','clash.json',JSON.stringify({kernel:process.env.ATOLL_TEST_MIHOMO,mixedPort,controllerPort,envProxy:false,tun:{enable:false,stack:'mixed'}}));
  await context.storage.write('config','subscriptions.json',JSON.stringify({schema:2,subscriptions:[{id:idB,name:'SubB',enabled:true,status:'ready',hasCache:true,nodeCount:1,lastSuccess:Date.now()}]}));
  const svc=createClash({context:svcCtx,runtime:safeRuntime});
  t.after(()=>svc.shutdown().catch(()=>{}));
@@ -88,8 +88,8 @@ test('native SafePath: two credentials providers outside config home, same-name 
 });
 
 test('native Verge-parity: 单条完整订阅 YAML 合并启动 mihomo v1.19.34，保留原生组树、清理连接并记录脱敏 mihomo.log',
- {skip:!process.env.FISH_TEST_MIHOMO,timeout:25000},async t=>{
- const root=await mkdtemp(join(tmpdir(),'fish-clash-native-b1-'));
+ {skip:!process.env.ATOLL_TEST_MIHOMO,timeout:25000},async t=>{
+ const root=await mkdtemp(join(tmpdir(),'atoll-clash-native-b1-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const storage={
   read:async(c,n)=>readFile(join(root,c,n),'utf8').catch(e=>{if(e.code==='ENOENT')return null;throw e}),
@@ -120,7 +120,7 @@ test('native Verge-parity: 单条完整订阅 YAML 合并启动 mihomo v1.19.34�
   proxy:{enable:async()=>{},restore:async()=>{},active:()=>false},
   envProxy:{enable:async()=>{},restore:async()=>{},active:()=>false}
  };
- await storage.write('config','clash.json',JSON.stringify({kernel:process.env.FISH_TEST_MIHOMO,mixedPort,controllerPort,envProxy:false,profileMode:'subscription',tun:{enable:false,stack:'gvisor',strictRoute:false}}));
+ await storage.write('config','clash.json',JSON.stringify({kernel:process.env.ATOLL_TEST_MIHOMO,mixedPort,controllerPort,envProxy:false,profileMode:'subscription',tun:{enable:false,stack:'gvisor',strictRoute:false}}));
  await storage.write('config','subscriptions.json',JSON.stringify({schema:2,subscriptions:[{id:idA,name:'NativeSub',enabled:true,status:'ready',hasCache:true,nodeCount:2,lastSuccess:Date.now()}]}));
  const svc=createClash({context:{dataDirectory:root,storage,secrets:{read:async()=>secret,write:async()=>{}}},runtime:safeRuntime});
  t.after(()=>svc.shutdown().catch(()=>{}));
@@ -138,7 +138,7 @@ test('native Verge-parity: 单条完整订阅 YAML 合并启动 mihomo v1.19.34�
  assert.equal(siteRes.node,'🇸🇬 Singapore 01');
  // mihomo.log 已落盘且不得包含明文 secret
  const logText=await readFile(join(root,'tmp','mihomo.log'),'utf8');
- assert.ok(logText.includes('[fish-clash] start mihomo'));
+ assert.ok(logText.includes('[atoll-clash] start mihomo'));
  assert.equal(logText.includes(secret),false,'mihomo.log 不得泄露明文控制器密钥');
  await svc.stop();
 });

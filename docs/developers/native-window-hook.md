@@ -1,6 +1,6 @@
-# Dock 外部原生窗口 Hook
+# Atoll 外部原生窗口 Hook
 
-适用目标：FISH Dock 2.2.0 及以后。2.1.9 及更早宿主不提供这些接口。协议仍为 v1。该能力来自 [PR #77 的后续通用 Hook 改造](https://github.com/Fish-under-sea/FISH-Dock/pull/77)。原生窗口焦点、混合 DPI 与真实拖入尚未在隔离机器完成验收，见 [#84](https://github.com/Fish-under-sea/FISH-Dock/issues/84)。
+适用目标：Atoll 3.0.0 及以后。协议仍为 v1。该能力源自 [PR #77 的后续通用 Hook 改造](https://github.com/Fish-under-sea/Atoll/pull/77)。原生窗口焦点、混合 DPI 与真实拖入的跟踪见 [#84](https://github.com/Fish-under-sea/Atoll/issues/84)。
 
 ## 1. 创建与绘制的分工
 
@@ -32,11 +32,11 @@
 - `file-drop`：订阅文件拖入并接收路径；不需要拖入就不声明、不订阅。
 - `storage`：独立的持久化能力；开窗本身不要求存储权限。
 
-Node 后端使用 2.2.0 随附的 [Node SDK](https://github.com/Fish-under-sea/FISH-Dock/blob/main/sdk/node/plugin.mjs)，按既有方式放入插件资源并登记摘要。浏览器页面使用宿主注入的 `window.FishDock`，不直接调用 Tauri 管理命令，也不手动指定插件 owner。
+Node 后端使用 3.0.0 随附的 [Node SDK](https://github.com/Fish-under-sea/Atoll/blob/main/sdk/node/plugin.mjs)，按既有方式放入插件资源并登记摘要。浏览器页面使用宿主注入的 `window.Atoll`，不直接调用 Tauri 管理命令，也不手动指定插件 owner。
 
-### 2.1 本机文件夹选择（宿主 2.3.4 起）
+### 2.1 本机文件夹选择
 
-`dialogs` 是**后端能力**，不属于 `window.FishDock` 的页面 API。清单声明该能力的包要求宿主 **≥ 2.3.4**，旧宿主会拒装；不能把 PowerShell 回退解释为旧宿主也能安装这一清单。Magpie 本轮本地候选为 **2.3.8**，不改写已发布 2.3.7 的兼容口径。
+`dialogs` 是**后端能力**，不属于 `window.Atoll` 的页面 API。清单声明该能力的包要求宿主 **Atoll ≥ 3.0.0**。
 
 ```javascript
 // activate(context) 中使用随 2.3.4+ 宿主提供的 Node SDK。
@@ -48,7 +48,7 @@ const {dir} = await context.dialogs.chooseFolder({title: '选择备份文件夹'
 
 插件内 SDK 副本必须实际提供 `context.dialogs.chooseFolder`（协议 `host.dialogs.chooseFolder`），不能只给旧 SDK 的清单加能力。Magpie 对能力缺席仍保留 STA PowerShell `FolderBrowserDialog` 回退，适用于兼容构建；宿主已提供 API 时，权限或忙碌错误不再弹第二个回退框。请求取消或停用后不提交备份目录；SDK 本身不提供单个原生对话框的取消方法，因此已显示的宿主选择框可能仍需用户关闭。
 
-Magpie 的 reveal 接力仅解释白名单原生路由返回的已校验路径，不使用页面正文里的路径。POST、本机同 Host/Origin（HTTP 且同端口）以及非跨站是前提，`null`/远端来源拒绝；本机无 Origin 的非浏览器客户端允许。请求体最多 64 KiB；上游响应超过 64 KiB 原样流式透传。只有打开成功才清除扩展安装响应的 `revealError`；上游拒绝、路径无效或启动资源管理器失败都保留原响应。`FISH_MAGPIE_REVEAL=0` 同时关闭 reveal 与 choose 接力。
+Magpie 的 reveal 接力仅解释白名单原生路由返回的已校验路径，不使用页面正文里的路径。POST、本机同 Host/Origin（HTTP 且同端口）以及非跨站是前提，`null`/远端来源拒绝；本机无 Origin 的非浏览器客户端允许。请求体最多 64 KiB；上游响应超过 64 KiB 原样流式透传。只有打开成功才清除扩展安装响应的 `revealError`；上游拒绝、路径无效或启动资源管理器失败都保留原响应。`ATOLL_MAGPIE_REVEAL=0` 同时关闭 reveal 与 choose 接力。
 
 ## 3. 浏览器页面按需申请
 
@@ -57,7 +57,7 @@ Magpie 的 reveal 接力仅解释白名单原生路由返回的已校验路径�
 ```javascript
 // 此函数仅在插件确实需要展示面板时调用。
 async function showPanel() {
-  return window.FishDock.windows.open({
+  return window.Atoll.windows.open({
     key: 'panel',
     page: 'panel',
     title: '我的面板',
@@ -70,15 +70,15 @@ async function showPanel() {
   });
 }
 
-const stopEvents = window.FishDock.windows.onEvent(event => {
+const stopEvents = window.Atoll.windows.onEvent(event => {
   if (event.event === 'closed') {
     // 清理插件自身保存的页面状态；不要在这里自动重新开窗。
   }
 });
 
 // 在业务确实需要更新或关闭时：
-// await window.FishDock.windows.update(handle, {height: 300});
-// await window.FishDock.windows.close(handle);
+// await window.Atoll.windows.update(handle, {height: 300});
+// await window.Atoll.windows.close(handle);
 // stopEvents();
 ```
 
@@ -168,7 +168,7 @@ createPlugin({
     latestPaths = [];
   },
   commands: {
-    // panel.html 通过 FishDock.call('panel.state') 获取本插件业务数据。
+    // panel.html 通过 Atoll.call('panel.state') 获取本插件业务数据。
     'panel.state': async () => ({paths: latestPaths}),
   },
 });
@@ -194,7 +194,7 @@ await context.fileDrop.unsubscribe(sub);
 
 ## 5. 接口与事件
 
-浏览器入口为 `FishDock`，Node 后端入口为 `context`：
+浏览器入口为 `Atoll`，Node 后端入口为 `context`：
 
 | 接口 | 返回值/用途 | 页面协议 / 后端协议 |
 | --- | --- | --- |
@@ -263,7 +263,7 @@ await context.fileDrop.unsubscribe(sub);
 
 ## 8. 版本能力对照
 
-按缺口编号对照上游跟踪 [issue #87](https://github.com/Fish-under-sea/FISH-Dock/issues/87)。
+按缺口编号对照上游跟踪 [issue #87](https://github.com/Fish-under-sea/Atoll/issues/87)。
 
 ### 8.1 2.2.2 已补齐
 
@@ -323,4 +323,4 @@ E5（长条宽度跟随主岛）与 C4 是同一项，已随 C4 解决。
 - **E4 只在动画期间逐帧**：静止时仍是「变化才推」，不会持续占带宽。
 - **限额与错误口径**：单次文件拖入最多 4096 个文件并对 UTF-16 路径总量预留协议帧空间（超限整批拒绝，不截断）；后端事件输入队列上限为 32 帧，过载时不阻塞宿主主线程。后端窗口调用失败返回 `{ code: "WINDOW_OPERATION_FAILED", message }`，页面侧业务错误附带 `error.code`，参数不合格在本地桥即拒绝。
 
-宿主侧 `window.FishDock` 浏览器桥、`Node SDK` 与最小协议示例见 [bridge.js](https://github.com/Fish-under-sea/FISH-Dock/blob/main/sdk/browser/bridge.js)、[plugin.mjs](https://github.com/Fish-under-sea/FISH-Dock/blob/main/sdk/node/plugin.mjs) 与 [window-file-drop 示例](https://github.com/Fish-under-sea/FISH-Dock/tree/main/sdk/examples/window-file-drop)。发布前将本文与最终实现逐项复核。
+宿主侧 `window.Atoll` 浏览器桥、`Node SDK` 与最小协议示例见 [bridge.js](https://github.com/Fish-under-sea/Atoll/blob/main/sdk/browser/bridge.js)、[plugin.mjs](https://github.com/Fish-under-sea/Atoll/blob/main/sdk/node/plugin.mjs) 与 [window-file-drop 示例](https://github.com/Fish-under-sea/Atoll/tree/main/sdk/examples/window-file-drop)。发布前将本文与最终实现逐项复核。

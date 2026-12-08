@@ -263,14 +263,14 @@ test('killProcess 对已退出/非法 pid 直接成功，不需要调用方先�
 // 出口 IP 查询能力必须由 runtime 交出去：service 用 runtime.proxiedGet 判断
 // 「运行时是否支持查询出口 IP」。漏了这一项，页面就永远显示那句话。
 test('runtime 暴露 proxiedGet，service 才能真正经代理查询出口 IP',()=>{
- const context={dataDirectory:'D:/synthetic/.fishplugin-clash',storage:{read:async()=>null,write:async()=>{}},tun:null};
+ const context={dataDirectory:'D:/synthetic/.atoll-plugin-clash',storage:{read:async()=>null,write:async()=>{}},tun:null};
  const runtime=createRuntime(context);
  assert.equal(typeof runtime.proxiedGet,'function');
  assert.equal(runtime.proxiedGet,proxiedGet);
 });
 // 插件重载后 attach 到的内核不是本实例 spawn 的，只能按 pid 结束：runtime 必须交出这个能力。
 test('runtime 交出 kill/processAlive，service 才能结束残留内核',()=>{
- const context={dataDirectory:'D:/synthetic/.fishplugin-clash',storage:{read:async()=>null,write:async()=>{}},tun:null};
+ const context={dataDirectory:'D:/synthetic/.atoll-plugin-clash',storage:{read:async()=>null,write:async()=>{}},tun:null};
  const runtime=createRuntime(context);
  assert.equal(typeof runtime.kill,'function');
  assert.equal(runtime.kill,killProcess);
@@ -383,7 +383,7 @@ test('看门狗 recover：还原注册表、清租约、结束内核',async()=>{
  const {mkdtemp,writeFile,readFile}=await import('node:fs/promises');
  const {tmpdir}=await import('node:os');
  const {join}=await import('node:path');
- const dir=await mkdtemp(join(process.env.FISH_TEST_TMP||tmpdir(),'clash-watchdog-'));
+ const dir=await mkdtemp(join(process.env.ATOLL_TEST_TMP||tmpdir(),'clash-watchdog-'));
  const lease=join(dir,'system-proxy.json');
  await writeFile(lease,JSON.stringify({schema:1,
   previous:{ProxyEnable:0,ProxyServer:'',ProxyOverride:''},
@@ -437,7 +437,7 @@ test('#44 恢复系统代理失败带被拒键名与 Win32 码',async()=>{
 
 // #44：启动自愈失败只降级 + 记日志，不抛给启动路径（内核照常起）。
 test('#44 自愈失败只记日志并降级，不拦住启动',async()=>{
- const root=await mkdtemp(join(tmpdir(),'fish-clash-selfheal-'));
+ const root=await mkdtemp(join(tmpdir(),'atoll-clash-selfheal-'));
  const runtime=createRuntime({dataDirectory:root,storage:{read:async()=>null,write:async()=>{}},secrets:{read:async()=>'',write:async()=>{}}});
  runtime.proxy.recoverStale=async()=>{const error=Error('恢复系统代理失败');error.code='PROXY_REGISTRY_WRITE_FAILED';error.key='ProxyServer';error.win32=5;throw error};
  const logged=[];const original=console.error;console.error=(...args)=>logged.push(args.join(' '));
@@ -452,7 +452,7 @@ test('#44 自愈失败只记日志并降级，不拦住启动',async()=>{
 
 // #46：tmp 里的 import-* 工作目录与写了一半的候选配置，启动时清掉超过宽限期的。
 test('pruneTmp 清掉陈旧的导入目录与候选配置，留下正在用的',async()=>{
- const root=await mkdtemp(join(tmpdir(),'fish-clash-tmp-'));
+ const root=await mkdtemp(join(tmpdir(),'atoll-clash-tmp-'));
  const tmp=join(root,'tmp');await mkdir(tmp,{recursive:true});
  const staleImport=join(tmp,'import-old'),candidate=join(tmp,'mihomo-runtime.next.json'),live=join(tmp,'mihomo-runtime.json');
  await mkdir(staleImport);await writeFile(join(staleImport,'provider.yaml'),'x');
@@ -519,7 +519,7 @@ test('C8 看门狗任务：代理启用后创建、恢复后删除，runtime 停
 });
 test('看门狗还原失败留下键名/错误码日志，租约保留',async()=>{
  const {recover}=await import('./watchdog.mjs');
- const dir=await mkdtemp(join(process.env.FISH_TEST_TMP||tmpdir(),'clash-watchdog-log-'));
+ const dir=await mkdtemp(join(process.env.ATOLL_TEST_TMP||tmpdir(),'clash-watchdog-log-'));
  const lease=join(dir,'system-proxy.json');
  await writeFile(lease,JSON.stringify({schema:1,
   previous:{ProxyEnable:0,ProxyServer:'',ProxyOverride:''},
@@ -751,7 +751,7 @@ test('writeConfig 依据 profileMode 决定原生订阅合并或内置分流；T
   proxyAdapter: { read: async () => ({ ProxyEnable: 0, ProxyServer: null, ProxyOverride: null }), write: async () => {} },
   envProxyAdapter: { read: async () => ({ HTTP_PROXY: null, HTTPS_PROXY: null, NO_PROXY: null }), write: async () => {} },
   tun: {
-   status: async () => ({ installed: true, enabled: false, state: 'running', kernel: 'C:\\ProgramData\\FishDock\\clash-tun\\mihomo.exe', kernelSha256: digest }),
+   status: async () => ({ installed: true, enabled: false, state: 'running', kernel: 'C:\\ProgramData\\Atoll\\clash-tun\\mihomo.exe', kernelSha256: digest }),
    enable: async () => { enableCalled++; return false; },
    disable: async () => true
   }
@@ -768,7 +768,7 @@ test('writeConfig 依据 profileMode 决定原生订阅合并或内置分流；T
   proxyAdapter: { read: async () => ({ ProxyEnable: 0, ProxyServer: null, ProxyOverride: null }), write: async () => {} },
   envProxyAdapter: { read: async () => ({ HTTP_PROXY: null, HTTPS_PROXY: null, NO_PROXY: null }), write: async () => {} },
   tun: {
-   status: async () => ({ installed: true, enabled: false, state: 'running', kernel: 'C:\\ProgramData\\FishDock\\clash-tun\\mihomo.exe', kernelSha256: '0'.repeat(64) }),
+   status: async () => ({ installed: true, enabled: false, state: 'running', kernel: 'C:\\ProgramData\\Atoll\\clash-tun\\mihomo.exe', kernelSha256: '0'.repeat(64) }),
    enable: async () => true,
    disable: async () => true
   }

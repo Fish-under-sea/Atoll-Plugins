@@ -201,7 +201,7 @@ function fixture(prepare) {
   window:{addEventListener(){},removeEventListener(){},getSelection:()=>({isCollapsed:true}),innerHeight:800},
   navigator:{},AbortController,FormData,URL,structuredClone,
   setTimeout:(fn,ms)=>{const id=++serial;timers.set(id,{fn,ms});return id},clearTimeout:id=>timers.delete(id),
-  FishDock:{setLayout(){},call:async(method,params)=>{
+  Atoll:{setLayout(){},call:async(method,params)=>{
    calls.push({method,params});
    if(failMethods.has(method)){const e=Error('backend said: PRIVATE');e.code='CONTROLLER_TIMEOUT';throw e}
    if(thrown&&thrown.method===method){const error=thrown.error;thrown=null;throw error}
@@ -855,7 +855,7 @@ test('网络设置卡片去噪、对齐，代理模式卡片展示当前网络�
  await flush();
 });
 
-test('外观页渲染「跟随」玻璃与字体模式、深色单独设置、响应 FishDock.theme 且无强调色', async () => {
+test('外观页渲染「跟随」玻璃与字体模式、深色单独设置、响应 Atoll.theme 且无强调色', async () => {
  const calls = [];
  const cssProps = {};
  const bodyProps = {};
@@ -943,7 +943,7 @@ test('外观页渲染「跟随」玻璃与字体模式、深色单独设置、�
   navigator: {}, AbortController, FormData, URL, structuredClone,
   setTimeout: (fn) => { return 1; }, clearTimeout() {},
   MutationObserver: function () { return { observe() {}, disconnect() {} }; },
-  FishDock: {
+  Atoll: {
    setLayout() {},
    theme: {
     current: () => currentDockTheme,

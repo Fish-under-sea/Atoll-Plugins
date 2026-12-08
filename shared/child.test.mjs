@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {startChild,isolatedEnvironment} from './child.mjs';
-test('OFM 隔离环境的临时目录跟随插件数据根',()=>{
+test('隔离环境的临时目录跟随插件数据根',()=>{
  const env=isolatedEnvironment({home:'D:/中文 资料/profile',credentials:'D:/中文 资料/credentials',config:'D:/中文 资料/config',cache:'D:/中文 资料/tmp',key:''});
  assert.equal(env.TEMP,'D:/中文 资料/tmp');assert.equal(env.TMP,env.TEMP);
  assert.equal(env.HOME,'D:/中文 资料/profile');assert.equal(env.NODE_OPTIONS,undefined);

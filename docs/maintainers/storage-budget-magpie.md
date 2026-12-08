@@ -25,19 +25,19 @@
 | 模型/价格缓存 | `catalog` | 供应商列表、价格 | 覆盖写 + TTL 刷新；大小随模型数（百 KB 级） |
 | clash `credentials/*.json` / `*.yaml` | clash 插件 | 每条订阅两份文件 | 删订阅时**两份一起删**（#46，不再写空串）；单文件是加密凭据，KB 级 |
 | clash `tmp/import-*`、`tmp/mihomo-runtime.next.json` | clash 插件 | 订阅导入的临时目录、热切换候选 | 正常路径在 `finally` 里删；强杀残留由启动时 `pruneTmp` 清（10 分钟宽限） |
-| `packages/fish.magpie/<version>/`（宿主侧） | FISH Dock 宿主 | 每次插件升级一份 ≈36.9 MB | 宿主 `plugin_install` 的「删净旧版本」逻辑（#f3）；**不在本仓，需真机确认** |
+| `packages/atoll.magpie/<version>/`（宿主侧） | Atoll 宿主 | 每次插件升级一份 ≈36.9 MB | 宿主 `plugin_install` 的「删净旧版本」逻辑（#f3）；**不在本仓，需真机确认** |
 
 ## 2. 结论
 
 1. **magpie 自己的数据目录不会随运行时间线性膨胀**：日志全部有滚动上限（约 6 MB），用量日志两份共约 256 MB，路由/脱敏各按 30 天与总量封顶，配置 KB 级，缓存按 TTL 覆盖写。
-2. **真正占盘的是「包」而不是「数据」**：`magpie.fish-plugin` 36.9 MB/版，`node_modules` 随装的插件数增长，这两块由宿主与 bun 管理，不是 magpie 的数据。
+2. **真正占盘的是「包」而不是「数据」**：`magpie.atoll-plugin` 36.9 MB/版，`node_modules` 随装的插件数增长，这两块由宿主与 bun 管理，不是 magpie 的数据。
 3. **#46 修掉的四处**：
    - `usage.jsonl` 原来只追加（实测 12 天 36 MB，一年 3–4 GB）→ 128 MB 轮转；
    - `credentials/magpie-runtime/` 里旧名二进制（`magpie.exe` / `.before-*.exe`）永不匹配 `magpie-<sha>.exe` 的清理规则 → 一天宽限后清；
    - `<data>/tmp/magpie`（旧版 bun 缓存留在 TEMP，实测 202 MB）→ 启动时清一天前的条目；
    - `gateway-error.log` 滚动时没先删 `.1`，Windows 上 rename 失败后继续 append → 先删再滚。
 4. **路由与脱敏不需要新写保留期**：上游 v0.1.3240 已有 30 天 + 总量上限；本次只补两处——masking 不再把当天文件算进总量（满了会删掉刚写的记录），以及 `magpie web` 启动时各扫一遍（此前只有「再写一条」才会触发清理）。
-5. **仍未证实的一处**：FISH Dock 宿主 `packages/` 下旧版本插件包是否只留 1–2 版。本仓看不到那段代码，建议真机升级一两次后看一眼该目录。
+5. **仍未证实的一处**：Atoll 宿主 `packages/` 下旧版本插件包是否只留 1–2 版。本仓看不到那段代码，建议真机升级一两次后看一眼该目录。
 
 ## 3. 交易与代价（如实写下）
 
@@ -47,6 +47,6 @@
 
 ## 4. 建议（都不是必须）
 
-- 宿主侧确认 `packages/fish.magpie/` 的保留策略（1–2 版即可）；
+- 宿主侧确认 `packages/atoll.magpie/` 的保留策略（1–2 版即可）；
 - 卸载插件后如果 `node_modules` 留了空目录或残留，bun remove 之外再兜一次清理（当前代码只在安装失败时清残留）；
 - 如果以后把日志级别调高，`magpie.log` 的 1 MB 滚动阈值要跟着看一眼。

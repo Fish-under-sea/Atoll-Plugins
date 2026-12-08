@@ -458,7 +458,7 @@ export function kernelConfig({mixedPort,controllerPort,secret,subscriptions=[],d
  const enabled=subscriptions.filter(s=>s.enabled!==false);
  if(enabled.length){
   value['proxy-providers']=Object.fromEntries(enabled.map(s=>[s.id,fileProvider(s.id,subscriptionPath(dataDirectory,s.id),{excludeFilter:DUMMY_NODE_FILTER})]));
-  // Verge 风格组树（内化为 FISH Dock 自己的命名与分流）：
+  // Verge 风格组树（内化为 Atoll 自己的命名与分流）：
   // 1) 主组含自动选择与故障转移兜底，用 exclude-filter 排除机场信息假节点；
   //    url-test 与 fallback 统一启用 lazy: true 与 300s 间隔（对标 Verge），避免高频并发握手触发机场限流；
   // 2) 独立出 🐙 GitHub 组（涵盖 github + npm 官方源）排在 microsoft 之前，避免被 GeoSite(microsoft) 误导直连；
@@ -790,7 +790,7 @@ export function createRuntime(context){
   const enabledSubs=(c.subscriptions??[]).filter(s=>s.enabled!==false);
   const canFallbackBuiltin=c.profileMode!=='builtin'&&enabledSubs.length===1;
   async function launchProcess(configFile,tag){
-   kernelLog.write(`[fish-clash] start mihomo (process mode${tag?`, ${tag}`:''})\n`);
+   kernelLog.write(`[atoll-clash] start mihomo (process mode${tag?`, ${tag}`:''})\n`);
    const child=spawn(c.kernel,['-d',data,'-f',configFile],{cwd:context.dataDirectory,windowsHide:true,stdio:['ignore','pipe','pipe'],env:{...process.env,SAFE_PATHS:join(context.dataDirectory,'credentials'),TMP:join(context.dataDirectory,'tmp'),TEMP:join(context.dataDirectory,'tmp')}});
    child.stdout?.on('data',chunk=>kernelLog.write(chunk));
    child.stderr?.on('data',chunk=>kernelLog.write(chunk));
@@ -828,7 +828,7 @@ export function createRuntime(context){
   }catch(primaryError){
    if(!canFallbackBuiltin||c.signal?.aborted)throw primaryError;
    // 订阅原生配置合并后若被内核拒载/提前退出，自动降级为内置配置再拉起一次，避免奇异机场 YAML 拖死启动。
-   kernelLog.write('[fish-clash] native subscription merge failed, falling back to builtin config\n');
+   kernelLog.write('[atoll-clash] native subscription merge failed, falling back to builtin config\n');
    const fallbackPath=await writeConfig({settings:{...c,profileMode:'builtin'},subscriptions:c.subscriptions??[],secret:c.secret,geo:geoReady});
    return await launchProcess(fallbackPath,'builtin-fallback');
   }
@@ -941,10 +941,10 @@ if($r.action -eq 'read'){
   try{$v=$r.values.$k;if($null -eq $v){Remove-ItemProperty -LiteralPath $p -Name $k -ErrorAction SilentlyContinue}else{New-ItemProperty -LiteralPath $p -Name $k -Value $v -PropertyType $(if($k -eq 'ProxyEnable'){'DWord'}else{'String'}) -Force|Out-Null}}
   catch{Reply @{ok=$false;key=$k;win32=(Code $_.Exception);message=[string]$_.Exception.Message};exit 0}
  }
- Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class FishInternet{[DllImport("wininet.dll")]public static extern bool InternetSetOption(IntPtr h,int o,IntPtr b,int l);}';
- $a=[FishInternet]::InternetSetOption([IntPtr]::Zero,39,[IntPtr]::Zero,0);$err=[System.Runtime.InteropServices.Marshal]::GetLastWin32Error();
+ Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class AtollInternet{[DllImport("wininet.dll")]public static extern bool InternetSetOption(IntPtr h,int o,IntPtr b,int l);}';
+ $a=[AtollInternet]::InternetSetOption([IntPtr]::Zero,39,[IntPtr]::Zero,0);$err=[System.Runtime.InteropServices.Marshal]::GetLastWin32Error();
  if(-not $a){Reply @{ok=$false;key='InternetSetOption';win32=[int]$err;message='刷新系统代理设置失败'};exit 0}
- [void][FishInternet]::InternetSetOption([IntPtr]::Zero,37,[IntPtr]::Zero,0);Reply @{ok=$true}
+ [void][AtollInternet]::InternetSetOption([IntPtr]::Zero,37,[IntPtr]::Zero,0);Reply @{ok=$true}
 }`;
  return runPowerShellJson(source,{action,values},{platformError:'系统代理接管仅支持 Windows',opLabel:'Windows 系统代理',timeoutError:'系统代理操作超时'});
 }

@@ -72,7 +72,7 @@ export const PREINSTALLED = Object.freeze(BASELINE.map(([stem, name, given]) => 
 
 // 预装登记的开关：0 关掉。留出口是给测试与「我只想要干净 magpie」的用户。
 export function preinstallEnabled(env = process.env) {
- return env.FISH_DOCK_MAGPIE_PREINSTALL !== '0';
+ return env.ATOLL_MAGPIE_PREINSTALL !== '0';
 }
 
 // npm spec 的包名：@scope/name@1.2.3 → @scope/name，name@1.2.3 → name。
@@ -130,7 +130,7 @@ export function addPreinstalled({raw, packages = PREINSTALLED} = {}) {
 // 登记完成就留标记（#71 起带 baseline）：marker 记下「上次登记对齐到哪份基线」，
 // 下次启动只对差集补登记；无差集时连 plugins.json 都不读不写。旧版 marker 只有
 // registered——按「基线为空」处理，全部当前项算差集。写失败下次重来。
-export const markerName = '.fish-dock-preinstalled.json';
+export const markerName = '.atoll-preinstalled.json';
 
 // 读 marker，宽容旧格式与坏 JSON：认不出的内容一律当「没有对齐记录」，
 // 让差集退化为全量补登记（addPreinstalled 幂等，只会补缺席的），不抛错。

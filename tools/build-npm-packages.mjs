@@ -30,25 +30,25 @@ const arg = (args, name, fallback) => {
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
 
-const packageReadme = (plugin, VERSION) => `# @fish-under-sea/fish-dock-plugin-${plugin.id}
+const packageReadme = (plugin, VERSION) => `# @fish-under-sea/atoll-plugin-${plugin.id}
 
-FISH Dock 官方「${plugin.name}」插件，版本 ${VERSION}。适用于 FISH Dock ${plugin.id==='magpie'?'2.3.4':'2.0.0'}+、Windows x64 和宿主 API 1。
+Atoll 官方「${plugin.name}」插件，版本 ${VERSION}。适用于 Atoll 3.0.0+、Windows x64 和宿主 API 1。
 
 作者：${plugin.authors.join('、')}。${plugin.note ? `${plugin.note}。` : ''}
 
-此 npm 包只包含文件「${plugin.id}.fish-plugin」，可按需安装单个插件，不会安装其他插件，不运行安装后脚本，也不会自动修改系统设置。
+此 npm 包只包含文件「${plugin.id}.atoll-plugin」，可按需安装单个插件，不会安装其他插件，不运行安装后脚本，也不会自动修改系统设置。
 
 ## 使用
 
 安装：
-npm install @fish-under-sea/fish-dock-plugin-${plugin.id}@${VERSION}
-npx @fish-under-sea/fish-dock-plugin-${plugin.id} --out C:/work/plugins
+npm install @fish-under-sea/atoll-plugin-${plugin.id}@${VERSION}
+npx @fish-under-sea/atoll-plugin-${plugin.id} --out C:/work/plugins
 
-命令只把已校验的「${plugin.id}.fish-plugin」复制到指定目录；然后在 FISH Dock 的「插件」页选择该文件导入。目标文件已存在时命令会停止，避免覆盖已有版本。
+命令只把已校验的「${plugin.id}.atoll-plugin」复制到指定目录；然后在 Atoll 的「插件」页选择该文件导入。目标文件已存在时命令会停止，避免覆盖已有版本。
 
 功能：${plugin.description}。
 
-GitHub Release：[FISH-DOCK-Plugins v${VERSION}](https://github.com/Fish-under-sea/FISH-DOCK-Plugins/releases/tag/v${VERSION})。
+GitHub Release：[Atoll-Plugins v${VERSION}](https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v${VERSION})。
 `;
 
 const installerScript = plugin => `#!/usr/bin/env node
@@ -58,14 +58,14 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const expected=${JSON.stringify(plugin.archiveSha256)};
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const source=path.join(root,${JSON.stringify(`${plugin.id}.fish-plugin`)});
+const source=path.join(root,${JSON.stringify(`${plugin.id}.atoll-plugin`)});
 const args=process.argv.slice(2),index=args.indexOf('--out');
 const output=path.resolve(index>=0&&args[index+1]?args[index+1]:process.cwd());
 const bytes=await fs.readFile(source);
 const digest=createHash('sha256').update(bytes).digest('hex');
 if(digest!==expected)throw Error('插件包 SHA-256 校验失败');
 await fs.mkdir(output,{recursive:true});
-const target=path.join(output,${JSON.stringify(`${plugin.id}.fish-plugin`)});
+const target=path.join(output,${JSON.stringify(`${plugin.id}.atoll-plugin`)});
 await fs.writeFile(target,bytes,{flag:'wx'});
 console.log(\`已安装：\${target}\\nSHA-256：\${digest}\`);
 `;
@@ -80,7 +80,7 @@ export async function buildNpmPackages({dist, out, sourceRoot = repoRoot, versio
   await fs.mkdir(path.dirname(out), {recursive: true});
   await fs.mkdir(out);
   for (const base of selected) {
-    const archiveName = `${base.id}.fish-plugin`;
+    const archiveName = `${base.id}.atoll-plugin`;
     const archivePath = path.join(dist, archiveName);
     const archive = await fs.readFile(archivePath);
     const plugin = {...base, archiveSha256: createHash('sha256').update(archive).digest('hex')};
@@ -92,16 +92,16 @@ export async function buildNpmPackages({dist, out, sourceRoot = repoRoot, versio
     await fs.copyFile(path.join(sourceRoot, 'THIRD_PARTY_NOTICES.md'), path.join(packageRoot, 'THIRD_PARTY_NOTICES.md'));
     for (const license of plugin.licenses) await fs.copyFile(path.join(sourceRoot, 'licenses', license), path.join(packageRoot, 'licenses', license));
     await fs.writeFile(path.join(packageRoot, 'package.json'), `${JSON.stringify({
-      name: `@fish-under-sea/fish-dock-plugin-${base.id}`,
+      name: `@fish-under-sea/atoll-plugin-${base.id}`,
       version,
-      description: `FISH Dock 官方${base.name}插件（按需单包）`,
+      description: `Atoll 官方${base.name}插件（按需单包）`,
       type: 'module',
-      bin: {[`fish-dock-plugin-${base.id}`]: 'bin/install.mjs'},
+      bin: {[`atoll-plugin-${base.id}`]: 'bin/install.mjs'},
       files: [archiveName, 'bin/install.mjs', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses'],
       engines: {node: '>=24.0.0'},
       license: 'MIT',
-      repository: {type: 'git', url: 'git+https://github.com/Fish-under-sea/FISH-DOCK-Plugins.git'},
-      homepage: `https://github.com/Fish-under-sea/FISH-DOCK-Plugins/releases/tag/v${version}`,
+      repository: {type: 'git', url: 'git+https://github.com/Fish-under-sea/Atoll-Plugins.git'},
+      homepage: `https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v${version}`,
       publishConfig: {access: 'public'},
     }, null, 2)}\n`);
     await fs.writeFile(path.join(packageRoot, 'README.md'), packageReadme(plugin, version));
@@ -112,7 +112,7 @@ export async function buildNpmPackages({dist, out, sourceRoot = repoRoot, versio
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(thisDir, 'build-npm-packages.mjs')) {
   const args = process.argv.slice(2);
-  const dist = path.resolve(arg(args, '--dist', path.join(repoRoot, '..', '..', '.tools', 'plugin-release-2.0.0', 'dist')));
-  const out = path.resolve(arg(args, '--out', path.join(repoRoot, '..', '..', '.tools', 'npm-plugin-packages-2.0.0')));
+  const dist = path.resolve(arg(args, '--dist', path.join(repoRoot, '..', '..', '.tools', 'plugin-release-3.0.0', 'dist')));
+  const out = path.resolve(arg(args, '--out', path.join(repoRoot, '..', '..', '.tools', 'npm-plugin-packages-3.0.0')));
   console.log(JSON.stringify(await buildNpmPackages({dist, out, version: arg(args, '--version'), only: arg(args, '--only')})));
 }

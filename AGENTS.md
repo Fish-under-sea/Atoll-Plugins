@@ -1,4 +1,4 @@
-# FISH-DOCK-Plugins 插件仓 · Agent 必读
+# Atoll-Plugins 插件仓 · Agent 必读
 
 > 本文件是本仓的**跨机器口径**，所有克隆者通用，聚焦开发与发布的关键契约。
 > 本机路径、工具链与凭据文件位置见第零节；issue / PR 规范见 `.github/CONTRIBUTING.md`。
@@ -26,7 +26,7 @@
 | `docs/` | 开发者指南、维护者指南、计划、规格、发行说明与个人环境档案 |
 | `assets/`、`licenses/` | README 头图与第三方许可 |
 
-桌面宿主（FISH Dock）的源码与问题归属 `Fish-under-sea/FISH-Dock`。
+桌面宿主（Atoll）的源码与问题归属 `Fish-under-sea/Atoll`。
 
 ## 二、文档导航
 
@@ -47,17 +47,17 @@
 - 插件摘要统一由 `tools/build-release.mjs` 生成并经 `tools/verify-release.mjs` 校验，权威落点为 `catalog/stable.json` 三字段（`sha256` / `bytes` / `url`）与 GitHub Release 的 `SHA256SUMS`。
 - 各插件独立发版，版本以 `catalog/stable.json` 为准。
 - ZIP CRC 与归档一致性校验统一使用本仓 `tools/crc32.mjs`（原因见第五节）。
-- 宿主侧资源清单与 `<exe>.sha256` 归属宿主仓 `Fish-under-sea/FISH-Dock`。
+- 宿主侧资源清单与 `<exe>.sha256` 归属宿主仓 `Fish-under-sea/Atoll`。
 
 ## 四、打包与发布
 
 1. 构建：`node tools/build-release.mjs`，输出到新的临时目录（如 `.work/` 下独立子目录）。
 2. 校验：`node tools/verify-release.mjs`，核对 ZIP CRC、文件长度、`.mjs` 语法门与 `stable.json` 三字段。
-3. npm 单包：`node tools/build-npm-packages.mjs --only <id> --version <ver>`，输入为当次构建的 `<id>.fish-plugin`。
-4. 发行：上传 `<id>.fish-plugin` 与 `SHA256SUMS` 至 GitHub Release，同步更新 `catalog/stable.json`、`README.md`、`README.en.md` 与 `docs/releases/<ver>.md`。
+3. npm 单包：`node tools/build-npm-packages.mjs --only <id> --version <ver>`，输入为当次构建的 `<id>.atoll-plugin`。
+4. 发行：上传 `<id>.atoll-plugin` 与 `SHA256SUMS` 至 GitHub Release，同步更新 `catalog/stable.json`、`README.md`、`README.en.md` 与 `docs/releases/<ver>.md`。
 5. 下载源与版本一致：插件下载源限定为 `catalog/stable.json`、GitHub Release 与 npm 双源；GitHub Release 与 npm 同版本发布，发布后确认 npm 官方源与 npmmirror 的 `latest` 到位。
 6. 发布传播期：大包发布返回成功后处于异步入库期，间隔约 2 分钟再校验远端元数据；因令牌通常无 2FA 撤回权限，发布前以本地 `verify-release` 为最终闸门。
-7. 同步主仓 GitHub Packages：npm 源到位后，在主仓触发 `Sync Plugin Packages` 工作流（`gh workflow run sync-plugin-packages.yml --repo Fish-under-sea/FISH-Dock`，单包可加 `-f only=<feishu|clash|magpie>`），按 `catalog/stable.json` 校验 SHA-256 并将新版挂到主仓右侧 `Packages` 栏。
+7. 同步主仓 GitHub Packages：npm 源到位后，在主仓触发 `Sync Plugin Packages` 工作流（`gh workflow run sync-plugin-packages.yml --repo Fish-under-sea/Atoll`，单包可加 `-f only=<feishu|clash|magpie>`），按 `catalog/stable.json` 校验 SHA-256 并将新版挂到主仓右侧 `Packages` 栏。
 
 ## 五、环境坑与处置
 

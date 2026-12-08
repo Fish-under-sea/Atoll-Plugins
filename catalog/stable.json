@@ -2,59 +2,59 @@
   "schema": 1,
   "plugins": [
     {
-      "id": "fish.feishu",
+      "id": "atoll.feishu",
       "name": "飞书通知",
       "description": "飞书通知独立插件",
       "authors": [
         "WTStarMark",
         "FISH"
       ],
-      "version": "2.2.0",
+      "version": "3.0.0",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/FISH-DOCK-Plugins/releases/download/v2.2.0/feishu.fish-plugin",
-      "sha256": "39aeda0afb7cc945dcfb7ea0eacb969672f10d2d69b6c6410fe73faef59f0bd8",
-      "bytes": 36368,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/feishu.atoll-plugin",
+      "sha256": "7208d17bde0d50a0f70cb1209684f689358c9eac208e59d0fa441a1665bbdeb7",
+      "bytes": 45736,
       "dependencies": [
-        "FISH Dock >=2.0.0",
+        "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"
       ]
     },
     {
-      "id": "fish.clash",
+      "id": "atoll.clash",
       "name": "Clash 代理",
       "description": "Clash 代理独立插件",
       "authors": [
         "Elysia395",
         "FISH"
       ],
-      "version": "2.5.3",
+      "version": "3.0.0",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/FISH-DOCK-Plugins/releases/download/v2.5.3/clash.fish-plugin",
-      "sha256": "da9032ce2dbc329580fcaa6658be05173dc7ff075f8cc12f6ee472b8389f5e11",
-      "bytes": 27724695,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/clash.atoll-plugin",
+      "sha256": "4c854db763d8c274bb2a7cb970e5c60171e88ca8d944c0f60afcc81a527c5cc9",
+      "bytes": 27731250,
       "dependencies": [
-        "FISH Dock >=2.0.0",
+        "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"
       ]
     },
     {
-      "id": "fish.magpie",
+      "id": "atoll.magpie",
       "name": "Magpie 网关",
       "description": "Magpie 网关独立插件",
       "authors": [
         "FISH",
         "Jassdingk"
       ],
-      "version": "2.5.4",
+      "version": "3.0.0",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/FISH-DOCK-Plugins/releases/download/v2.5.4/magpie.fish-plugin",
-      "sha256": "c1949fbbc34a8b28b0909e81d281e4e8c63a11f339a2e16b43843e7bf392cec7",
-      "bytes": 57049176,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/magpie.atoll-plugin",
+      "sha256": "4f08107c81dc6db6f16d0ce6cf4a10d4876d09b666721844c2b29a2dc5f2f3da",
+      "bytes": 60893833,
       "dependencies": [
-        "FISH Dock >=2.3.4",
+        "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"
       ]
     }

@@ -8,8 +8,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 
-export const SERVICE_ID = 'FishClashTun';
-export const SERVICE_DIR = 'FishDock/clash-tun';
+export const SERVICE_ID = 'AtollClashTun';
+export const SERVICE_DIR = 'Atoll/clash-tun';
 const RUNTIME_FILE = 'mihomo-runtime.json';
 const SERVICE_EXE = fileURLToPath(new URL('./service/tun-service.exe', import.meta.url));
 
@@ -155,8 +155,8 @@ export function createTun({ context, programData, exec = runExec, platform = pro
       `icacls $job /grant '*S-1-5-32-545:(M)' | Out-Null`,
       `& $sc delete ${SERVICE_ID} 2>$null | Out-Null`,
       `$w=0; while($w -lt 20){ & $sc query ${SERVICE_ID} 2>$null | Out-Null; if($LASTEXITCODE -eq 1060){ break }; Start-Sleep -Milliseconds 150; $w++ }`,
-      `& $sc create ${SERVICE_ID} binPath= ('"' + '${ps(exe)}' + '"') start= auto DisplayName= 'FISH Dock Clash TUN' | Out-Null`,
-      `& $sc description ${SERVICE_ID} 'FISH Dock 的 TUN 内核托管服务；只运行安装时登记的内核。' | Out-Null`,
+      `& $sc create ${SERVICE_ID} binPath= ('"' + '${ps(exe)}' + '"') start= auto DisplayName= 'Atoll Clash TUN' | Out-Null`,
+      `& $sc description ${SERVICE_ID} 'Atoll 的 TUN 内核托管服务；只运行安装时登记的内核。' | Out-Null`,
       `& $sc start ${SERVICE_ID} | Out-Null`,
       `$s=0; while($s -lt 16){ $q=(& $sc query ${SERVICE_ID} 2>$null | Out-String); if($q -match 'RUNNING'){ break }; Start-Sleep -Milliseconds 150; $s++ }`
     ].join('; ');
@@ -247,12 +247,12 @@ function ps(value) { return String(value ?? '').replace(/'/g, "''"); }
 // 返回 {code, message}；code=0 表示管理员侧脚本执行成功。
 async function elevate(script) {
   const stamp = `${process.pid}-${Date.now()}`;
-  const scriptFile = join(tmpdir(), `fish-tun-${stamp}.ps1`);
-  const resultFile = join(tmpdir(), `fish-tun-${stamp}.txt`);
+  const scriptFile = join(tmpdir(), `atoll-tun-${stamp}.ps1`);
+  const resultFile = join(tmpdir(), `atoll-tun-${stamp}.txt`);
   const body = `$ErrorActionPreference='Stop'\ntry{\n${script}\n}catch{Set-Content -LiteralPath '${ps(resultFile)}' -Encoding UTF8 -Value ('ERR:' + $_.Exception.Message); exit 1}\nSet-Content -LiteralPath '${ps(resultFile)}' -Encoding UTF8 -Value 'OK'\n`;
   try {
     await writeFile(scriptFile, body, 'utf8');
-    const outer = `$p=Start-Process -FilePath '${ps(process.env.FISH_PWSH || 'pwsh')}' -Verb RunAs -ArgumentList @('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File','${ps(scriptFile)}') -PassThru -Wait; exit $p.ExitCode`;
+    const outer = `$p=Start-Process -FilePath '${ps(process.env.ATOLL_PWSH || 'pwsh')}' -Verb RunAs -ArgumentList @('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File','${ps(scriptFile)}') -PassThru -Wait; exit $p.ExitCode`;
     const launched = await runExec('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', outer]);
     let message = '';
     try { message = (await readFile(resultFile, 'utf8')).trim(); } catch { message = ''; }

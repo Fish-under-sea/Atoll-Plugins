@@ -26,7 +26,7 @@ export function createGateway({context,runtime,kind,defaultExecutable=''}) {
     // Older adapters persisted the installed package's absolute path. Only
     // recognize the host's exact package layout; retain arbitrary user paths.
     const suffix=kind==='magpie'?'magpie.exe':'packages/desktop/service-host.mjs';
-    const legacy=new RegExp(`/packages/fish\\.${kind}/\\d+\\.\\d+\\.\\d+/[a-f0-9]{64}/service/${suffix.replaceAll('.','\\.')}$`,'i');
+    const legacy=new RegExp(`/packages/(?:atoll|fish)\\.${kind}/\\d+\\.\\d+\\.\\d+/[a-f0-9]{64}/service/${suffix.replaceAll('.','\\.')}$`,'i');
     const bundled=saved.bundled||legacy.test(String(saved.executable).replaceAll('\\','/'));
     // 未保存过网关端口的老配置沿用默认值，不因缺字段退回随机端口。
     config=validate({...config,...saved,executable:bundled&&defaultExecutable?defaultExecutable:saved.executable});

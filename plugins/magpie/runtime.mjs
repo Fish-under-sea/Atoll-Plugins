@@ -32,9 +32,9 @@ function spawnFailure(error){
 }
 
 // 老配置会把插件包内的绝对路径写进 gateway.json；包升级后该目录消失，需改指当前包。
-// 只认宿主 packages/fish.magpie/<版本>/<摘要>/ 这一种布局，用户自选路径不动。
+// 只认宿主 packages/atoll.magpie/<版本>/<摘要>/（及 2.x 迁移前的 packages/fish.magpie/）布局，用户自选路径不动。
 export function packagedExecutablePath(executable){
- return typeof executable==='string'&&/\/packages\/fish\.magpie\/[^/]+\//i.test(executable.replaceAll('\\','/'));
+ return typeof executable==='string'&&/\/packages\/(?:atoll|fish)\.magpie\/[^/]+\//i.test(executable.replaceAll('\\','/'));
 }
 
 // 失败落盘：插件数据目录下 gateway-error.log 追加一行，含原始 code、阶段、端口、时间。

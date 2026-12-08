@@ -24,7 +24,7 @@ function fixture(disk=new Map(),options={}) {
  // 夹具层的 options 在 request(path,options) 里会被参数遮蔽，先取出来再用。
  let externalDown=options.externalController===false;
  const kernelPid=options.pid??4242;
- const context={dataDirectory:'D:/synthetic/.fishplugin-clash',
+ const context={dataDirectory:'D:/synthetic/.atoll-plugin-clash',
   storage:{read:async(c,n)=>disk.get(`${c}/${n}`)??null,write:async(c,n,v)=>disk.set(`${c}/${n}`,v)},
   secrets:{read:async(c,n)=>disk.get(`secret/${c}/${n}`)??null,write:async(c,n,v)=>disk.set(`secret/${c}/${n}`,v)}};
  const subs=()=>owned?.subscriptions??external?.subscriptions??[];
@@ -356,8 +356,8 @@ test('invalid URLs/ports are rejected; unsynced subscriptions block startup; int
  await assert.rejects(f.service.start(),error=>error.code==='PLUGIN_STOPPING');
 });
 test('bundled kernel follows exact host package upgrades but custom paths remain untouched',async()=>{
- const old=`C:/old/packages/fish.clash/1.0.0/${'a'.repeat(64)}/service/mihomo.exe`;
- const newPath=`E:/new/packages/fish.clash/1.0.2/${'b'.repeat(64)}/service/mihomo.exe`;
+ const old=`C:/old/packages/atoll.clash/3.0.0/${'a'.repeat(64)}/service/mihomo.exe`;
+ const newPath=`E:/new/packages/atoll.clash/3.0.1/${'b'.repeat(64)}/service/mihomo.exe`;
  for(const saved of [{kernel:old},{kernel:old,bundled:true},{kernel:'D:/custom/mihomo.exe'}]){
   const f=fixture(new Map([['config/clash.json',JSON.stringify(saved)]]));
   const service=createClash({context:f.context,runtime:f.runtime,defaultKernel:newPath});
