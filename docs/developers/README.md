@@ -1,6 +1,6 @@
 # 插件开发者指南
 
-当前协议为 v1。目录里当前是飞书 **3.0.0**、Clash **3.0.0**、Magpie **3.0.0**（要求宿主 Atoll ≥ 3.0.0）——Magpie 具备四区域液态玻璃与 Atoll 主题/玻璃「跟随」联动、顶部服务条玻璃自动透明、强调色与玻璃底色解耦、多层级字体调色（含 `--ctl-fg` 与全局占位符）命中、「外观」独立分页、原生服务内置记忆 Agent（含紫色晶石 Obsidian 图标与审阅计数同步）与 Obsidian `.obsidian` 统一工作区；Clash 内置 `mihomo v1.19.34`，具备多订阅管理与套餐信息伪节点过滤、系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）与 TUN 双模式通用高性能 DNS/Sniffer 管线、独立 GitHub/npm 分流与故障转移代理组、自愈看门狗、Windows TUN 虚拟网卡服务控制与独立外观设置（含 Atoll 玻璃与字体「跟随」、深色字体单独设置与沙箱 CSP 兼容壁纸上传）。作者用数组、不再有维护者字段。两个内置件按 npm 包登记、不单独发行：`@fish-under-sea/magpie-checkin-relay-probe`（签到与中转站探针合一的页面插件）与 `@fish-under-sea/magpie-purge`（破甲），首装与后续更新都交给 magpie 自己的更新循环，Atoll 不随包分发它们的目录。两者的源码分别在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge) 。源码已接入独立后台、分类存储和业务页面；发行资源与线上索引由插件仓 Release 提供。
+当前协议为 v1。目录内维护飞书、Clash、Magpie 三款官方插件（当前版本以 `catalog/stable.json` 为准，要求宿主 Atoll ≥ 3.0.0）——Magpie 具备四区域液态玻璃与 Atoll 主题/玻璃「跟随」联动、顶部服务条玻璃自动透明、强调色与玻璃底色解耦、多层级字体调色（含 `--ctl-fg` 与全局占位符）命中、「外观」独立分页、原生服务内置记忆 Agent（含紫色晶石 Obsidian 图标与审阅计数同步）与 Obsidian `.obsidian` 统一工作区；Clash 内置 `mihomo v1.19.34`，具备多订阅管理与套餐信息伪节点过滤、系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）与 TUN 双模式通用高性能 DNS/Sniffer 管线、独立 GitHub/npm 分流与故障转移代理组、自愈看门狗、Windows TUN 虚拟网卡服务控制与独立外观设置（含 Atoll 玻璃与字体「跟随」、深色字体单独设置与沙箱 CSP 兼容壁纸上传）。作者用数组、不再有维护者字段。两个内置件按 npm 包登记、不单独发行：`@fish-under-sea/magpie-checkin-relay-probe`（签到与中转站探针合一的页面插件）与 `@fish-under-sea/magpie-purge`（破甲），首装与后续更新都交给 magpie 自己的更新循环，Atoll 不随包分发它们的目录。两者的源码分别在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge) 。源码已接入独立后台、分类存储和业务页面；发行资源与线上索引由插件仓 Release 提供。
 
 ## 仓库边界
 
@@ -117,7 +117,7 @@ Magpie 的 `gateway.open` 是宿主提供的特定管理页入口，地址只接
 
 ## Magpie 的页面插件
 
-`plugins/magpie/page-seed.mjs` 里列出两个**按 npm 包登记**的内置插件：`@fish-under-sea/magpie-checkin-relay-probe`（一个页面插件、页内「签到 / 中转站探针」两页切换）与 `@fish-under-sea/magpie-purge`（破甲 · Purge，页面 + 网关钩子）。Dock 只把它们写进 magpie 的 `plugins.json`，**不随包分发目录**：首装与后续更新都交给 magpie 自己的更新循环（与 `@magpie-community` 那批预装供应商插件同一条路），所以上游发版之后 Dock 不用跟着发一次。两者的源码分别维护在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge)。
+`plugins/magpie/page-seed.mjs` 里列出两个**按 npm 包登记**的内置插件：`@fish-under-sea/magpie-checkin-relay-probe`（一个页面插件、页内「签到 / 中转站探针」两页切换）与 `@fish-under-sea/magpie-purge`（破甲 · Purge，页面 + 网关钩子）。Atoll 只把它们写进 magpie 的 `plugins.json`，**不随包分发目录**：首装与后续更新都交给 magpie 自己的更新循环（与 `@magpie-community` 那批预装供应商插件同一条路），所以上游发版之后 Atoll 不用跟着发一次。两者的源码分别维护在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge)。
 
 2.2.8 及更早的两个内置页（`page-checkin` / `page-relay-probe`）升级时整条删除；2.2.9 留下的「同步目录 + 绝对路径」写法也会在启动时迁成 npm spec。
 

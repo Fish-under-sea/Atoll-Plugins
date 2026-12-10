@@ -2,7 +2,7 @@
 
 3.0.0 将全部官方插件统一升级到 `3.0.0`（飞书、Clash、Magpie），全面切换至 **Atoll** 品牌与 `Atoll >=3.0.0` 契约。作者以数组形式声明、不再维护 `maintainer` 字段。Magpie 随包的原生服务采用**源码自编译**（基线上游 tag 加我们自己的补丁），原因与补丁清单见 [自编译说明](../../plugins/magpie/tools/README.md) 。
 
-**当前版本**（以 `catalog/stable.json` 为唯一权威）：飞书 **3.0.0**、Clash **3.0.0**、Magpie **3.0.0**（完整变更见 [3.0.0 发行说明](../releases/3.0.0.md) ）。发行走 `v3.x.y` 总 tag，发行工具生成标准 ZIP 插件包（`.atoll-plugin`）、逐资源 SHA-256、商店目录及总摘要；桌面安装器与业务插件分别在各自仓库（`Fish-under-sea/Atoll` 与 `Fish-under-sea/Atoll-Plugins`）发布。
+**当前版本**以 `catalog/stable.json` 为唯一权威（最新发行见 [3.0.1 发行说明](../releases/3.0.1.md)）。发行走 `v3.x.y` 总 tag，发行工具生成标准 ZIP 插件包（`.atoll-plugin`）、逐资源 SHA-256、商店目录及总摘要；桌面安装器与业务插件分别在各自仓库（`Fish-under-sea/Atoll` 与 `Fish-under-sea/Atoll-Plugins`）发布。
 
 ## 身份表
 
@@ -28,13 +28,13 @@
 
 | 资源 | 当前开发验证来源 | 处理方式 |
 | --- | --- | --- |
-| Magpie | `yetone/magpie`，基线 `v0.1.5173`，按 [自编译说明](../../plugins/magpie/tools/README.md) 加 `patches/` 最新补丁自行构建（版本标识 `v0.1.5173+fish.53` / FileVersion `0.1.5173.53`） | 独立进程；逐文件摘要记录于插件清单 |
+| Magpie | `yetone/magpie`，基线 `v0.1.5940`，按 [自编译说明](../../plugins/magpie/tools/README.md) 加 `patches/` 最新补丁自行构建（版本标识以发行说明及构建脚本为准） | 独立进程；逐文件摘要记录于插件清单 |
 | mihomo | v1.19.34，`mihomo-windows-amd64-compatible-v1.19.34.zip` | 校验下载后暂存可执行文件，首次按需启动 |
-| Node SDK | 同版 Dock 仓的 `sdk/node/plugin.mjs` | 复制到各插件，与宿主 API 1 联调 |
+| Node SDK | 同版 Atoll 仓的 `sdk/node/plugin.mjs` | 复制到各插件，与宿主 API 1 联调 |
 
 当前验证的 mihomo ZIP SHA-256：`cd6738d4648cc1a5f48049a1343b697ab510889d648f045c5c780fc1ab443a79`。发行前重新核对上游版本、资源名、来源、许可证与真实摘要，切勿用开发目录的文件名替代上游证据。
 
-Windhawk 属于 Dock 宿主。其固定下载、安装、提权和源码编译的实现不在业务插件仓重复维护。自动回归使用合成安装与编译夹具；真实系统安装或应用仍需要用户在界面确认。
+Windhawk 属于 Atoll 宿主。其固定下载、安装、提权和源码编译的实现不在业务插件仓重复维护。自动回归使用合成安装与编译夹具；真实系统安装或应用仍需要用户在界面确认。
 
 ## 开发暂存
 
@@ -54,7 +54,7 @@ node tools/stage-development.mjs --out C:/work/preview-plugins --sdk C:/work/Ato
 
 Magpie 1.0.3 使用插件命名空间内 `credentials/magpie-runtime/magpie-<SHA-256>.exe` 的独立副本和原生 `.portable` 模式，自有资料仍位于同目录的 `data/`。每次准备校验实际副本，临时文件校验后用同目录 NTFS 硬链接独占发布；目标已存在时必须校验摘要一致。旧固定 `magpie.exe`、`source.sha256` 和旧版本文件保留，不覆盖外部 MCP 正在使用的程序。只清理本次创建的临时文件，不自动清理历史失败残留或占用中的版本。首次启动在目标资料缺失时完整复制旧 `credentials/magpie/` 的资料，保留原目录，后续启动不覆盖新资料。程序回选只表示资源选择，不等价于原生数据 schema 降级。发行资源始终保持原样。真实 `HOME`、`USERPROFILE`、`APPDATA`、XDG 与 `DSH_HOME` 等 Agent 路径变量按白名单传入，用于发现本机实际安装；不要再将用户目录整体改成插件 profile。测试只验证识别，不自动接入或切换 Agent 模型。
 
-Magpie 原生服务版本由 Dock 插件管理。每次启动前，适配层仅固定 `noAutoUpdate`、`noAutoDownload`、`noUpdatePill` 为 `true`，`autoRestart` 为 `false`，首次调整时在同一资料目录保存 `settings.before-dock-update.json`。其他设置保持原值，损坏 JSON 会保留并中止启动。管理代理移除原生管理页中的更新按钮与更新开关，并就地回答 `/api/update`、`/api/whatsnew` 及其子路径，阻止它们触发原生检查、下载或安装；保存普通设置时再次固定更新字段。Magpie 内部业务插件的更新仍走自己的 API。管理脚本适配只支持经过原生和浏览器回归的版本，结构不匹配时明确报告。
+Magpie 原生服务版本由 Atoll 插件管理。每次启动前，适配层仅固定 `noAutoUpdate`、`noAutoDownload`、`noUpdatePill` 为 `true`，`autoRestart` 为 `false`，首次调整时在同一资料目录保存 `settings.before-dock-update.json`。其他设置保持原值，损坏 JSON 会保留并中止启动。管理代理移除原生管理页中的更新按钮与更新开关，并就地回答 `/api/update`、`/api/whatsnew` 及其子路径，阻止它们触发原生检查、下载或安装；保存普通设置时再次固定更新字段。Magpie 内部业务插件的更新仍走自己的 API。管理脚本适配只支持经过原生和浏览器回归的版本，结构不匹配时明确报告。
 
 0.1.1709 包含上游提交 `13f658a37da5aab8a4f6a198904e25f74243b5c1`：协议转换后的流在上游已经开始回复、随后静默时，独立向客户端保活，静默上限为 30 分钟。本仓原生回归使用 `/tenant/api/v1` 合成中转，Responses 客户端经 Chat 上游转换，在收到两次独立保活后结束回复，并断言只有一次上游请求；旧随包二进制在同一检查中超时。该证据覆盖这个静默流缺陷，不代表任意真实中转站的断流、限流或协议错误都已修复。
 
@@ -75,12 +75,12 @@ Webhook 测试、系统代理切换、Windhawk 系统安装与应用均为实际
 ## 发行顺序
 
 1. 用户查阅开发版并确认进入打包阶段。
-2. 固定 Dock、SDK、三插件版本与所需上游资源，核对第三方归属和许可证。
+2. 固定 Atoll、SDK、三插件版本与所需上游资源，核对第三方归属和许可证。
 3. 从干净资源树制作 `.atoll-plugin`，按实际 ZIP 字节计算摘要，再由宿主重新检查。
 4. 在干净数据根完成安装、首次配置、升级、停用、卸载、跨根恢复及回滚验收。
 5. 上传对应 GitHub Release 资源，验证最终 HTTPS 下载地址、平台、大小与摘要。
 6. 资源实际可下载后再更新商店索引；索引失败时宿主保留已安装插件的管理能力。
-7. 桌面安装包在 Dock 仓单独制作与发布；npm 为三个插件分别生成单包，进入各输出目录使用 `npm pack --dry-run` 检查后运行 `npm publish --access public`。
+7. 桌面安装包在 Atoll 仓单独制作与发布；npm 为三个插件分别生成单包，进入各输出目录使用 `npm pack --dry-run` 检查后运行 `npm publish --access public`。
 
 正式打包使用 `tools/build-release.mjs` 生成 `.atoll-plugin`（`--only <key>` 只打一个，不动其他包的版本），再使用 `tools/build-npm-packages.mjs` 生成 `npm-plugin-packages-<版本>/{feishu,clash,magpie}` 三个单包目录。每个 npm 包只包含一个对应归档、安装命令和所需许可证；发布前执行 `npm pack --dry-run`，确认没有其他插件、用户数据或构建缓存。GitHub Release 仍使用 `dist/*.atoll-plugin`、`dist/stable.json` 和 `dist/SHA256SUMS.txt`。
 
