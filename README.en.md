@@ -12,18 +12,18 @@
 </picture>
 
 <p>
-  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-version-en-dark.png"><img src="assets/readme/config-stat-version-en-light.png" alt="VERSION: 3.0.0 (Feishu 3.0.0 / Clash 3.0.0 / Magpie 3.0.0)" width="23%"></picture></a>
+  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-version-en-dark.png"><img src="assets/readme/config-stat-version-en-light.png" alt="VERSION: 3.0.1 (Feishu 3.0.1 / Clash 3.0.1 / Magpie 3.0.1)" width="23%"></picture></a>
   <a href="#plugins"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-desktop-en-dark.png"><img src="assets/readme/config-stat-desktop-en-light.png" alt="PLUGINS: 3 independent plugins" width="23%"></picture></a>
   <a href="#packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-mail-en-dark.png"><img src="assets/readme/config-stat-mail-en-light.png" alt="PACKAGES: 3 npm single packages" width="23%"></picture></a>
   <a href="https://github.com/Fish-under-sea/Atoll"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-channels-en-dark.png"><img src="assets/readme/config-stat-channels-en-light.png" alt="HOST API: 1, Atoll 3.0.0+" width="23%"></picture></a>
 </p>
 
-<p><img src="https://img.shields.io/badge/Node.js-24.14%2B-8fd6a0?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white&amp;labelColor=5a544a" alt="Node.js 24.14+"> <img src="https://img.shields.io/badge/Adapter%20License-MIT-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Adapter License MIT"> <img src="https://img.shields.io/badge/mihomo-GPL--3.0-f08a5d?style=flat-square&amp;labelColor=5a544a" alt="Bundled mihomo License GPL-3.0"> <img src="https://img.shields.io/badge/Feishu-3.0.0-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Feishu 3.0.0"> <img src="https://img.shields.io/badge/Clash-3.0.0-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Clash 3.0.0"> <img src="https://img.shields.io/badge/Magpie-3.0.0-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Magpie 3.0.0"></p>
+<p><img src="https://img.shields.io/badge/Node.js-24.14%2B-8fd6a0?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white&amp;labelColor=5a544a" alt="Node.js 24.14+"> <img src="https://img.shields.io/badge/Adapter%20License-MIT-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Adapter License MIT"> <img src="https://img.shields.io/badge/mihomo-GPL--3.0-f08a5d?style=flat-square&amp;labelColor=5a544a" alt="Bundled mihomo License GPL-3.0"> <img src="https://img.shields.io/badge/Feishu-3.0.1-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Feishu 3.0.1"> <img src="https://img.shields.io/badge/Clash-3.0.1-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Clash 3.0.1"> <img src="https://img.shields.io/badge/Magpie-3.0.1-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Magpie 3.0.1"></p>
 <p><strong>Atoll Plugins &amp; Configuration</strong><br>Official Atoll plugins, configuration guides, and release packages; install on demand, isolated per plugin.</p>
 
 <p>
   <a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-key-download-en-dark.png"><img src="assets/readme/config-key-download-en-light.png" alt="Downloads" height="40"></picture></a>
-  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-key-release-en-dark.png"><img src="assets/readme/config-key-release-en-light.png" alt="Changelog" height="40"></picture></a>
+  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-key-release-en-dark.png"><img src="assets/readme/config-key-release-en-light.png" alt="Changelog" height="40"></picture></a>
   <a href="https://github.com/Fish-under-sea/Atoll-Plugins/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-key-issues-en-dark.png"><img src="assets/readme/config-key-issues-en-light.png" alt="Issues" height="40"></picture></a>
 </p>
 
@@ -35,14 +35,14 @@ This repository hosts the three official plugins for Atoll along with configurat
 
 Each plugin stores its configuration and credentials in an isolated namespace (`~/.atoll/.atoll-plugin-*`), starts on demand, and never shares secrets across plugins. This repository publishes plugin packages only; desktop installers live in [Atoll](https://github.com/Fish-under-sea/Atoll).
 
-Current release (`catalog/stable.json` is the single source of truth): Magpie **3.0.0**, Clash **3.0.0** (bundles mihomo 1.19.34), and Feishu **3.0.0** (all require Atoll ≥ 3.0.0); see [3.0.0 Release Notes](docs/releases/3.0.0.md).
+Current release (`catalog/stable.json` is the single source of truth): Magpie **3.0.1**, Clash **3.0.1** (bundles mihomo 1.19.34), and Feishu **3.0.1** (all require Atoll ≥ 3.0.0); see [3.0.1 Release Notes](docs/releases/3.0.1.md).
 
 **Recent Releases** (showing the latest 3 releases; full history in [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases))
 
-- **3.0.0** · Atoll 3.0.0 rebrand & unified release: migrates official plugin IDs to `atoll.feishu` / `atoll.clash` / `atoll.magpie`, archives to `.atoll-plugin`, data namespaces to `~/.atoll/.atoll-plugin-*`, browser bridge to `window.Atoll` / `atoll:*`, rebuilds Clash Windows TUN service as `AtollClashTun` (`ProgramData\Atoll\clash-tun`) with watchdog `AtollClashProxyWatchdog`, upgrades Obsidian memory plugin to `atoll-magpie-memory` 3.0.0, and syncs Magpie upstream to `v0.1.5940+fish.54`. → [Notes](docs/releases/3.0.0.md)
+- **3.0.1** · Liquid glass 3-zone polish & sheet isolation: updates Magpie build to `v0.1.5940+fish.55` isolating `.msheet` / `.mnames` / `.mnhead` from editor bleed-through under full glass; simplifies Magpie and Clash glass UI into 3 collapsible zones (`Surfaces & cards`, `Overlays & sheets`, `Controls & pills`), refines `clear` to 0% + 8px micro-blur with high-contrast default typography; updates Feishu to `3.0.1`. → [Notes](docs/releases/3.0.1.md)
+- **3.0.0** · Atoll 3.0.0 rebrand & unified release (`atoll.*`, `.atoll-plugin`, `window.Atoll`, Magpie `v0.1.5940+fish.54`, `AtollClashTun`). → [Notes](docs/releases/3.0.0.md)
 - **2.5.4** · Final 2.x Magpie hotfix release (`v0.1.5173+fish.53`). → [Notes](docs/releases/2.5.4.md)
-- **2.5.3** · 2.x joint release (Magpie liquid-glass optimization & Obsidian master toggle; Clash FlClash tunings). → [Notes](docs/releases/2.5.3.md)
-- **2.5.2 and earlier** · See [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) (all historical release notes in `docs/releases/` remain intact).
+- **2.5.3 and earlier** · See [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) (all historical release notes in `docs/releases/` remain intact).
 
 > ⚠️ **3.0.0 is a major contract upgrade**: Official plugin IDs, data directories, `.atoll-plugin` archives, and the `window.Atoll` browser SDK require **Atoll ≥ 3.0.0**. When upgrading from 2.x, the Atoll 3.0.0 installer automatically migrates and verifies your existing data directories.
 
@@ -68,25 +68,25 @@ Standalone multi-model API gateway and native desktop console for providers, API
 
 <h2 id="get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-install-dark.png"><img src="assets/readme/section-install-light.png" alt="INSTALL" width="100%"></picture></h2>
 
-Check your host version first: all 3.0.0 plugins (Feishu 3.0.0, Clash 3.0.0, Magpie 3.0.0) require **Atoll ≥ 3.0.0**.
+Check your host version first: all 3.0.1 plugins (Feishu 3.0.1, Clash 3.0.1, Magpie 3.0.1) require **Atoll ≥ 3.0.0**.
 
 **Option 1: Atoll Plugin Market (Recommended)**
 
-1. Install [Atoll 3.0.0+](https://github.com/Fish-under-sea/Atoll/releases).
+1. Install [Atoll 3.0.1+](https://github.com/Fish-under-sea/Atoll/releases).
 2. Open **Plugins → Check Updates**: the official catalog (`catalog/stable.json`) lists all three plugins—select and confirm installation.
 3. Verify status after install, then configure accounts or subscriptions on each plugin page.
 
 **Option 2: npm Single Packages**
 
-1. Run `npm install @fish-under-sea/atoll-plugin-<plugin>@3.0.0` (see the package table below).
+1. Run `npm install @fish-under-sea/atoll-plugin-<plugin>@3.0.1` (see the package table below).
 2. Run `npx @fish-under-sea/atoll-plugin-<plugin> --out C:/work/plugins` to copy the SHA-256-verified `.atoll-plugin` archive to a directory (refuses to overwrite existing files).
 3. Import the `.atoll-plugin` file on the Atoll **Plugins** page.
 
 | Plugin | GitHub Archive | npm Single Package |
 | --- | --- | --- |
-| Feishu 3.0.0 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.0) |
-| Clash 3.0.0 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.0.0) |
-| Magpie 3.0.0 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.0.0) |
+| Feishu 3.0.1 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.1) |
+| Clash 3.0.1 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.0.1) |
+| Magpie 3.0.1 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.0.1) |
 
 <h2 id="packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-packages-dark.png"><img src="assets/readme/section-packages-light.png" alt="PACKAGES" width="100%"></picture></h2>
 
@@ -94,12 +94,12 @@ Each npm package contains a single verified `.atoll-plugin` archive and its copy
 
 | npm Package | Version | CLI bin | Notes |
 | --- | --- | --- | --- |
-| `@fish-under-sea/atoll-plugin-feishu` | 3.0.0 | `atoll-plugin-feishu` | Bundles `feishu.atoll-plugin` |
-| `@fish-under-sea/atoll-plugin-clash` | 3.0.0 | `atoll-plugin-clash` | Bundles `clash.atoll-plugin` & mihomo license |
-| `@fish-under-sea/atoll-plugin-magpie` | 3.0.0 | `atoll-plugin-magpie` | Bundles `magpie.atoll-plugin` & Magpie license |
+| `@fish-under-sea/atoll-plugin-feishu` | 3.0.1 | `atoll-plugin-feishu` | Bundles `feishu.atoll-plugin` |
+| `@fish-under-sea/atoll-plugin-clash` | 3.0.1 | `atoll-plugin-clash` | Bundles `clash.atoll-plugin` & mihomo license |
+| `@fish-under-sea/atoll-plugin-magpie` | 3.0.1 | `atoll-plugin-magpie` | Bundles `magpie.atoll-plugin` & Magpie license |
 
 ```powershell
-npm install @fish-under-sea/atoll-plugin-clash@3.0.0
+npm install @fish-under-sea/atoll-plugin-clash@3.0.1
 npx @fish-under-sea/atoll-plugin-clash --out C:/work/plugins
 ```
 
@@ -130,7 +130,7 @@ Reference docs live alongside code (currently written in Chinese):
 | [Self-Built Magpie Guide](plugins/magpie/tools/README.md) | Patch manifest, build commands, version tags, and upstream rebase notes |
 | [Check-in & Relay Probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) | Host read/call bridge, preinstalled plugin styling switch, and embedded logos |
 | [Provider Logo Sources](https://github.com/Fish-under-sea/magpie-checkin-relay-probe/tree/main/page/checkin/logos) | Attribution, cropping, and licensing for each vendor asset |
-| [Release Notes](docs/releases/) | Per-version changelogs and verification records; latest is [3.0.0](docs/releases/3.0.0.md) |
+| [Release Notes](docs/releases/) | Per-version changelogs and verification records; latest is [3.0.1](docs/releases/3.0.1.md) |
 | [Third-Party Notices](THIRD_PARTY_NOTICES.md) | Licenses and checksums for bundled runtimes (mihomo GPL-3.0, Magpie MIT, etc.) |
 | [README Header Maintenance](assets/readme/MAINTAINING.md) | Header rendering pipeline, typography constraints, and asset rules |
 

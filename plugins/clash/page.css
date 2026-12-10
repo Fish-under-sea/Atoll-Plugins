@@ -459,6 +459,9 @@ input[type=color].fc-input::-webkit-color-swatch,input[type=color].fc-input::-mo
 
 
 
+.look-zone-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html[data-clash-clear='1'] body{text-shadow:0 1px 2px rgba(0,0,0,.48),0 0 1px rgba(0,0,0,.35)}
+html[data-clash-clear='1'] body :is(input,textarea,select,code,pre,.listbox,.snackbar){text-shadow:none}
 /* ── 滚动条：浮在内容之上的白色细条，不画轨道、不占黑色底 ───────────── */
 .pane,.headbar,.listbox{scrollbar-width:thin;scrollbar-color:var(--lg-scroll) transparent}
 .pane::-webkit-scrollbar,.headbar::-webkit-scrollbar,.listbox::-webkit-scrollbar{width:6px;height:6px}

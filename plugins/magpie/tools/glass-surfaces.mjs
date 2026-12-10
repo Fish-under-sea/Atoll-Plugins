@@ -69,7 +69,7 @@ function rules(css) {
 // Overlay / Header / Bar / Control / Switch / Agent-chip selectors belong to
 // their own glass regions or dedicated component rules in fish-glass.css, never
 // content-fill.
-const EXCLUDE_SELS = /\.(?:pop|action-confirm|cc-tip|view-ends|set-hint|heat-tip|ctx-tip|sess-menu|lib-pickbar|lib-savebar|lib-head|pm-head|set-head|sess-pick|proto\.pick|find|lib-find|mk-find|pm-find|field|set-field|chip-input|cxpick|lib-browserask-pick|lib-filepick|rt-pick|lib-switch|lib-ag)\b|\.modal\s+\.dialog|\.led-chart\s+\.tip/;
+const EXCLUDE_SELS = /\.(?:pop|action-confirm|cc-tip|view-ends|set-hint|heat-tip|ctx-tip|sess-menu|lib-pickbar|lib-savebar|lib-head|pm-head|set-head|sess-pick|proto\.pick|find|lib-find|mk-find|pm-find|field|set-field|chip-input|cxpick|lib-browserask-pick|lib-filepick|rt-pick|lib-switch|lib-ag|msheet|mnames|mnhead)\b|\.modal\s+\.dialog|\.led-chart\s+\.tip/;
 
 const found = new Map(); // selector -> token
 for (const sheet of sheets) {

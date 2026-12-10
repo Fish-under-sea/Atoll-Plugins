@@ -12,18 +12,18 @@
 </picture>
 
 <p>
-  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-version-zh-dark.png"><img src="assets/readme/config-stat-version-zh-light.png" alt="VERSION：3.0.0（飞书 3.0.0 / Clash 3.0.0 / Magpie 3.0.0）" width="23%"></picture></a>
+  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-version-zh-dark.png"><img src="assets/readme/config-stat-version-zh-light.png" alt="VERSION：3.0.1（飞书 3.0.1 / Clash 3.0.1 / Magpie 3.0.1）" width="23%"></picture></a>
   <a href="#plugins"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-desktop-zh-dark.png"><img src="assets/readme/config-stat-desktop-zh-light.png" alt="PLUGINS：三个独立插件" width="23%"></picture></a>
   <a href="#packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-mail-zh-dark.png"><img src="assets/readme/config-stat-mail-zh-light.png" alt="PACKAGES：三个 npm 单包" width="23%"></picture></a>
   <a href="https://github.com/Fish-under-sea/Atoll"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/config-stat-channels-zh-dark.png"><img src="assets/readme/config-stat-channels-zh-light.png" alt="HOST API：1，兼容 Atoll 3.0.0+" width="23%"></picture></a>
 </p>
 
-<p><img src="https://img.shields.io/badge/Node.js-24.14%2B-8fd6a0?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white&amp;labelColor=5a544a" alt="Node.js 24.14+"> <img src="https://img.shields.io/badge/Adapter%20License-MIT-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="插件适配代码许可 MIT"> <img src="https://img.shields.io/badge/mihomo-GPL--3.0-f08a5d?style=flat-square&amp;labelColor=5a544a" alt="随包 mihomo 许可 GPL-3.0"> <img src="https://img.shields.io/badge/Feishu-3.0.0-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Feishu 3.0.0"> <img src="https://img.shields.io/badge/Clash-3.0.0-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Clash 3.0.0"> <img src="https://img.shields.io/badge/Magpie-3.0.0-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Magpie 3.0.0"></p>
+<p><img src="https://img.shields.io/badge/Node.js-24.14%2B-8fd6a0?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white&amp;labelColor=5a544a" alt="Node.js 24.14+"> <img src="https://img.shields.io/badge/Adapter%20License-MIT-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="插件适配代码许可 MIT"> <img src="https://img.shields.io/badge/mihomo-GPL--3.0-f08a5d?style=flat-square&amp;labelColor=5a544a" alt="随包 mihomo 许可 GPL-3.0"> <img src="https://img.shields.io/badge/Feishu-3.0.1-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Feishu 3.0.1"> <img src="https://img.shields.io/badge/Clash-3.0.1-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Clash 3.0.1"> <img src="https://img.shields.io/badge/Magpie-3.0.1-8fd6a0?style=flat-square&amp;labelColor=5a544a" alt="Magpie 3.0.1"></p>
 <p><strong>Atoll Plugins &amp; Configuration · 插件配置仓</strong><br>官方插件、配置说明与发行入口；按需安装，独立运行。</p>
 
 <p>
   <a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-download-zh-dark.png"><img src="assets/readme/key-download-zh-light.png" alt="下载 / Releases" height="40"></picture></a>
-  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-release-zh-dark.png"><img src="assets/readme/key-release-zh-light.png" alt="更新记录" height="40"></picture></a>
+  <a href="https://github.com/Fish-under-sea/Atoll-Plugins/releases/tag/v3.0.1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-release-zh-dark.png"><img src="assets/readme/key-release-zh-light.png" alt="更新记录" height="40"></picture></a>
   <a href="https://github.com/Fish-under-sea/Atoll-Plugins/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-issues-zh-dark.png"><img src="assets/readme/key-issues-zh-light.png" alt="反馈 / Issues" height="40"></picture></a>
 </p>
 
@@ -35,14 +35,14 @@
 
 每个插件独立保存配置与凭据，按需启动，不共享业务密钥。插件仓只发布插件资源，桌面安装包请前往 [Atoll](https://github.com/Fish-under-sea/Atoll) 。
 
-当前发行（以 `catalog/stable.json` 为唯一权威）：Magpie **3.0.0**、Clash **3.0.0**（内置 mihomo 1.19.34）、飞书 **3.0.0**（全部要求 Atoll ≥ 3.0.0）；详见 [3.0.0 发行说明](docs/releases/3.0.0.md) 。
+当前发行（以 `catalog/stable.json` 为唯一权威）：Magpie **3.0.1**、Clash **3.0.1**（内置 mihomo 1.19.34）、飞书 **3.0.1**（全部要求 Atoll ≥ 3.0.0）；详见 [3.0.1 发行说明](docs/releases/3.0.1.md) 。
 
 **最近版本**（仅展示最近 3 版；完整历史见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) ）
 
-- **3.0.0** · Atoll 3.0.0 全品牌重构与三插件统一升级：官方插件 ID 切换为 `atoll.feishu` / `atoll.clash` / `atoll.magpie`，归档后缀切换为 `.atoll-plugin`，数据命名空间切换为 `~/.atoll/.atoll-plugin-*`，浏览器桥全切 `window.Atoll` / `atoll:*`，Clash Windows TUN 服务重编为 `AtollClashTun`（`ProgramData\Atoll\clash-tun`）与看门狗 `AtollClashProxyWatchdog`，Obsidian 记忆插件升级为 `atoll-magpie-memory` 3.0.0，Magpie 同步上游至 `v0.1.5940+fish.54`。→ [说明](docs/releases/3.0.0.md)
+- **3.0.1** · 液态玻璃三区统一与面板隔离优化：Magpie 同步构建 `v0.1.5940+fish.55` 彻底修复模型设置独立面板透穿编辑表单问题；Magpie 与 Clash 统一简化为「主面与卡片 / 浮层与弹窗 / 控件与胶囊」三区、折叠细节滑条，并重校「全透微模糊」与最优清晰字色；飞书同步升级 `3.0.1`。→ [说明](docs/releases/3.0.1.md)
+- **3.0.0** · Atoll 3.0.0 全品牌重构与三插件统一升级（`atoll.*`、`.atoll-plugin`、`window.Atoll`、Magpie `v0.1.5940+fish.54`、`AtollClashTun`）。→ [说明](docs/releases/3.0.0.md)
 - **2.5.4** · 历史 2.x 终版 Magpie 热修复（`v0.1.5173+fish.53`）。→ [说明](docs/releases/2.5.4.md)
-- **2.5.3** · 历史 2.x 双插件联发（Magpie 液态玻璃去卡色 + Obsidian 总控开关，Clash FlClash 调优）。→ [说明](docs/releases/2.5.3.md)
-- **2.5.2 及更早** · 见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) （`docs/releases/` 历史原文全部完整保留）。
+- **2.5.3 及更早** · 见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) （`docs/releases/` 历史原文全部完整保留）。
 
 > ⚠️ **3.0.0 是大版本切换**：插件 ID、数据目录、归档后缀（`.atoll-plugin`）与浏览器 SDK（`window.Atoll`）全部升级为 Atoll 3.0.0 契约，要求宿主 **Atoll ≥ 3.0.0**。从 2.x 升级时，Atoll 3.0.0 安装器会自动将既有数据目录平滑迁移并校验后接管。
 
@@ -68,38 +68,38 @@
 
 <h2 id="get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-install-dark.png"><img src="assets/readme/section-install-light.png" alt="INSTALL · 安装使用" width="100%"></picture></h2>
 
-安装前先核对宿主版本：3.0.0 三插件（飞书 3.0.0、Clash 3.0.0、Magpie 3.0.0）统一要求 **Atoll ≥ 3.0.0**。
+安装前先核对宿主版本：3.0.1 三插件（飞书 3.0.1、Clash 3.0.1、Magpie 3.0.1）统一要求 **Atoll ≥ 3.0.0**。
 
 **方式一：Atoll 内插件市场（推荐）**
 
-1. 安装 [Atoll 3.0.0](https://github.com/Fish-under-sea/Atoll/releases/tag/v3.0.0) 。
+1. 安装 [Atoll 3.0.1](https://github.com/Fish-under-sea/Atoll/releases/tag/v3.0.1) 。
 2. 打开「插件」页 →「检查更新」：官方目录（本仓 `catalog/stable.json`）会列出这三个插件，勾选后确认安装。
 3. 安装后确认运行状态；需要账号或订阅的插件，再进入对应页面完成配置。
 
 **方式二：npm 单包**
 
-1. `npm install @fish-under-sea/atoll-plugin-<插件>@3.0.0`（三个包名见下方「npm 单包」一节）。
+1. `npm install @fish-under-sea/atoll-plugin-<插件>@3.0.1`（三个包名见下方「npm 单包」一节）。
 2. `npx @fish-under-sea/atoll-plugin-<插件> --out C:/work/plugins`：把已校验的 `.atoll-plugin` 复制到指定目录；目标已存在同名文件时命令会停下，不覆盖。
 3. 在 Atoll 的「插件」页导入该 `.atoll-plugin`，其余同方式一。
 
 | 插件 | GitHub 包 | npm 单包 |
 | --- | --- | --- |
-| 飞书 3.0.0 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.0) |
-| Clash 3.0.0 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.0.0) |
-| Magpie 3.0.0 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.0.0) |
+| 飞书 3.0.1 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.1) |
+| Clash 3.0.1 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.0.1) |
+| Magpie 3.0.1 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.0.1) |
 
 <h2 id="packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-packages-dark.png"><img src="assets/readme/section-packages-light.png" alt="PACKAGES · npm 单包" width="100%"></picture></h2>
 
-每个 npm 包只包含一个对应的插件归档和下载 CLI（bin 名 `atoll-plugin-<插件>`），不运行安装后脚本，不修改 Atoll 或系统设置。当前 npm 上三个官方插件统一为 **3.0.0**，要求 **Node.js ≥ 24** 与 **Atoll ≥ 3.0.0**。
+每个 npm 包只包含一个对应的插件归档和下载 CLI（bin 名 `atoll-plugin-<插件>`），不运行安装后脚本，不修改 Atoll 或系统设置。当前 npm 上三个官方插件统一为 **3.0.1**，要求 **Node.js ≥ 24** 与 **Atoll ≥ 3.0.0**。
 
 | npm 单包（完整包名） | 版本 | bin | 说明 |
 | --- | --- | --- | --- |
-| `@fish-under-sea/atoll-plugin-feishu` | 3.0.0 | `atoll-plugin-feishu` | 含 `feishu.atoll-plugin` |
-| `@fish-under-sea/atoll-plugin-clash` | 3.0.0 | `atoll-plugin-clash` | 含 `clash.atoll-plugin` 与 mihomo 许可 |
-| `@fish-under-sea/atoll-plugin-magpie` | 3.0.0 | `atoll-plugin-magpie` | 含 `magpie.atoll-plugin` 与 Magpie 许可 |
+| `@fish-under-sea/atoll-plugin-feishu` | 3.0.1 | `atoll-plugin-feishu` | 含 `feishu.atoll-plugin` |
+| `@fish-under-sea/atoll-plugin-clash` | 3.0.1 | `atoll-plugin-clash` | 含 `clash.atoll-plugin` 与 mihomo 许可 |
+| `@fish-under-sea/atoll-plugin-magpie` | 3.0.1 | `atoll-plugin-magpie` | 含 `magpie.atoll-plugin` 与 Magpie 许可 |
 
 ```powershell
-npm install @fish-under-sea/atoll-plugin-clash@3.0.0
+npm install @fish-under-sea/atoll-plugin-clash@3.0.1
 npx @fish-under-sea/atoll-plugin-clash --out C:/work/plugins
 ```
 
@@ -130,7 +130,7 @@ node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.t
 | [自编译 Magpie](plugins/magpie/tools/README.md) | 补丁清单与每一处为什么补、构建命令、版本标识、跟着上游升级时会踩的坑 |
 | [签到&探针说明](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) | 宿主提供哪些读与调用、「预装插件美化」开关怎么工作、素材为什么编进 exe |
 | [厂商素材来源](https://github.com/Fish-under-sea/magpie-checkin-relay-probe/tree/main/page/checkin/logos) | 每张厂商图的来源、裁切范围与授权状况 |
-| [发行说明](docs/releases/) | 逐版本的改动与验证；最新是 [3.0.0](docs/releases/3.0.0.md) |
+| [发行说明](docs/releases/) | 逐版本的改动与验证；最新是 [3.0.1](docs/releases/3.0.1.md) |
 | [第三方许可](THIRD_PARTY_NOTICES.md) | 随包运行时的许可与来源（mihomo 的 GPL-3.0、Magpie 的随包许可等） |
 | [README 头图维护](assets/readme/MAINTAINING.md) | 头图怎么渲染、字号与卡片尺寸的约束、哪些东西不能换 |
 

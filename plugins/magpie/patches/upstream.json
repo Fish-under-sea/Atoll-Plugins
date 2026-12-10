@@ -3,10 +3,10 @@
   "upstream": "yetone/magpie",
   "baseTag": "v0.1.5940",
   "baseSha": "d56b0ec876be8eeb0c67ab87c5f4cc358ca0f389",
-  "fetchedAt": "2026-12-08T21:44:26.6476582+08:00",
-  "patch": "magpie-v0.1.5940+fish.54.patch",
-  "versionTag": "v0.1.5940+fish.54",
-  "fileVersion": "0.1.5940.54",
+  "fetchedAt": "2026-12-10T20:21:56.0582964+08:00",
+  "patch": "magpie-v0.1.5940+fish.55.patch",
+  "versionTag": "v0.1.5940+fish.55",
+  "fileVersion": "0.1.5940.55",
   "product": "magpie atoll",
   "result": "clean",
   "counts": {
@@ -19,4 +19,3 @@
   },
   "conflicts": []
 }
-

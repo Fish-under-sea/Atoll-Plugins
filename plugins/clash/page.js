@@ -706,10 +706,10 @@
  // look 与 view 分开：外观是界面偏好，不是内核状态，所以它不随 clash.view 的轮询回传，
  // 内核没起来时也能调；轮询只改 data-live 节点，不会重绘这里，滑块拖动期间不会被拉回。
  // 三个区域与 appearance.mjs 的 GLASS_REGIONS 同源；「跟随」对接 Atoll 宿主玻璃/字体 Hook。
- const GLASS_PRESETS={follow:'跟随',off:'关闭',light:'轻透',balanced:'均衡',clear:'全透',custom:'自定义'};
- const GLASS_REGIONS=[['main','卡片','概览卡、订阅卡、TUN 框与确认条'],['overlay','浮层','下拉列表与撤销条'],['control','控件','按钮、输入框与下拉']];
+ const GLASS_PRESETS={follow:'跟随',off:'关闭',light:'轻透',balanced:'均衡',clear:'全透微模糊',custom:'自定义'};
+ const GLASS_REGIONS=[['main','主面与卡片','概览卡、订阅卡、TUN 框与确认条'],['overlay','浮层与弹窗','下拉列表与撤销条（高磨砂隔离）'],['control','控件与胶囊','按钮、输入框与下拉']];
  const clampNum=(v,lo,hi,fb)=>{const n=Number(v);return Number.isFinite(n)?Math.min(hi,Math.max(lo,Math.round(n))):fb};
- let look=null,lookErr='',lookSeq=0;
+ let look=null,lookErr='',lookSeq=0,lookZonesOpen=false;
  let dockTheme=typeof Atoll!=='undefined'?Atoll?.theme?.current?.()??null:null;
  if(typeof Atoll!=='undefined'&&typeof Atoll?.theme?.onChange==='function'){
   Atoll.theme.onChange(t=>{
@@ -730,9 +730,9 @@
   if(!enabled)return {enabled:false,main:{fill:100,blur:0},overlay:{fill:100,blur:0},control:{fill:100,blur:0}};
   return {
    enabled:true,
-   main:{fill:clampNum(g?.cardOp,0,100,22),blur:clampNum(g?.cardBlur,0,40,12)},
-   overlay:{fill:clampNum(g?.overlayOp,0,100,45),blur:clampNum(g?.overlayBlur,0,40,16)},
-   control:{fill:clampNum(g?.controlOp,0,100,28),blur:clampNum(g?.controlBlur,0,40,8)}
+   main:{fill:clampNum(g?.cardOp??g?.surfaceOp,0,100,32),blur:clampNum(g?.cardBlur??g?.surfaceBlur,0,40,18)},
+   overlay:{fill:clampNum(g?.overlayOp,0,100,84),blur:clampNum(g?.overlayBlur,0,40,22)},
+   control:{fill:clampNum(g?.controlOp,0,100,26),blur:clampNum(g?.controlBlur,0,40,10)}
   };
  }
  function activeFontPair(a){
@@ -754,23 +754,31 @@
    style.setProperty('--g-wall',a.wallpaper?`url("${a.wallpaper}")`:'none');
   }
   document.body?.toggleAttribute?.('data-has-wall',!!a.wallpaper);
-  // 字体颜色：跟随 Dock 宿主或留空交回宿主主题（--dock-text / --dock-muted）
+  const following=a.glass?.preset==='follow';
+  const dockG=following?resolvedDockGlass():null;
+  const effMain=following?dockG.main:a.glass.main;
+  const glassActive=following?dockG.enabled:(effMain.fill<100||effMain.blur>0);
+  const isClear=glassActive&&effMain.fill<=15;
+  const isDark=docEl?.dataset?.dockTheme!=='light';
+  // 字体颜色：跟随 Dock 宿主，或留空交回宿主/全透最优字色
   const fb=document.body?.style;
   if(fb){
    if(a.fontFollow){
     fb.removeProperty('--dock-text');fb.removeProperty('--dock-muted');
    }else{
     const activePair=activeFontPair(a);
-    for(const [k,v] of [['--dock-text',activePair.text],['--dock-muted',activePair.dim]]){
+    const effText=activePair.text||(isClear?(isDark?'#f8fafc':'#0f172a'):'');
+    const effDim=activePair.dim||(isClear?(isDark?'#cbd5e1':'#475569'):'');
+    for(const [k,v] of [['--dock-text',effText],['--dock-muted',effDim]]){
      if(v)fb.setProperty(k,v);else fb.removeProperty(k);
     }
    }
   }
-  const following=a.glass?.preset==='follow';
-  const dockG=following?resolvedDockGlass():null;
   if(docEl?.dataset){
    if(following&&dockG.enabled&&!a.wallpaper)docEl.dataset.followDockGlass='1';
    else delete docEl.dataset.followDockGlass;
+   if(isClear&&isDark)docEl.dataset.clashClear='1';
+   else delete docEl.dataset.clashClear;
   }
   if(style){
    for(const [id] of GLASS_REGIONS){
@@ -814,14 +822,16 @@
   const presets=Object.entries(GLASS_PRESETS).map(([id,label])=>
    `<button type="button" data-action="look-preset" data-preset="${id}" aria-pressed="${active===id}"${id==='custom'&&active!=='custom'?' disabled title="拖动下面的滑块即成为自定义"':''}>${label}</button>`).join('');
   const effectiveGlass=active==='follow'?resolvedDockGlass():a.glass;
-  const regions=GLASS_REGIONS.map(([id,label,hint])=>{
+  const showZones=active==='custom'||lookZonesOpen;
+  const regions=showZones?GLASS_REGIONS.map(([id,label,hint])=>{
    const r=effectiveGlass[id]||a.glass[id];
    return `<div class="look-region" data-region="${id}">
     <div class="look-region-head"><strong>${label}</strong><span class="muted small">${hint}</span></div>
     ${lookRange(`${id}-fill`,id,r.fill,0,100,'%','不透明度')}
     ${lookRange(`${id}-blur`,id,r.blur,0,40,'px','模糊')}
    </div>`;
-  }).join('');
+  }).join(''):'';
+  const zoneToggleRow=`<div class="look-region look-zone-toggle"><div class="look-region-head"><strong>微调各区</strong><span class="muted small">日常直接点上方预设即可；按需展开三大分区</span></div><button type="button" data-action="look-zones-toggle" aria-expanded="${showZones}">${showZones?'收起微调':'微调各区'}</button></div>`;
   const wall=a.wallpaper?`<img class="look-thumb" src="${a.wallpaper}" alt="当前背景图片">`:'<span class="muted small">未设置</span>';
   const fontModeRow=`<div class="fc-row"><span class="fc-name">颜色模式</span>
    <div class="segmented" role="group" aria-label="字体颜色模式">
@@ -860,8 +870,8 @@
    <section class="look-card"><h3>液态玻璃</h3>
     <p class="muted small">支持一键「跟随」Atoll 玻璃，或按区域单独调；不透明度 100% 且模糊 0 就是原来的实底。</p>
     <div class="segmented look-presets" role="group" aria-label="液态玻璃预设">${presets}</div>
-    ${active==='follow'?'<p class="fc-hint">当前跟随 Atoll 宿主玻璃设置；拖动下方滑块将切换为自定义。</p>':''}
-    ${regions}
+    ${active==='follow'?'<p class="fc-hint">当前跟随 Atoll 宿主玻璃设置；展开微调拖动滑块将切换为自定义。</p>':''}
+    ${zoneToggleRow}${regions}
    </section>
    <section class="look-card"><h3>字体颜色</h3>
     <p class="muted small">支持「跟随」Atoll 主题，或自定义浅色/深色两套配色；只影响 Clash 面板自己的文字。</p>
@@ -1313,6 +1323,7 @@
     void commitLook({[group]:{[k]:''}}).then(()=>draw());
     return false;
    }
+   if(a==='look-zones-toggle'){lookZonesOpen=!lookZonesOpen;draw();return false}
    if(a==='look-preset'){
     const name=b.dataset.preset;
     if(name==='custom')return false;

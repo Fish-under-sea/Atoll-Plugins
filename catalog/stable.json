@@ -9,12 +9,12 @@
         "WTStarMark",
         "FISH"
       ],
-      "version": "3.0.0",
+      "version": "3.0.1",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/feishu.atoll-plugin",
-      "sha256": "7208d17bde0d50a0f70cb1209684f689358c9eac208e59d0fa441a1665bbdeb7",
-      "bytes": 45736,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/feishu.atoll-plugin",
+      "sha256": "6027632cf34d126148259655bb3a583b67cb59eda57c15269319160a753cb07e",
+      "bytes": 45735,
       "dependencies": [
         "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"
@@ -28,12 +28,12 @@
         "Elysia395",
         "FISH"
       ],
-      "version": "3.0.0",
+      "version": "3.0.1",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/clash.atoll-plugin",
-      "sha256": "4c854db763d8c274bb2a7cb970e5c60171e88ca8d944c0f60afcc81a527c5cc9",
-      "bytes": 27731250,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/clash.atoll-plugin",
+      "sha256": "38250e7c77e7bbcedc5b37226f0ecf19e569e570c0d2e318b91cafed09a6a8ca",
+      "bytes": 27731800,
       "dependencies": [
         "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"
@@ -47,12 +47,12 @@
         "FISH",
         "Jassdingk"
       ],
-      "version": "3.0.0",
+      "version": "3.0.1",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.0/magpie.atoll-plugin",
-      "sha256": "4f08107c81dc6db6f16d0ce6cf4a10d4876d09b666721844c2b29a2dc5f2f3da",
-      "bytes": 60893833,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/magpie.atoll-plugin",
+      "sha256": "cccf552af3721ec78f20a85fe1c87459a6a955bd7b02da1b73cd3a3ada8280ea",
+      "bytes": 61382708,
       "dependencies": [
         "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"

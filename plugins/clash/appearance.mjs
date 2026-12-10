@@ -24,7 +24,7 @@ export const GLASS_PRESETS = Object.freeze({
  off: {main: [100, 0], overlay: [100, 0], control: [100, 0]},
  light: {main: [82, 12], overlay: [84, 16], control: [86, 10]},
  balanced: {main: [60, 22], overlay: [62, 26], control: [72, 14]},
- clear: {main: [0, 20], overlay: [0, 22], control: [0, 10]},
+ clear: {main: [0, 8], overlay: [84, 24], control: [14, 6]},
  custom: null,
 });
 
@@ -194,9 +194,9 @@ export function resolveDockGlass(dockTheme) {
  }
  return {
   enabled: true,
-  main: {fill: clamp(g?.cardOp, 0, 100, 22), blur: clamp(g?.cardBlur, 0, 40, 12)},
-  overlay: {fill: clamp(g?.overlayOp, 0, 100, 45), blur: clamp(g?.overlayBlur, 0, 40, 16)},
-  control: {fill: clamp(g?.controlOp, 0, 100, 28), blur: clamp(g?.controlBlur, 0, 40, 8)},
+  main: {fill: clamp(g?.cardOp ?? g?.surfaceOp, 0, 100, 32), blur: clamp(g?.cardBlur ?? g?.surfaceBlur, 0, 40, 18)},
+  overlay: {fill: clamp(g?.overlayOp, 0, 100, 84), blur: clamp(g?.overlayBlur, 0, 40, 22)},
+  control: {fill: clamp(g?.controlOp, 0, 100, 26), blur: clamp(g?.controlBlur, 0, 40, 10)},
  };
 }
 
