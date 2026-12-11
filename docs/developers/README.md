@@ -1,6 +1,6 @@
 # 插件开发者指南
 
-当前协议为 v1。目录内维护飞书、Clash、Magpie 三款官方插件（当前版本以 `catalog/stable.json` 为准，要求宿主 Atoll ≥ 3.0.0）——Magpie 具备四区域液态玻璃与 Atoll 主题/玻璃「跟随」联动、顶部服务条玻璃自动透明、强调色与玻璃底色解耦、多层级字体调色（含 `--ctl-fg` 与全局占位符）命中、「外观」独立分页、原生服务内置记忆 Agent（含紫色晶石 Obsidian 图标与审阅计数同步）与 Obsidian `.obsidian` 统一工作区；Clash 内置 `mihomo v1.19.34`，具备多订阅管理与套餐信息伪节点过滤、系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）与 TUN 双模式通用高性能 DNS/Sniffer 管线、独立 GitHub/npm 分流与故障转移代理组、自愈看门狗、Windows TUN 虚拟网卡服务控制与独立外观设置（含 Atoll 玻璃与字体「跟随」、深色字体单独设置与沙箱 CSP 兼容壁纸上传）。作者用数组、不再有维护者字段。两个内置件按 npm 包登记、不单独发行：`@fish-under-sea/magpie-checkin-relay-probe`（签到与中转站探针合一的页面插件）与 `@fish-under-sea/magpie-purge`（破甲），首装与后续更新都交给 magpie 自己的更新循环，Atoll 不随包分发它们的目录。两者的源码分别在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge) 。源码已接入独立后台、分类存储和业务页面；发行资源与线上索引由插件仓 Release 提供。
+当前协议为 v1。目录内维护飞书、Clash、Magpie、链接下载四款官方插件（当前发行版本以 `catalog/stable.json` 为准，要求宿主 Atoll ≥ 3.0.0）——Magpie 具备四区域液态玻璃与 Atoll 主题/玻璃「跟随」联动、顶部服务条玻璃自动透明、强调色与玻璃底色解耦、多层级字体调色（含 `--ctl-fg` 与全局占位符）命中、「外观」独立分页、原生服务内置记忆 Agent（含紫色晶石 Obsidian 图标与审阅计数同步）与 Obsidian `.obsidian` 统一工作区；Clash 内置 `mihomo v1.19.34`，具备多订阅管理与套餐信息伪节点过滤、系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）与 TUN 双模式通用高性能 DNS/Sniffer 管线、独立 GitHub/npm 分流与故障转移代理组、自愈看门狗、Windows TUN 虚拟网卡服务控制与独立外观设置（含 Atoll 玻璃与字体「跟随」、深色字体单独设置与沙箱 CSP 兼容壁纸上传）。作者用数组、不再有维护者字段。两个内置件按 npm 包登记、不单独发行：`@fish-under-sea/magpie-checkin-relay-probe`（签到与中转站探针合一的页面插件）与 `@fish-under-sea/magpie-purge`（破甲），首装与后续更新都交给 magpie 自己的更新循环，Atoll 不随包分发它们的目录。两者的源码分别在 [magpie-checkin-relay-probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) 与 [magpie-purge](https://github.com/Fish-under-sea/magpie-purge) 。源码已接入独立后台、分类存储和业务页面；发行资源与线上索引由插件仓 Release 提供。链接下载的适配层与页面在 `plugins/linkdown/`，`pan-engine.exe`/`link-core.exe`/ffmpeg 作为独立 GPL sidecar，构建与源码说明见该目录的 `tools/README.md` 与 `UPSTREAM.md`。
 
 ## 仓库边界
 
@@ -146,7 +146,7 @@ Magpie 的 `gateway.open` 是宿主提供的特定管理页入口，地址只接
 先按 [项目 README](../../README.md) 暂存开发目录，并用显式 Node、独立 `.atoll` 与调试宿主加载。
 
 ```powershell
-node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.test.mjs' 'plugins/magpie/*.test.mjs' 'shared/*.test.mjs' 'tools/*.test.mjs'
+node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.test.mjs' 'plugins/magpie/*.test.mjs' 'plugins/linkdown/*.test.mjs' 'shared/*.test.mjs' 'tools/*.test.mjs'
 node --test 'plugins/magpie/obsidian-plugin/*.test.cjs'
 ```
 

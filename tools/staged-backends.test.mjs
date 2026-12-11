@@ -8,12 +8,12 @@ import {createInterface} from 'node:readline';
 import {once} from 'node:events';
 import {stage,definitions} from './stage-development.mjs';
 
-test('真实宿主 SDK 加载三个暂存 backend，跨工作目录握手、激活、读取和停用',
+test('真实宿主 SDK 加载三个已发行暂存 backend，跨工作目录握手、激活、读取和停用',
  {skip:!process.env.ATOLL_TEST_SDK,timeout:30000},async t=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'atoll SDK 中文 空格-'));
  const staged=path.join(root,'resources');
- stage({out:staged,sdk:process.env.ATOLL_TEST_SDK});
- for(const definition of definitions){
+ stage({out:staged,sdk:process.env.ATOLL_TEST_SDK,include:['feishu','clash','magpie']});
+ for(const definition of definitions.filter(row=>row.key!=='linkdown')){
   const data=path.join(root,'data',definition.directory);fs.mkdirSync(data,{recursive:true});
   const child=spawn(process.execPath,[path.join(staged,definition.key,'plugins',definition.key,'backend.mjs')],
    {cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe']});

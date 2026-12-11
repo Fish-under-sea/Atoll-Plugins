@@ -12,6 +12,7 @@ export const definitions=[
  {key:'feishu',name:'飞书通知',directory:'.atoll-plugin-feishu',capabilities:['storage','events','network'],autostart:false},
  {key:'clash',name:'Clash 代理',directory:'.atoll-plugin-clash',capabilities:['storage','network','services','system-proxy'],autostart:true},
  {key:'magpie',name:'Magpie 网关',directory:'.atoll-plugin-magpie',capabilities:['storage','network','services','dialogs'],autostart:true},
+ {key:'linkdown',name:'链接下载',directory:'.atoll-plugin-linkdown',capabilities:['storage','network','services','dialogs'],autostart:false},
 ];
 // 身份表：作者是数组，不再有 maintainer。
 // build-release 与 catalog/stable.json 都从这里取，避免两处各写一份。
@@ -19,9 +20,10 @@ export const identity={
  feishu:{authors:['WTStarMark','FISH']},
  clash:{authors:['Elysia395','FISH']},
  magpie:{authors:['FISH','Jassdingk']},
+ linkdown:{authors:['FISH']},
 };
 // 仅产生供开发加载的目录，不制作 ZIP、不更新线上目录、不携带用户数据。
-export function stage({out,sdk,magpie,mihomo,only,include}={}){
+export function stage({out,sdk,magpie,mihomo,linkdown,only,include}={}){
  if(!path.isAbsolute(out)||fs.existsSync(out))throw Error('请使用新的绝对输出目录');
  if(!sdk||!path.isAbsolute(sdk))throw Error('请明确指定 Atoll SDK 目录');
  const copy=(source,target)=>{if(!fs.lstatSync(source).isFile())throw Error('源资源不是普通文件');fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(source,target)};
@@ -43,7 +45,11 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
     // Desktop Obsidian release files only. No npm dependencies, pairing data,
     // dev fixtures or user vaults may hitch a ride in the Atoll archive.
     for(const name of obsidianResources)copy(path.join(source,name),path.join(target,name));
-   }else if(item.isDirectory()&&!item.name.startsWith('.'))copyDir(source,target);
+   }else if(item.isDirectory()&&!item.name.startsWith('.')){
+    // linkdown 的 tools/ 是构建脚本，不进插件运行时包。
+    if(key==='linkdown'&&item.name==='tools')continue;
+    copyDir(source,target);
+   }
    else if(item.isFile()&&!item.name.includes('.test.')&&item.name!=='stage.mjs'&&!item.name.endsWith('.cs'))copy(source,target);
   }
   // Magpie 的内置插件（签到&探针、破甲）不随包分发目录：它们以 npm spec 写进
@@ -55,6 +61,13 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
   let executable=null;
   if(key==='magpie'&&magpie){copy(magpie,path.join(root,'service','magpie.exe'));executable='service/magpie.exe';}
   if(key==='clash'&&mihomo){copy(mihomo,path.join(root,'service','mihomo.exe'));executable='service/mihomo.exe';}
+  if(key==='linkdown'&&linkdown){
+   const service=path.resolve(linkdown);
+   copy(path.join(service,'link-core.exe'),path.join(root,'service','link-core.exe'));
+   copy(path.join(service,'pan-engine.exe'),path.join(root,'service','pan-engine.exe'));
+   copyDir(path.join(service,'ffmpeg'),path.join(root,'service','ffmpeg'));
+   executable='service/link-core.exe';
+  }
   fs.writeFileSync(path.join(root,'README.md'),`# ${name}\n\n版本：3.0.0；宿主 API：1；开发预览。\n\n数据由宿主解析的 .atoll/${directory} 管理，按 credentials、roster、keys、config、exports、backups、tmp 分类。停用和卸载保留资料。\n\n服务按需启动，首次配置由用户确认。此目录尚未发布，不代表线上商店已提供下载。\n`);
   const files={};
   function walk(relative=''){for(const entry of fs.readdirSync(path.join(root,relative),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const file=relative?`${relative}/${entry.name}`:entry.name;if(entry.isDirectory())walk(file);else if(entry.isFile())files[file]=hash(fs.readFileSync(path.join(root,file)));else throw Error('资源树包含链接');}}
@@ -66,7 +79,7 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
  fs.writeFileSync(path.join(out,'development.json'),JSON.stringify({schema:1,plugins:resources},null,2)+'\n');
  return resources;
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const args={};for(let index=2;index<process.argv.length;index+=2){const key=process.argv[index];if(!['--out','--sdk','--magpie','--mihomo'].includes(key)||!process.argv[index+1])throw Error('参数为 --out、--sdk 以及可选的 --magpie、--mihomo');args[key.slice(2)]=path.resolve(process.argv[index+1]);}
+ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const args={};for(let index=2;index<process.argv.length;index+=2){const key=process.argv[index];if(!['--out','--sdk','--magpie','--mihomo','--linkdown'].includes(key)||!process.argv[index+1])throw Error('参数为 --out、--sdk 以及可选的 --magpie、--mihomo、--linkdown');args[key.slice(2)]=path.resolve(process.argv[index+1]);}
  console.log(JSON.stringify(stage(args).map(row=>({id:row.id,ready:!!row.executable||row.id==='atoll.feishu'})),null,2));
 }

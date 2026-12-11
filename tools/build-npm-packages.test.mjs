@@ -31,12 +31,13 @@ test('按插件生成独立 npm 包，不带其他插件资源', async () => {
   const out = path.join(root, 'npm');
   fs.mkdirSync(dist, {recursive: true});
   fs.mkdirSync(path.join(source, 'licenses'), {recursive: true});
-  for (const id of ['feishu', 'clash', 'magpie']) fs.writeFileSync(path.join(dist, `${id}.atoll-plugin`), `${id} archive`);
-  fs.writeFileSync(path.join(dist, 'stable.json'), JSON.stringify({schema: 1, plugins: ['atoll.feishu', 'atoll.clash', 'atoll.magpie'].map(id => ({id, version: '3.0.0'}))}));
+  for (const id of ['feishu', 'clash', 'magpie', 'linkdown']) fs.writeFileSync(path.join(dist, `${id}.atoll-plugin`), `${id} archive`);
+  fs.writeFileSync(path.join(dist, 'stable.json'), JSON.stringify({schema: 1, plugins: ['atoll.feishu', 'atoll.clash', 'atoll.magpie', 'atoll.linkdown'].map(id => ({id, version: '3.0.0'}))}));
   fs.writeFileSync(path.join(source, 'LICENSE'), 'MIT');
   fs.writeFileSync(path.join(source, 'THIRD_PARTY_NOTICES.md'), 'notices');
   fs.writeFileSync(path.join(source, 'licenses', 'mihomo.txt'), 'license');
   fs.writeFileSync(path.join(source, 'licenses', 'Magpie.txt'), 'license');
+  for (const name of ['linkdown-gpl.txt', 'ffmpeg-gpl.txt', 'yt-dlp.txt']) fs.writeFileSync(path.join(source, 'licenses', name), 'license');
   await buildNpmPackages({dist, out, sourceRoot: source});
   const packageRoot = path.join(out, 'feishu');
   const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json')));
@@ -48,6 +49,8 @@ test('按插件生成独立 npm 包，不带其他插件资源', async () => {
   const readme = fs.readFileSync(path.join(packageRoot, 'README.md'), 'utf8');
   assert.match(readme, /作者：WTStarMark、FISH。/);
   assert.ok(!readme.includes('维护者'));
+  assert.equal(fs.existsSync(path.join(out, 'linkdown')), false);
+  await assert.rejects(buildNpmPackages({dist, out: path.join(root, 'npm-linkdown'), sourceRoot: source, version: '3.0.0', only: 'linkdown'}), /npm 暂缓/);
 });
 
 test('发行目录里版本不一致时直接拒绝，不产出半个包', async () => {

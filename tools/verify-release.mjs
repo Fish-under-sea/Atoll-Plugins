@@ -74,8 +74,12 @@ export function verifyArchive(bytes) {
  const required={
   'atoll.clash':'service/mihomo.exe',
   'atoll.magpie':'service/magpie.exe',
+  'atoll.linkdown':'service/link-core.exe',
  }[manifest.id];
  if(required)check(files.has(required),`服务入口缺失：${required}`);
+ if(manifest.id==='atoll.linkdown'){
+  for(const name of ['service/pan-engine.exe','service/ffmpeg/ffmpeg.exe','service/ffmpeg/ffprobe.exe'])check(files.has(name),`链接下载资源缺失：${name}`);
+ }
  if(manifest.id==='atoll.magpie'){
   const base='plugins/magpie/obsidian-plugin/';
   for(const name of obsidianResources)check(files.has(base+name),`Obsidian 插件入口缺失：${name}`);
@@ -86,17 +90,18 @@ export function verifyArchive(bytes) {
  return {id:manifest.id,version:manifest.version,files:files.size,bytes:bytes.length,sha256:hash(bytes)};
 }
 export function verifyRelease({dist,npm}) {
+ const npmDeferred=new Set(['atoll.linkdown']);
  const catalog=JSON.parse(fs.readFileSync(path.join(dist,'stable.json'),'utf8'));
  const sums=new Map(fs.readFileSync(path.join(dist,'SHA256SUMS.txt'),'utf8').trim().split(/\r?\n/).map(line=>{
   const match=/^([a-f0-9]{64})  ([a-z]+\.atoll-plugin)$/.exec(line);check(match,'摘要列表格式无效');return [match[2],match[1]];
  }));
  const results=[];
  for(const entry of catalog.plugins){
-  check(/^atoll\.(feishu|clash|magpie)$/.test(entry.id),'目录插件 ID 无效');
+  check(/^atoll\.(feishu|clash|magpie|linkdown)$/.test(entry.id),'目录插件 ID 无效');
   const key=entry.id.replace(/^atoll\./,''),name=`${key}.atoll-plugin`,bytes=fs.readFileSync(path.join(dist,name)),result=verifyArchive(bytes);
   check(result.id===entry.id&&result.version===entry.version,'包和目录的身份或版本不一致');
   check(result.sha256===entry.sha256&&result.sha256===sums.get(name)&&result.bytes===entry.bytes,'归档与目录/摘要列表不一致');
-  if(npm){
+  if(npm&&!npmDeferred.has(entry.id)){
    check(hash(fs.readFileSync(path.join(npm,key,name)))===result.sha256,'npm 与插件归档字节不一致');
    const pkg=JSON.parse(fs.readFileSync(path.join(npm,key,'package.json'),'utf8'));
    check(pkg.version===entry.version&&pkg.name===`@fish-under-sea/atoll-plugin-${key}`,'npm 包身份或版本不一致');

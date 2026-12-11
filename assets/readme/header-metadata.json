@@ -8,26 +8,26 @@
       "channel": "browser-layout-screenshot",
       "size": 275421,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.264Z",
+      "createdAt": "2026-12-11T17:17:44.344Z",
       "contentHash": "81af8f809bb811a4a212529c3d874ee05a7898878d09ea95c971861193fd54af"
     },
     {
       "path": "assets/readme/config-stat-version-zh-light.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 6231,
+      "size": 7443,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.299Z",
-      "contentHash": "fbcbd3d3c77abbab6e7b87d181277035687d93da066b8320fad0e05f700098f3"
+      "createdAt": "2026-12-11T17:17:44.388Z",
+      "contentHash": "fd5e9ef0262dd6e406073b513de8801c1c87e8d946e1a07474ba2ef3ddd02671"
     },
     {
       "path": "assets/readme/config-stat-desktop-zh-light.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 5787,
+      "size": 5867,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.332Z",
-      "contentHash": "4c04d7e1def1b01c9456b185a6743411a9b02eb945954bae9707d6677656b63e"
+      "createdAt": "2026-12-11T17:17:44.424Z",
+      "contentHash": "20fa5af5083635924714691842994a7fecc3da560852a164bd4f491be1d96c80"
     },
     {
       "path": "assets/readme/config-stat-mail-zh-light.png",
@@ -35,7 +35,7 @@
       "channel": "browser-layout-screenshot",
       "size": 5790,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.383Z",
+      "createdAt": "2026-12-11T17:17:44.473Z",
       "contentHash": "e1f56c9f13c1d5a7a749f961b957601b932b8864ffbb15cc7267076eff43d347"
     },
     {
@@ -44,7 +44,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4861,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.432Z",
+      "createdAt": "2026-12-11T17:17:44.520Z",
       "contentHash": "e5596d934ca7ebcda3a02ef4ab33654138a2513c4e0bc053be76e933a228f22c"
     },
     {
@@ -53,7 +53,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4115,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.481Z",
+      "createdAt": "2026-12-11T17:17:44.570Z",
       "contentHash": "d5ff7d5adecd51a3df6b88f8462ebe8d05100220607a4d98fa0531842f05f9f1"
     },
     {
@@ -62,26 +62,26 @@
       "channel": "browser-layout-screenshot",
       "size": 272286,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.659Z",
+      "createdAt": "2026-12-11T17:17:44.821Z",
       "contentHash": "e6426bafea8c2f712b5918cc326a442c795f22917791e133bbb9416d3bb82c0d"
     },
     {
       "path": "assets/readme/config-stat-version-zh-dark.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 6350,
+      "size": 7533,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.682Z",
-      "contentHash": "b7c746cbdb552aecd3524f4d511491d76dd2e0d06f58d41b6a4d5e9f7e3f48cb"
+      "createdAt": "2026-12-11T17:17:44.854Z",
+      "contentHash": "ac4085aeb0e9d9607e545192513a31a1237c345b63000ff817226a140d9f524c"
     },
     {
       "path": "assets/readme/config-stat-desktop-zh-dark.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 5802,
+      "size": 5898,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.733Z",
-      "contentHash": "dbd45b787228fa1273763d15bd313308bfc56aa34610985a7b5b6735372af98b"
+      "createdAt": "2026-12-11T17:17:44.893Z",
+      "contentHash": "b4fd2448420d70db6fe7148c41591c007ee9184ec05ea46ad3669c36a46785d5"
     },
     {
       "path": "assets/readme/config-stat-mail-zh-dark.png",
@@ -89,7 +89,7 @@
       "channel": "browser-layout-screenshot",
       "size": 5838,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.782Z",
+      "createdAt": "2026-12-11T17:17:44.947Z",
       "contentHash": "c2d0eaa6d7fa8209d28deb713fc671542579831076a10d0a6d8a14200213f1e1"
     },
     {
@@ -98,7 +98,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4864,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.832Z",
+      "createdAt": "2026-12-11T17:17:44.990Z",
       "contentHash": "c3370930e8c3106ff9190f89dddaaf5d0a8e5f7c73df3aa4e3ae1274c7b2279c"
     },
     {
@@ -107,7 +107,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4031,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:04.881Z",
+      "createdAt": "2026-12-11T17:17:45.035Z",
       "contentHash": "0ae8d46ff265be08f75aa40f29e0f8d92e5fb56cdcf54ba2cca70bdd7abd8a2e"
     },
     {
@@ -116,26 +116,26 @@
       "channel": "browser-layout-screenshot",
       "size": 274834,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.057Z",
+      "createdAt": "2026-12-11T17:17:45.296Z",
       "contentHash": "7f4ee8ffbf2e10c804bc2a86da3762834b0ceb80650e74c0ea0f435f4d6aef83"
     },
     {
       "path": "assets/readme/config-stat-version-en-light.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 6213,
+      "size": 6869,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.083Z",
-      "contentHash": "f40358d99c9a176ff376b04f12c561f957073004fcfdbf9ab919bbab4349f68e"
+      "createdAt": "2026-12-11T17:17:45.336Z",
+      "contentHash": "b4424929840424ae5bcbb0b65c350c1ca2b8ca3683c21730d00b3f9eb85fcb3b"
     },
     {
       "path": "assets/readme/config-stat-desktop-en-light.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 6220,
+      "size": 6829,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.132Z",
-      "contentHash": "67349ac54b8d6a547215b84b4e7488b85e771d4979a984075296f258d5760be9"
+      "createdAt": "2026-12-11T17:17:45.371Z",
+      "contentHash": "a131a90792882f3628e46aaf543b8cfe3efec548f56a699d83ce8f15858c5d1a"
     },
     {
       "path": "assets/readme/config-stat-mail-en-light.png",
@@ -143,7 +143,7 @@
       "channel": "browser-layout-screenshot",
       "size": 7464,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.182Z",
+      "createdAt": "2026-12-11T17:17:45.424Z",
       "contentHash": "7bed7311cfffb762082a7a5f249281d48ad3d7b8b37f452bb89de76d5772c728"
     },
     {
@@ -152,7 +152,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4925,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.232Z",
+      "createdAt": "2026-12-11T17:17:45.474Z",
       "contentHash": "e8ac8c5983a88bcff48ebb9a187071fa03105cc11c9e83352608de7e21edb7f7"
     },
     {
@@ -161,7 +161,7 @@
       "channel": "browser-layout-screenshot",
       "size": 1805,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.281Z",
+      "createdAt": "2026-12-11T17:17:45.518Z",
       "contentHash": "b7485cbe99a5c2c3b93becba3d93dd83091875848b34fbd6c9187ab8f01a9ea4"
     },
     {
@@ -170,7 +170,7 @@
       "channel": "browser-layout-screenshot",
       "size": 2316,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.331Z",
+      "createdAt": "2026-12-11T17:17:45.569Z",
       "contentHash": "1ad738cf5846cdbe60060ac7696910c6df4fa33acc51e7103da953d020cc7c13"
     },
     {
@@ -179,7 +179,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4578,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.383Z",
+      "createdAt": "2026-12-11T17:17:45.623Z",
       "contentHash": "1810d468d918c09512f29f4db62d337eaa04fd9a5b862ac50f25029f4c28f977"
     },
     {
@@ -188,7 +188,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4733,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.432Z",
+      "createdAt": "2026-12-11T17:17:45.669Z",
       "contentHash": "c119b29b8082ac79fdbffcf7c8bbf7663b4207aaa397ee93b03c50aeeeacfcce"
     },
     {
@@ -197,7 +197,7 @@
       "channel": "browser-layout-screenshot",
       "size": 3746,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.481Z",
+      "createdAt": "2026-12-11T17:17:45.718Z",
       "contentHash": "3080287c8b02f1895348c8313692f02317b4392e6d0c317b47ef560b73999c12"
     },
     {
@@ -206,7 +206,7 @@
       "channel": "browser-layout-screenshot",
       "size": 2832,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.540Z",
+      "createdAt": "2026-12-11T17:17:45.770Z",
       "contentHash": "3aa7a64d1585057643083d07c6ad46fdd06268d4c6fc9e6122c96fa41a31c79a"
     },
     {
@@ -215,26 +215,26 @@
       "channel": "browser-layout-screenshot",
       "size": 271890,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.742Z",
+      "createdAt": "2026-12-11T17:17:46.034Z",
       "contentHash": "e38e21591878c353e93d1c1460074c35ce635a1b249f27a19c1bc214a9f9c855"
     },
     {
       "path": "assets/readme/config-stat-version-en-dark.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 6332,
+      "size": 6959,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.766Z",
-      "contentHash": "f68f301caaec752d20dce67e84544ecc8e4ef8d42cf690a9b45758766bf93bb0"
+      "createdAt": "2026-12-11T17:17:46.121Z",
+      "contentHash": "5ff86d842bfe84f150787226b5aa0cbd8f7857c1907cb5e6eb81d00b49f72b8c"
     },
     {
       "path": "assets/readme/config-stat-desktop-en-dark.png",
       "kind": "image",
       "channel": "browser-layout-screenshot",
-      "size": 6237,
+      "size": 6866,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.801Z",
-      "contentHash": "1eab5e54ee94a5fe98ebd3ebe11af19f06c33f90730cc6fb1c2de0f4588bfb46"
+      "createdAt": "2026-12-11T17:17:46.190Z",
+      "contentHash": "46a579537c9e2220718aa4f5389dc07e596740cd1b1c2578dd845b711c7d23ea"
     },
     {
       "path": "assets/readme/config-stat-mail-en-dark.png",
@@ -242,7 +242,7 @@
       "channel": "browser-layout-screenshot",
       "size": 7496,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.833Z",
+      "createdAt": "2026-12-11T17:17:46.240Z",
       "contentHash": "880b8c4a6d4ca4dfcc296cb5dae1f42f274f4cd1f42a438eecb379f10ac2fae7"
     },
     {
@@ -251,7 +251,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4958,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.882Z",
+      "createdAt": "2026-12-11T17:17:46.289Z",
       "contentHash": "394cd0e8fee08f69e85796b88a58b04de342baef59f00a02ad7d490b5f8dcc33"
     },
     {
@@ -260,7 +260,7 @@
       "channel": "browser-layout-screenshot",
       "size": 1752,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.915Z",
+      "createdAt": "2026-12-11T17:17:46.336Z",
       "contentHash": "0995f460e994de84600e833ce3d0a63997e76cca65811b3b5ec0dcdee5638fa3"
     },
     {
@@ -269,7 +269,7 @@
       "channel": "browser-layout-screenshot",
       "size": 2195,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.948Z",
+      "createdAt": "2026-12-11T17:17:46.385Z",
       "contentHash": "f9b95ba4f635302afbcde7bb4877f6eb2bb2ceda4bf3a23cf1b2bb00041c1676"
     },
     {
@@ -278,7 +278,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4464,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:05.998Z",
+      "createdAt": "2026-12-11T17:17:46.435Z",
       "contentHash": "d6f5d3e37e684ce0336e1a9c28253369873545e61d95d15bdc651c97f29334da"
     },
     {
@@ -287,7 +287,7 @@
       "channel": "browser-layout-screenshot",
       "size": 4462,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:06.050Z",
+      "createdAt": "2026-12-11T17:17:46.487Z",
       "contentHash": "deae7911cb08a52a1e7da58c19f0cc2a7b4e95d35421e32b92a2c10670b05a82"
     },
     {
@@ -296,7 +296,7 @@
       "channel": "browser-layout-screenshot",
       "size": 3681,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:06.098Z",
+      "createdAt": "2026-12-11T17:17:46.540Z",
       "contentHash": "85b7c8aff92e0ba495a8e19b4aac0c7b7dbc9f12b2491821aec8e7f55a9b1768"
     },
     {
@@ -305,7 +305,7 @@
       "channel": "browser-layout-screenshot",
       "size": 2789,
       "license": "排版 MIT；用户图片许可单独保留",
-      "createdAt": "2026-12-10T12:37:06.148Z",
+      "createdAt": "2026-12-11T17:17:46.586Z",
       "contentHash": "c9afb91236195889af5f93cec331e476453d858c45b3b40964751b1870f49dda"
     }
   ]

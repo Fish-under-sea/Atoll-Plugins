@@ -5,8 +5,8 @@ import {createHash} from 'node:crypto';
 import {inflateRawSync,crc32} from 'node:zlib';
 import {archive,build} from './build-release.mjs';
 import {definitions, stage} from './stage-development.mjs';
-test('发行清单只保留当前三个官方插件',()=>{
- assert.deepEqual(definitions.map(definition=>definition.key),['feishu','clash','magpie']);
+test('发行清单保留已发布和开发中的官方插件',()=>{
+ assert.deepEqual(definitions.map(definition=>definition.key),['feishu','clash','magpie','linkdown']);
 });
 test('stage 只输出选中的插件，并写入正确的 manifest 文件哈希',t=>{
  const base=fs.mkdtempSync(path.join(os.tmpdir(),'atoll-stage-'));t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
@@ -27,7 +27,7 @@ test('stage 只输出选中的插件，并写入正确的 manifest 文件哈希'
  assert.equal(manifest.files['plugins/feishu/sdk.mjs'],hash(sdkSource));
  const dev=JSON.parse(fs.readFileSync(path.join(devOut,'development.json'),'utf8'));assert.deepEqual(dev.plugins.map(plugin=>plugin.id),['atoll.feishu']);
  const releaseOut=path.join(base,'release');stage({out:releaseOut,sdk});
- assert.deepEqual(fs.readdirSync(releaseOut).sort(),['clash','development.json','feishu','magpie']);
+ assert.deepEqual(fs.readdirSync(releaseOut).sort(),['clash','development.json','feishu','linkdown','magpie']);
  const release=JSON.parse(fs.readFileSync(path.join(releaseOut,'development.json'),'utf8'));assert.deepEqual(release.plugins.map(plugin=>plugin.id),definitions.map(definition=>`atoll.${definition.key}`));
 });
 test('单独发布 Magpie 补丁，清单和目录版本一致',()=>{

@@ -19,7 +19,7 @@ export function build(options){
  const version=options.version||'3.0.0';if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('版本格式无效');
  const selected=options.only?definitions.filter(d=>d.key===options.only):definitions;if(!selected.length)throw Error('未知插件');
 for(const definition of selected){
-  const dependency={clash:'mihomo',magpie:'magpie'}[definition.key];
+  const dependency={clash:'mihomo',magpie:'magpie',linkdown:'linkdown'}[definition.key];
   if(dependency&&!options[dependency])throw Error(`${definition.key} 缺少必需服务资源：--${dependency}`);
   // Clash 需要内置 geo 数据（plugins/clash/service/GeoSite.dat + GeoIP.dat），
   // 否则打出的包首启要联网下载，国内易失败。缺失时明确报错而非静默出坏包。
@@ -37,8 +37,8 @@ for(const definition of selected){
  for(const definition of selected){const root=path.join(staged,definition.key),manifest=JSON.parse(fs.readFileSync(path.join(root,'plugin.json'),'utf8'));manifest.version=version;
   fs.copyFileSync(path.join(repository,'LICENSE'),path.join(root,'LICENSE'));
   fs.copyFileSync(path.join(repository,'THIRD_PARTY_NOTICES.md'),path.join(root,'THIRD_PARTY_NOTICES.md'));
-  const license=definition.key==='magpie'?'Magpie.txt':definition.key==='clash'?'mihomo.txt':null;
-  if(license){fs.mkdirSync(path.join(root,'licenses'));fs.copyFileSync(path.join(repository,'licenses',license),path.join(root,'licenses',license));}
+  const licenses=definition.key==='magpie'?['Magpie.txt']:definition.key==='clash'?['mihomo.txt']:definition.key==='linkdown'?['linkdown-gpl.txt','ffmpeg-gpl.txt','yt-dlp.txt']:[];
+  if(licenses.length){fs.mkdirSync(path.join(root,'licenses'));for(const license of licenses)fs.copyFileSync(path.join(repository,'licenses',license),path.join(root,'licenses',license));}
   const author=identity[definition.key];
   if(!author?.authors?.length)throw Error(`${definition.key} 缺少作者信息`);
   fs.writeFileSync(path.join(root,'README.md'),`# ${definition.name}\n\n版本 ${version}；Atoll 3.0.0+；宿主 API 1；Windows x64。\n\n作者：${author.authors.join('、')}。${author.note?`${author.note}。`:''}\n\n在 Atoll 的插件页安装并启用；服务按需启动，账号与订阅由用户配置。停用与卸载保留资料。\n\n数据根由宿主解析，分类存于 ${definition.directory}；凭据不随安装包分发。\n`);
@@ -49,4 +49,4 @@ for(const definition of selected){
  }
  const catalog={schema:1,plugins:entries};fs.writeFileSync(path.join(dist,'stable.json'),JSON.stringify(catalog,null,2)+'\n');fs.writeFileSync(path.join(dist,'SHA256SUMS.txt'),entries.map(e=>`${e.sha256}  ${e.id.replace(/^atoll\./,'')}.atoll-plugin`).join('\n')+'\n');return {dist,plugins:entries};
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const options={};for(let i=2;i<process.argv.length;i+=2){if(!['--out','--sdk','--magpie','--mihomo','--version','--only'].includes(process.argv[i])||!process.argv[i+1])throw Error('需要 --out --sdk，可选 --magpie --mihomo --version --only');options[process.argv[i].slice(2)]=['--version','--only'].includes(process.argv[i])?process.argv[i+1]:path.resolve(process.argv[i+1]);}console.log(JSON.stringify(build(options),null,2));}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const options={};for(let i=2;i<process.argv.length;i+=2){if(!['--out','--sdk','--magpie','--mihomo','--linkdown','--version','--only'].includes(process.argv[i])||!process.argv[i+1])throw Error('需要 --out --sdk，可选 --magpie --mihomo --linkdown --version --only');options[process.argv[i].slice(2)]=['--version','--only'].includes(process.argv[i])?process.argv[i+1]:path.resolve(process.argv[i+1]);}console.log(JSON.stringify(build(options),null,2));}

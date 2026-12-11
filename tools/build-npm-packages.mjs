@@ -9,6 +9,7 @@ export const PLUGINS = [
   {id: 'feishu', name: '飞书通知', description: '飞书群机器人通知、事件筛选和签名测试', licenses: []},
   {id: 'clash', name: 'Clash 代理', description: 'mihomo、订阅、节点、模式和系统代理', licenses: ['mihomo.txt']},
   {id: 'magpie', name: 'Magpie 网关', description: '独立 Magpie 网关和原生管理页', licenses: ['Magpie.txt']},
+  {id: 'linkdown', name: '链接下载', description: '视频与网盘链接解析下载，内置无头视频核心和网盘引擎', licenses: ['linkdown-gpl.txt', 'ffmpeg-gpl.txt', 'yt-dlp.txt'], npm: false},
 ].map(plugin => ({...plugin, authors: identity[plugin.id].authors, ...(identity[plugin.id].note ? {note: identity[plugin.id].note} : {})}));
 
 // 版本只有一个来源：发行目录里的 stable.json。以前这里写死 2.0.0，发 2.0.1 时
@@ -73,8 +74,9 @@ console.log(\`已安装：\${target}\\nSHA-256：\${digest}\`);
 export async function buildNpmPackages({dist, out, sourceRoot = repoRoot, version, only}) {
   version = version ?? await catalogVersion(dist);
   if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('版本格式无效');
-  const selected=only?PLUGINS.filter(p=>p.id===only):PLUGINS;
+  const selected=only?PLUGINS.filter(p=>p.id===only):PLUGINS.filter(p=>p.npm!==false);
   if(!selected.length)throw Error('未知插件');
+  if(only&&selected[0].npm===false)throw Error(`${only} 首版 npm 暂缓，只发 GitHub Release`);
   if(!path.isAbsolute(out))throw Error('请使用新的绝对输出目录');
   // Never erase a previous build (or an accidentally supplied data/source root).
   await fs.mkdir(path.dirname(out), {recursive: true});

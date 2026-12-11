@@ -12,7 +12,7 @@
 | 目录 | 说明 |
 | --- | --- |
 | `catalog/` | 商店目录，`stable.json` 是插件**版本与摘要的唯一权威** |
-| `plugins/` | 官方插件：`magpie/`、`clash/`、`feishu/`（历史归档见 `docs/archive/`） |
+| `plugins/` | 官方插件：`magpie/`、`clash/`、`feishu/`、`linkdown/`（历史归档见 `docs/archive/`） |
 | `shared/` | 共用运行时：`gateway.mjs`、`child.mjs`、`errors.mjs`、`dock.css` 与对应测试 |
 | `tools/` | 构建、打包、校验、渲染脚本（`build-release.mjs`、`build-npm-packages.mjs`、`verify-release.mjs`、`crc32.mjs`、`stage-development.mjs`、`render-readme.mjs`） |
 | `docs/` | 开发者指南、维护者指南、计划、规格、发行说明与个人环境档案 |

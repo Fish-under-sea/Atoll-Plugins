@@ -11,7 +11,7 @@ const heroVariant = process.env.README_VARIANT || ''
 const outputPrefix = 'config-'
 // 版本号只从 catalog/stable.json 读：README 的 VERSION 卡片与文档里的版本必须同源，
 // 否则发版时改了文档、图片还挂在旧版本上（2.1.2 就这样漏过一次）。
-// 三插件可以不同版本（例如只升 Magpie）：大字取最高版，副标题按插件分列。仍然只从 catalog 读。
+// 四个插件可以不同版本（例如只升 Magpie）：大字取最高版，副标题按插件分列。仍然只从 catalog 读。
 const versionInfo = (() => {
   try {
     const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog/stable.json'), 'utf8'))
@@ -23,8 +23,8 @@ const versionInfo = (() => {
     const pick = id => (rows.find(r => r.id === id) || {}).version || ''
     return {
       version,
-      zh: `C ${pick('atoll.clash')} · M ${pick('atoll.magpie')} · 飞 ${pick('atoll.feishu')}`,
-      en: `C ${pick('atoll.clash')} · M ${pick('atoll.magpie')} · F ${pick('atoll.feishu')}`
+      zh: `C ${pick('atoll.clash')} · M ${pick('atoll.magpie')} · 飞 ${pick('atoll.feishu')} · 链 ${pick('atoll.linkdown')}`,
+      en: `C ${pick('atoll.clash')} · M ${pick('atoll.magpie')} · F ${pick('atoll.feishu')} · L ${pick('atoll.linkdown')}`
     }
   } catch { return null }
 })()
