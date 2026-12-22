@@ -12,7 +12,7 @@ export const definitions=[
  {key:'feishu',name:'飞书通知',directory:'.atoll-plugin-feishu',capabilities:['storage','events','network'],autostart:false},
  {key:'clash',name:'Clash 代理',directory:'.atoll-plugin-clash',capabilities:['storage','network','services','system-proxy'],autostart:true},
  {key:'magpie',name:'Magpie 网关',directory:'.atoll-plugin-magpie',capabilities:['storage','network','services','dialogs'],autostart:true},
- {key:'miniskydive',name:'MiniSkydive',directory:'.atoll-plugin-miniskydive',capabilities:['storage','windows','dialogs'],autostart:true,requirements:['MiniSkydive Windows x64 安装目录']},
+ {key:'miniskydive',name:'MiniSkydive',directory:'.atoll-plugin-miniskydive',capabilities:['storage','windows','dialogs','dock'],autostart:true,requirements:['MiniSkydive Windows x64 安装目录']},
 ];
 // 身份表：作者是数组，不再有 maintainer。
 // build-release 与 catalog/stable.json 都从这里取，避免两处各写一份。

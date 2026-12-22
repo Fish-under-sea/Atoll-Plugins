@@ -14,11 +14,13 @@ let context;
 let panel;
 let config = {};
 let runtime = null;
+let keepAliveHeld = false;
 let view = {
   running: false,
   connected: false,
   live: false,
   status: '未启动',
+  text: '',
   expanded: false,
   error: '',
 };
@@ -136,6 +138,16 @@ async function saveConfig() {
   await context.storage.write('config', DEFAULT_CONFIG, `${JSON.stringify(config)}\n`);
 }
 
+async function setKeepAlive(on) {
+  if (!context?.dock?.keepAlive || keepAliveHeld === on) return;
+  try {
+    await context.dock.keepAlive(on);
+    keepAliveHeld = on;
+  } catch (error) {
+    if (on) view.error = error?.message || '无法让 Atoll 主岛保持常驻';
+  }
+}
+
 async function openPanel() {
   if (panel) return panel;
   panel = await context.windows.open({
@@ -179,7 +191,7 @@ async function stopRuntime() {
     } catch { /* shutdown endpoint may close before replying */ }
     try { current.brain.kill(); } catch { /* already exited */ }
   }
-  view = {...view, running: false, connected: false, live: false, status: '已停止'};
+  view = {...view, running: false, connected: false, live: false, status: '已停止', text: ''};
 }
 
 async function ensureRuntime() {
@@ -187,7 +199,7 @@ async function ensureRuntime() {
     try {
       const current = await controlQuery(runtime.controlPort, {action: 'status'});
       if (current?.ok) {
-        view = {...view, running: true, connected: current.connected === true, live: current.live === true, status: current.status || view.status, error: ''};
+        view = {...view, running: true, connected: current.connected === true, live: current.live === true, status: current.status || view.status, text: current.text || '', error: ''};
         return view;
       }
     } catch { /* restart below */ }
@@ -226,7 +238,7 @@ async function ensureRuntime() {
   config.root = root;
   config.brainPort = brainPort;
   await saveConfig();
-  view = {...view, running: true, connected: status.connected === true, live: status.live === true, status: status.status || 'Listening', error: ''};
+  view = {...view, running: true, connected: status.connected === true, live: status.live === true, status: status.status || 'Listening', text: status.text || '', error: ''};
   return view;
 }
 
@@ -234,7 +246,7 @@ async function refreshView() {
   if (!runtime) return view;
   try {
     const status = await controlQuery(runtime.controlPort, {action: 'status'});
-    if (status?.ok) view = {...view, running: true, connected: status.connected === true, live: status.live === true, status: status.status || view.status, error: ''};
+    if (status?.ok) view = {...view, running: true, connected: status.connected === true, live: status.live === true, status: status.status || view.status, text: status.text || '', error: ''};
   } catch {
     view = {...view, running: false, connected: false, status: '离线'};
   }
@@ -246,6 +258,7 @@ createPlugin({
   activate: async nextContext => {
     context = nextContext;
     await readConfig();
+    await setKeepAlive(true);
     context.windows.onEvent(event => {
       if (event.event === 'closed' && event.handle === panel) panel = null;
     });
@@ -254,8 +267,10 @@ createPlugin({
   },
   deactivate: async () => {
     await stopRuntime();
+    await setKeepAlive(false);
     if (panel) { try { await context.windows.close(panel); } catch { /* host is already closing */ } }
     panel = null;
+    keepAliveHeld = false;
     context = null;
   },
   commands: {

@@ -8,6 +8,7 @@ function paint(view = {}) {
   $('capsule').setAttribute('aria-expanded', String(expanded))
   $('panel').hidden = !expanded
   $('status').textContent = view.status || (view.running ? '连接中' : '未启动')
+  $('transcript').textContent = String(view.text || '').trim()
   $('live').textContent = view.live ? '麦克风开' : '麦克风关'
   $('status-dot').dataset.online = String(view.connected === true)
   $('detail').textContent = view.connected ? 'Windows 原生会话已连接' : (view.error || 'Windows 原生会话')
