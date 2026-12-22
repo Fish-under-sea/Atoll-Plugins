@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniSkydive</title>
+<link rel="stylesheet" href="page.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<main id="island" class="island" data-expanded="false">
+  <button id="capsule" class="capsule" type="button" aria-expanded="false" aria-controls="panel">
+    <span class="mark" aria-hidden="true">✦</span>
+    <span class="title">MiniSkydive</span>
+    <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+    <span id="status" class="status">未启动</span>
+    <span id="live" class="live">麦克风关</span>
+    <span class="chevron" aria-hidden="true">⌄</span>
+  </button>
+  <section id="panel" class="panel" hidden>
+    <div class="panel-head">
+      <div>
+        <strong>MiniSkydive</strong>
+        <p id="detail">Windows 原生会话</p>
+      </div>
+      <div class="head-actions">
+        <button id="mic" type="button">麦克风</button>
+        <button id="stop" type="button">停止</button>
+      </div>
+    </div>
+    <form id="command" class="command">
+      <input id="text" type="text" maxlength="4000" autocomplete="off" placeholder="输入要执行的任务…">
+      <button type="submit">发送</button>
+    </form>
+    <div class="foot">
+      <button id="start" type="button">启动会话</button>
+      <button id="choose" type="button">选择安装目录</button>
+      <span id="error" role="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

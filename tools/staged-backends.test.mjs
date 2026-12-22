@@ -8,7 +8,7 @@ import {createInterface} from 'node:readline';
 import {once} from 'node:events';
 import {stage,definitions} from './stage-development.mjs';
 
-test('真实宿主 SDK 加载三个暂存 backend，跨工作目录握手、激活、读取和停用',
+test('真实宿主 SDK 加载四个暂存 backend，跨工作目录握手、激活、读取和停用',
  {skip:!process.env.ATOLL_TEST_SDK,timeout:30000},async t=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'atoll SDK 中文 空格-'));
  const staged=path.join(root,'resources');
@@ -40,7 +40,7 @@ test('真实宿主 SDK 加载三个暂存 backend，跨工作目录握手、激�
   });
   await request('host.hello',{protocol:1,pluginId:`atoll.${definition.key}`,dataDirectory:data,capabilities:definition.capabilities});
   assert.equal((await request('plugin.activate')).active,true);
-  const method=definition.key==='feishu'?'feishu.view':definition.key==='clash'?'clash.view':'gateway.view';
+  const method=definition.key==='feishu'?'feishu.view':definition.key==='clash'?'clash.view':definition.key==='magpie'?'gateway.view':'miniskydive.view';
   const view=await request(method);
   assert.ok(view&&typeof view==='object');
   if(definition.key==='magpie'){

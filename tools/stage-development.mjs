@@ -12,6 +12,7 @@ export const definitions=[
  {key:'feishu',name:'飞书通知',directory:'.atoll-plugin-feishu',capabilities:['storage','events','network'],autostart:false},
  {key:'clash',name:'Clash 代理',directory:'.atoll-plugin-clash',capabilities:['storage','network','services','system-proxy'],autostart:true},
  {key:'magpie',name:'Magpie 网关',directory:'.atoll-plugin-magpie',capabilities:['storage','network','services','dialogs'],autostart:true},
+ {key:'miniskydive',name:'MiniSkydive',directory:'.atoll-plugin-miniskydive',capabilities:['storage','windows','dialogs'],autostart:true,requirements:['MiniSkydive Windows x64 安装目录']},
 ];
 // 身份表：作者是数组，不再有 maintainer。
 // build-release 与 catalog/stable.json 都从这里取，避免两处各写一份。
@@ -19,6 +20,7 @@ export const identity={
  feishu:{authors:['WTStarMark','FISH']},
  clash:{authors:['Elysia395','FISH']},
  magpie:{authors:['FISH','Jassdingk']},
+ miniskydive:{authors:['MIG-NJU','FISH'],note:'需要本机已有 MiniSkydive Windows x64 安装；插件负责把会话控制条贴到 Atoll 主岛。'},
 };
 // 仅产生供开发加载的目录，不制作 ZIP、不更新线上目录、不携带用户数据。
 export function stage({out,sdk,magpie,mihomo,only,include}={}){
@@ -67,6 +69,6 @@ export function stage({out,sdk,magpie,mihomo,only,include}={}){
  return resources;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const args={};for(let index=2;index<process.argv.length;index+=2){const key=process.argv[index];if(!['--out','--sdk','--magpie','--mihomo'].includes(key)||!process.argv[index+1])throw Error('参数为 --out、--sdk 以及可选的 --magpie、--mihomo');args[key.slice(2)]=path.resolve(process.argv[index+1]);}
+ const args={};for(let index=2;index<process.argv.length;index+=2){const key=process.argv[index];if(!['--out','--sdk','--magpie','--mihomo','--only'].includes(key)||!process.argv[index+1])throw Error('参数为 --out、--sdk、--only 以及可选的 --magpie、--mihomo');args[key.slice(2)]=key==='--only'?process.argv[index+1]:path.resolve(process.argv[index+1]);}
  console.log(JSON.stringify(stage(args).map(row=>({id:row.id,ready:!!row.executable||row.id==='atoll.feishu'})),null,2));
 }

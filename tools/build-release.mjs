@@ -45,7 +45,7 @@ for(const definition of selected){
   manifest.files={};function inventory(relative=''){for(const item of fs.readdirSync(path.join(root,relative),{withFileTypes:true})){const name=relative?`${relative}/${item.name}`:item.name;if(item.isDirectory())inventory(name);else if(item.isFile()&&name!=='plugin.json')manifest.files[name]=hash(fs.readFileSync(path.join(root,name)));}}inventory();
   fs.writeFileSync(path.join(root,'plugin.json'),JSON.stringify(manifest,null,2)+'\n');
   const file=`${definition.key}.atoll-plugin`,bytes=archive(root);fs.writeFileSync(path.join(dist,file),bytes);
-  entries.push({id:manifest.id,name:manifest.name,description:`${manifest.name}独立插件`,authors:author.authors,...(author.note?{note:author.note}:{}),version,hostApi:1,platform:'windows-x86_64',url:`https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/${tag}/${file}`,sha256:hash(bytes),bytes:bytes.length,dependencies:['Atoll >=3.0.0','Node.js 24（宿主提供）']});
+  entries.push({id:manifest.id,name:manifest.name,description:`${manifest.name}独立插件`,authors:author.authors,...(author.note?{note:author.note}:{}),version,hostApi:1,platform:'windows-x86_64',url:`https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/${tag}/${file}`,sha256:hash(bytes),bytes:bytes.length,dependencies:['Atoll >=3.0.0','Node.js 24（宿主提供）',...(definition.requirements??[])]});
  }
  const catalog={schema:1,plugins:entries};fs.writeFileSync(path.join(dist,'stable.json'),JSON.stringify(catalog,null,2)+'\n');fs.writeFileSync(path.join(dist,'SHA256SUMS.txt'),entries.map(e=>`${e.sha256}  ${e.id.replace(/^atoll\./,'')}.atoll-plugin`).join('\n')+'\n');return {dist,plugins:entries};
 }
