@@ -84,6 +84,42 @@ export async function registerObsidianVault(vault,{detected}={}){
   return {...state,registered:true,vault:real,id,reloadNeeded:true};
  }finally{await handle.close();await fs.rm(lock,{force:true})}
 }
+export async function unregisterObsidianVault(vault,{detected}={}){
+ if(!vault||!path.isAbsolute(vault))return {unregistered:false,removed:0,reason:'invalid-vault'};
+ const state=detected||await detectObsidian();
+ const file=state.config;
+ if(!file)return {...state,unregistered:false,removed:0};
+ const info=await optional(file);
+ if(!info)return {...state,unregistered:false,removed:0};
+ if(info.isSymbolicLink()||!info.isFile())return {...state,unregistered:false,removed:0,reason:'not-regular-file'};
+ const lock=`${file}.fish-lock`;let handle;
+ try{handle=await fs.open(lock,'wx',0o600)}catch(e){if(e.code==='EEXIST')throw Error('Obsidian 库登记正被另一操作使用，请稍后重试');throw e}
+ try{
+  const currentInfo=await optional(file);
+  if(!currentInfo||currentInfo.isSymbolicLink()||!currentInfo.isFile())return {...state,unregistered:false,removed:0};
+  const raw=await fs.readFile(file,'utf8');
+  let doc;try{doc=JSON.parse(raw)}catch{return {...state,unregistered:false,removed:0,reason:'invalid-json'}}
+  if(!doc||typeof doc!=='object'||Array.isArray(doc)||!doc.vaults||typeof doc.vaults!=='object'||Array.isArray(doc.vaults))return {...state,unregistered:false,removed:0};
+  const canonical=p=>path.resolve(p).toLowerCase();
+  const targetCanon=canonical(vault);
+  const realCanon=await fs.realpath(vault).then(canonical,()=>targetCanon);
+  let removed=0;
+  for(const [id,row] of Object.entries(doc.vaults)){
+   if(typeof row?.path!=='string')continue;
+   const rowCanon=canonical(row.path);
+   if(rowCanon===targetCanon||rowCanon===realCanon){delete doc.vaults[id];removed++}
+  }
+  if(!removed)return {...state,unregistered:false,removed:0};
+  const temporary=`${file}.${randomUUID()}.tmp`;
+  try{
+   await fs.writeFile(temporary,JSON.stringify(doc),{flag:'wx',mode:0o600});
+   const current=(await optional(file))?await fs.readFile(file,'utf8'):null;
+   if(current!==raw)throw Error('Obsidian 正在更新库登记，请稍后重试');
+   await fs.rename(temporary,file);
+  }finally{await fs.rm(temporary,{force:true})}
+  return {...state,unregistered:true,removed};
+ }finally{await handle.close();await fs.rm(lock,{force:true})}
+}
 export async function openObsidianVault(vault,{detected,launch,spawnProcess=spawn}={}){
  const result=await registerObsidianVault(vault,{detected});if(!result.registered)throw Error(result.reason);
  const uri=obsidianURI(vault);

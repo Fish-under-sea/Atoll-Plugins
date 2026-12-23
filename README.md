@@ -35,13 +35,13 @@
 
 每个插件独立保存配置与凭据，按需启动，不共享业务密钥。插件仓只发布插件资源，桌面安装包请前往 [Atoll](https://github.com/Fish-under-sea/Atoll) 。
 
-当前发行（以 `catalog/stable.json` 为唯一权威）：Magpie **3.0.1**、Clash **3.0.1**（内置 mihomo 1.19.34）、飞书 **3.0.1**（全部要求 Atoll ≥ 3.0.0）；详见 [3.0.1 发行说明](docs/releases/3.0.1.md) 。
+当前发行（以 `catalog/stable.json` 为唯一权威）：Magpie **3.1.0**、Clash **3.1.0**（内置 FlClash 同款 Concord v0.1.1+3 Rust 内核）、飞书 **3.0.1**（全部要求 Atoll ≥ 3.0.0）；详见 [3.1.0 发行说明](docs/releases/3.1.0.md) 。
 
 **最近版本**（仅展示最近 3 版；完整历史见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) ）
 
-- **3.0.1** · 液态玻璃三区统一与面板隔离优化：Magpie 同步构建 `v0.1.5940+fish.55` 彻底修复模型设置独立面板透穿编辑表单问题；Magpie 与 Clash 统一简化为「主面与卡片 / 浮层与弹窗 / 控件与胶囊」三区、折叠细节滑条，并重校「全透微模糊」与最优清晰字色；飞书同步升级 `3.0.1`。→ [说明](docs/releases/3.0.1.md)
+- **3.1.0** · Magpie 追平上游 `v0.1.7154`（`fish.56`）、启用 `packedassets,grpcnotrace` 瘦身至 124.7 MB、记忆与 Obsidian 默认关闭且未启用不写入/关闭完整擦除、移除 `Artifacts` / `Claude 插件` / `RTK` / `billion-context` / `context-mode`；Clash 内核切换为 FlClash 同款 **Concord `v0.1.1+3`**（`geoip.metadb`，包体缩至 24.8 MB）；飞书保持 `3.0.1`。→ [说明](docs/releases/3.1.0.md)
+- **3.0.1** · 液态玻璃三区统一与面板隔离优化（`v0.1.5940+fish.55`）。→ [说明](docs/releases/3.0.1.md)
 - **3.0.0** · Atoll 3.0.0 全品牌重构与三插件统一升级（`atoll.*`、`.atoll-plugin`、`window.Atoll`、Magpie `v0.1.5940+fish.54`、`AtollClashTun`）。→ [说明](docs/releases/3.0.0.md)
-- **2.5.4** · 历史 2.x 终版 Magpie 热修复（`v0.1.5173+fish.53`）。→ [说明](docs/releases/2.5.4.md)
 - **2.5.3 及更早** · 见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) （`docs/releases/` 历史原文全部完整保留）。
 
 > ⚠️ **3.0.0 是大版本切换**：插件 ID、数据目录、归档后缀（`.atoll-plugin`）与浏览器 SDK（`window.Atoll`）全部升级为 Atoll 3.0.0 契约，要求宿主 **Atoll ≥ 3.0.0**。从 2.x 升级时，Atoll 3.0.0 安装器会自动将既有数据目录平滑迁移并校验后接管。
@@ -56,7 +56,7 @@
 
 ### Clash 代理
 
-基于 `mihomo`（`v1.19.34`）内核的桌面代理控制插件，随包内置 `GeoSite.dat` 与 `GeoIP.dat` 规则数据，支持多订阅校验切换、代理组与节点延迟测速、Windows 系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）接管与自愈看门狗、Windows TUN 虚拟网卡服务管理（`AtollClashTun`），以及独立「外观」调节与 360° Fresnel 液态玻璃主题（支持跟随 Atoll 主题与深色字体单独设置）。代理内核仅绑定本地回环地址，与宿主页状态同步互锁。作者：Elysia395、FISH。
+基于 FlClash 同款 Rust 内核 **`concord`**（`v0.1.1+3`）的桌面代理控制插件，随包内置 `GeoSite.dat` 与 `geoip.metadb` 规则数据，支持多订阅校验切换、代理组与节点延迟测速、Windows 系统代理与用户级环境变量代理（`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`）接管与自愈看门狗、Windows TUN 虚拟网卡服务管理（`AtollClashTun`），以及独立「外观」调节与 360° Fresnel 液态玻璃主题（支持跟随 Atoll 主题与深色字体单独设置）。代理内核仅绑定本地回环地址，与宿主页状态同步互锁。作者：Elysia395、FISH。
 
 <p align="center"><img src="assets/readme/clash.png" width="760" alt="Clash 代理插件界面"></p>
 
@@ -85,8 +85,8 @@
 | 插件 | GitHub 包 | npm 单包 |
 | --- | --- | --- |
 | 飞书 3.0.1 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.1) |
-| Clash 3.0.1 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.0.1) |
-| Magpie 3.0.1 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.0.1) |
+| Clash 3.1.0 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.0/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.1.0) |
+| Magpie 3.1.0 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.0/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.1.0) |
 
 <h2 id="packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-packages-dark.png"><img src="assets/readme/section-packages-light.png" alt="PACKAGES · npm 单包" width="100%"></picture></h2>
 

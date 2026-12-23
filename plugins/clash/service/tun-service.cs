@@ -342,7 +342,7 @@ public sealed class AtollClashTunService : ServiceBase
 
     private void Launch(string config)
     {
-        var psi = new ProcessStartInfo(kernel, "-d \"" + home + "\" -f \"" + config + "\"");
+        var psi = new ProcessStartInfo(kernel, "run -d \"" + home + "\" -c \"" + config + "\"");
         psi.UseShellExecute = false;
         psi.CreateNoWindow = true;
         psi.RedirectStandardOutput = true;

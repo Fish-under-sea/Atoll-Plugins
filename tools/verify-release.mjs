@@ -72,7 +72,7 @@ export function verifyArchive(bytes) {
   }
  }
  const required={
-  'atoll.clash':'service/mihomo.exe',
+  'atoll.clash':'service/concord.exe',
   'atoll.magpie':'service/magpie.exe',
  }[manifest.id];
  if(required)check(files.has(required),`服务入口缺失：${required}`);

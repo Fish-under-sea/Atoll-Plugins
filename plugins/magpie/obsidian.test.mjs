@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {EventEmitter} from 'node:events';
-import {detectObsidian,registerObsidianVault,openObsidianVault,obsidianURI,isOwnVaultOpenURL,openObsidianUri} from './obsidian.mjs';
+import {detectObsidian,registerObsidianVault,unregisterObsidianVault,openObsidianVault,obsidianURI,isOwnVaultOpenURL,openObsidianUri} from './obsidian.mjs';
 async function fixture(t){const root=await fs.mkdtemp(path.join(os.tmpdir(),'fish-obsidian-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));const vault=path.join(root,'新知识库');await fs.mkdir(vault);return {root,vault,detected:{installed:true,executable:path.join(root,'Obsidian.exe'),config:path.join(root,'config','obsidian.json')}}}
 test('登记插件新库保留旧库和未知设置，备份且幂等',async t=>{const {vault,detected}=await fixture(t);await fs.mkdir(path.dirname(detected.config));const raw=JSON.stringify({vaults:{old:{path:'C:/old',open:true,ts:1}},theme:'system'});await fs.writeFile(detected.config,raw);const r=await registerObsidianVault(vault,{detected});assert.equal(r.registered,true);const first=await fs.readFile(detected.config,'utf8');const doc=JSON.parse(first);assert.deepEqual(doc.vaults.old,{path:'C:/old',open:true,ts:1});assert.equal(doc.theme,'system');assert.equal(await fs.readFile(detected.config+'.before-fish-vault','utf8'),raw);await registerObsidianVault(vault,{detected});assert.equal(await fs.readFile(detected.config,'utf8'),first);assert.equal(Object.keys(doc.vaults).length,2)});
 test('坏 JSON 和错误 vaults 类型不覆盖',async t=>{const {vault,detected}=await fixture(t);await fs.mkdir(path.dirname(detected.config));for(const raw of ['{','null','{"vaults":null}','{"vaults":[]}']){await fs.writeFile(detected.config,raw);await assert.rejects(registerObsidianVault(vault,{detected}));assert.equal(await fs.readFile(detected.config,'utf8'),raw)}});
@@ -68,4 +68,22 @@ test('打开本库链接：未安装时报错，已安装时以可见窗口拉�
  assert.deepEqual(calls[0].args,[uri]);
  assert.equal(calls[0].options.windowsHide,false,'GUI 窗口必须可见，不能被 SW_HIDE 藏掉');
  assert.equal(calls[0].options.stdio,'ignore');assert.equal(calls[0].child.detached,true);
+});
+
+test('注销本库登记仅删除匹配条目，保留旧库与未知设置，且损坏 JSON 不覆盖',async t=>{
+ const {vault,detected}=await fixture(t);
+ await fs.mkdir(path.dirname(detected.config),{recursive:true});
+ await fs.writeFile(detected.config,JSON.stringify({vaults:{old:{path:'C:/old',open:true,ts:1}},theme:'dark'}));
+ await registerObsidianVault(vault,{detected});
+ const unreg=await unregisterObsidianVault(vault,{detected});
+ assert.equal(unreg.unregistered,true);assert.equal(unreg.removed,1);
+ const doc=JSON.parse(await fs.readFile(detected.config,'utf8'));
+ assert.deepEqual(doc.vaults,{old:{path:'C:/old',open:true,ts:1}});
+ assert.equal(doc.theme,'dark');
+ const again=await unregisterObsidianVault(vault,{detected});
+ assert.equal(again.removed,0);
+ await fs.writeFile(detected.config,'{broken');
+ const bad=await unregisterObsidianVault(vault,{detected});
+ assert.equal(bad.removed,0);
+ assert.equal(await fs.readFile(detected.config,'utf8'),'{broken');
 });

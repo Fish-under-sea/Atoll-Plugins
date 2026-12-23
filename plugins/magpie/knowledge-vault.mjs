@@ -128,3 +128,55 @@ export async function deployObsidianPlugin(root,{resources=new URL('./obsidian-p
  }
  return {id:obsidianPluginId,root};
 }
+
+// Safely remove all Atoll-managed Obsidian integration artifacts when disabled.
+// By default user notes under the vault remain intact (deleteVault=false).
+async function removeIfRealDirectory(target){
+ const info=await optionalStat(target);
+ if(!info)return false;
+ if(info.isSymbolicLink()||!info.isDirectory())return false;
+ await fs.rm(target,{recursive:true,force:true});
+ return true;
+}
+export async function eraseObsidianIntegration({data,detected,unregister,deleteVault=false}={}){
+ const paths=vaultPaths(data);
+ const removed=[];
+ // 1. Remove loopback pairing connection file.
+ try{
+  const connInfo=await optionalStat(paths.connection);
+  if(connInfo&&!connInfo.isSymbolicLink()&&connInfo.isFile()){
+   await fs.rm(paths.connection,{force:true});
+   removed.push('connection');
+  }
+ }catch{}
+ // 2. Remove managed agent workspace & Obsidian plugin inside vault.
+ const vaultInfo=await optionalStat(paths.root);
+ if(vaultInfo&&vaultInfo.isDirectory()&&!vaultInfo.isSymbolicLink()){
+  if(await removeIfRealDirectory(path.join(paths.root,'.obsidian','magpie-agent')))removed.push('magpie-agent');
+  if(await removeIfRealDirectory(path.join(paths.root,'.obsidian','plugins',obsidianPluginId)))removed.push('obsidian-plugin');
+  // 3. Remove only our plugin ID from community-plugins.json.
+  const enabled=path.join(paths.root,'.obsidian','community-plugins.json');
+  try{
+   const info=await optionalStat(enabled);
+   if(info&&!info.isSymbolicLink()&&info.isFile()){
+    const ids=JSON.parse(await fs.readFile(enabled,'utf8'));
+    if(Array.isArray(ids)&&ids.includes(obsidianPluginId)){
+     const next=ids.filter(v=>v!==obsidianPluginId);
+     const temporary=`${enabled}.${randomUUID()}.tmp`;
+     try{await fs.writeFile(temporary,JSON.stringify(next,null,2)+'\n',{flag:'wx'});await fs.rename(temporary,enabled);removed.push('community-plugins')}
+     finally{await fs.rm(temporary,{force:true})}
+    }
+   }
+  }catch{}
+ }
+ // 4. Unregister only our vault entry from Obsidian's obsidian.json.
+ if(unregister){
+  try{
+   const r=await unregister(paths.root,{detected});
+   if(r?.removed)removed.push('obsidian-registry');
+  }catch{}
+ }
+ // 5. Optional destructive deletion of managed vault root (only when requested).
+ if(deleteVault&&await removeIfRealDirectory(paths.root))removed.push('vault');
+ return {root:paths.root,removed};
+}

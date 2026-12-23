@@ -35,7 +35,7 @@ test('按插件生成独立 npm 包，不带其他插件资源', async () => {
   fs.writeFileSync(path.join(dist, 'stable.json'), JSON.stringify({schema: 1, plugins: ['atoll.feishu', 'atoll.clash', 'atoll.magpie'].map(id => ({id, version: '3.0.0'}))}));
   fs.writeFileSync(path.join(source, 'LICENSE'), 'MIT');
   fs.writeFileSync(path.join(source, 'THIRD_PARTY_NOTICES.md'), 'notices');
-  fs.writeFileSync(path.join(source, 'licenses', 'mihomo.txt'), 'license');
+  fs.writeFileSync(path.join(source, 'licenses', 'concord.txt'), 'license');
   fs.writeFileSync(path.join(source, 'licenses', 'Magpie.txt'), 'license');
   await buildNpmPackages({dist, out, sourceRoot: source});
   const packageRoot = path.join(out, 'feishu');
@@ -60,7 +60,7 @@ test('发行目录里版本不一致时直接拒绝，不产出半个包', async
   for (const id of ['feishu', 'clash', 'magpie']) fs.writeFileSync(path.join(dist, `${id}.atoll-plugin`), `${id} archive`);
   fs.writeFileSync(path.join(source, 'LICENSE'), 'MIT');
   fs.writeFileSync(path.join(source, 'THIRD_PARTY_NOTICES.md'), 'notices');
-  fs.writeFileSync(path.join(source, 'licenses', 'mihomo.txt'), 'license');
+  fs.writeFileSync(path.join(source, 'licenses', 'concord.txt'), 'license');
   fs.writeFileSync(path.join(source, 'licenses', 'Magpie.txt'), 'license');
   fs.writeFileSync(path.join(dist, 'stable.json'), JSON.stringify({schema: 1, plugins: [{id: 'atoll.feishu', version: '3.0.1'}, {id: 'atoll.clash', version: '3.0.0'}]}));
   await assert.rejects(buildNpmPackages({dist, out, sourceRoot: source}), /版本不一致/);

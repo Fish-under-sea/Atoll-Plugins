@@ -307,7 +307,7 @@ export function createClash({context,runtime,request:injectedRequest,fetch:fetch
   async function config() {
     if(!loading)loading=(async()=>{
       const saved=JSON.parse(await context.storage.read('config','clash.json')||'{}');
-      const legacy=/\/packages\/(?:atoll|fish)\.clash\/\d+\.\d+\.\d+\/[a-f0-9]{64}\/service\/mihomo\.exe$/i;
+      const legacy=/\/packages\/(?:atoll|fish)\.clash\/\d+\.\d+\.\d+\/[a-f0-9]{64}\/service\/(?:concord|mihomo)\.exe$/i;
       const bundled=saved.bundled===true||legacy.test(String(saved.kernel).replaceAll('\\','/'));
       const tunEnabled=saved.tun?.enable===true;
       settings={kernel:saved.kernel??defaultKernel,mixedPort:saved.mixedPort??defaults.mixedPort,

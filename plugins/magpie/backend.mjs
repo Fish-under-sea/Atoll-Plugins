@@ -55,18 +55,18 @@ const plugin=createPlugin({id:'atoll.magpie',activate:async context=>{
   const data=path.join(pluginContext.dataDirectory,'credentials','magpie-runtime','data'),{root}=vaultPaths(data);
   const initialized=await exists(path.join(root,importRecord));
   const prefs=await readMagpiePrefs(data);
-  return {root,initialized,obsidianEnabled:prefs.obsidianEnabled!==false,...await readKnowledgeHint(pluginContext.storage),obsidian:await detectObsidian(),...(initialized?{imported:JSON.parse(await fs.readFile(path.join(root,importRecord),'utf8')).imported}:{})};
+  return {root,initialized,obsidianEnabled:prefs.obsidianEnabled===true,...await readKnowledgeHint(pluginContext.storage),obsidian:await detectObsidian(),...(initialized?{imported:JSON.parse(await fs.readFile(path.join(root,importRecord),'utf8')).imported}:{})};
  },
  'knowledge.dismiss':()=>dismissKnowledgeHint(pluginContext.storage),
  'knowledge.connect':async()=>{
   const data=path.join(pluginContext.dataDirectory,'credentials','magpie-runtime','data'),{root}=vaultPaths(data);
-  if((await readMagpiePrefs(data)).obsidianEnabled===false)throw Error('Obsidian 知识库与记忆注入总控开关已关闭，请在 Magpie「资源库 › 记忆」中开启后再使用');
+  if((await readMagpiePrefs(data)).obsidianEnabled!==true)throw Error('Obsidian 知识库与记忆注入总控开关已关闭，请在 Magpie「资源库 › 记忆」中开启后再使用');
   if(!await exists(path.join(root,importRecord)))throw Error('请先启动 Magpie，完成知识库准备');
   return registerObsidianVault(root);
  },
  'knowledge.open':async()=>{
   const data=path.join(pluginContext.dataDirectory,'credentials','magpie-runtime','data'),{root}=vaultPaths(data);
-  if((await readMagpiePrefs(data)).obsidianEnabled===false)throw Error('Obsidian 知识库与记忆注入总控开关已关闭，请在 Magpie「资源库 › 记忆」中开启后再使用');
+  if((await readMagpiePrefs(data)).obsidianEnabled!==true)throw Error('Obsidian 知识库与记忆注入总控开关已关闭，请在 Magpie「资源库 › 记忆」中开启后再使用');
   if(!await exists(path.join(root,importRecord)))throw Error('请先启动 Magpie，完成知识库准备');
   return openObsidianVault(root);
  },

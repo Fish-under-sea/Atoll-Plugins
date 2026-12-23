@@ -449,12 +449,12 @@ export function mergeSubscriptionYaml(rawYaml,hostConfig,{geo=false}={}){
 }
 export function kernelConfig({mixedPort,controllerPort,secret,subscriptions=[],dataDirectory,tun,geo=false}){
  const tunEnabled=tun?.enable===true;
- // 吸收 FlClash 经过生产验证的 mihomo 内核调优参数：
+ // 吸收 FlClash（Concord）经过生产验证的内核调优参数：
  // - keep-alive-interval/idle 保持代理长连接不断链，减少弱网与 NAT 老化导致的反复 TLS 重握手；
- // - global-client-fingerprint: chrome 降低 Cloudflare/CDN 对非标准 TLS 指纹的限速与重置；
- // - geodata-loader: memconservative（有 geo 时）显著降低内存峰值与热重载停顿；
+ // - geodata-loader: memconservative（有 geo 时）兼容保留，降低内存峰值；
  // - TUN 启用 mtu: 9000 + udp-timeout: 300 + 全量 IPv4/IPv6 内网绕过表，提升吞吐与 UDP/QUIC 稳定性。
- const value={'mixed-port':mixedPort,'external-controller':`127.0.0.1:${controllerPort}`,secret,'allow-lan':false,mode:'rule','log-level':'warning','unified-delay':true,'tcp-concurrent':true,'keep-alive-interval':30,'keep-alive-idle':600,'global-client-fingerprint':'chrome','find-process-mode':'off',ipv6:false,profile:{'store-selected':true,'store-fake-ip':true}};
+ // - 注：Concord 已移除 global-client-fingerprint 与 geo-download-urls，避免产生配置告警。
+ const value={'mixed-port':mixedPort,'external-controller':`127.0.0.1:${controllerPort}`,secret,'allow-lan':false,mode:'rule','log-level':'warning','unified-delay':true,'tcp-concurrent':true,'keep-alive-interval':30,'keep-alive-idle':600,'find-process-mode':'off',ipv6:false,profile:{'store-selected':true,'store-fake-ip':true}};
  const enabled=subscriptions.filter(s=>s.enabled!==false);
  if(enabled.length){
   value['proxy-providers']=Object.fromEntries(enabled.map(s=>[s.id,fileProvider(s.id,subscriptionPath(dataDirectory,s.id),{excludeFilter:DUMMY_NODE_FILTER})]));
@@ -514,7 +514,6 @@ export function kernelConfig({mixedPort,controllerPort,secret,subscriptions=[],d
    // 文件缺失时内核仍会自己尝试下载（那是它自己的兜底），我们只不再主动催它。
    value['geo-auto-update']=false;
    value['geo-update-interval']=168;
-   value['geo-download-urls']=['https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/','https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/'];
   }else{
    // 无 geo 数据（离线/下载失败）：不引用 GEOSITE/GEOIP，保证内核能启动；
    // 明确护住 GitHub/npm 走代理，保留 .cn 域名与内网直连，其余走漏网之鱼。
@@ -544,12 +543,12 @@ export function kernelConfig({mixedPort,controllerPort,secret,subscriptions=[],d
  }
  return value;
 }
-// geo 数据就位：geodata 模式首启需要 GeoSite.dat/GeoIP.dat。
+// geo 数据就位：geodata 模式首启需要 GeoSite.dat/geoip.metadb（Concord 读取 mmdb 而非 GeoIP.dat）。
 // 优先从插件包内（内核同目录，随包分发）复制——完全离线、无网络依赖；
 // 包内没有时才回退到网络下载（跟随重定向、双源×2 次重试）。
 // 全失败返回 false，调用方据此降级到不依赖 geo 的规则，保证内核能启动。
 const GEO_SOURCES=['https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/','https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/'];
-export const GEO_FILES=Object.freeze(['GeoSite.dat','GeoIP.dat']);
+export const GEO_FILES=Object.freeze(['GeoSite.dat','geoip.metadb']);
 export async function ensureGeoData(home,{bundleDir,fetch:fetcher=globalThis.fetch,signal,timeoutMs=30000}={}){
   const missing=GEO_FILES.filter(name=>!existsSync(join(home,name)));
   let failed=0;
@@ -790,8 +789,8 @@ export function createRuntime(context){
   const enabledSubs=(c.subscriptions??[]).filter(s=>s.enabled!==false);
   const canFallbackBuiltin=c.profileMode!=='builtin'&&enabledSubs.length===1;
   async function launchProcess(configFile,tag){
-   kernelLog.write(`[atoll-clash] start mihomo (process mode${tag?`, ${tag}`:''})\n`);
-   const child=spawn(c.kernel,['-d',data,'-f',configFile],{cwd:context.dataDirectory,windowsHide:true,stdio:['ignore','pipe','pipe'],env:{...process.env,SAFE_PATHS:join(context.dataDirectory,'credentials'),TMP:join(context.dataDirectory,'tmp'),TEMP:join(context.dataDirectory,'tmp')}});
+   kernelLog.write(`[atoll-clash] start concord (process mode${tag?`, ${tag}`:''})\n`);
+   const child=spawn(c.kernel,['run','-d',data,'-c',configFile],{cwd:context.dataDirectory,windowsHide:true,stdio:['ignore','pipe','pipe'],env:{...process.env,SAFE_PATHS:join(context.dataDirectory,'credentials'),TMP:join(context.dataDirectory,'tmp'),TEMP:join(context.dataDirectory,'tmp')}});
    child.stdout?.on('data',chunk=>kernelLog.write(chunk));
    child.stderr?.on('data',chunk=>kernelLog.write(chunk));
    child.stdout?.on('error',()=>{});

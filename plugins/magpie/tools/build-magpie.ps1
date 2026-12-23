@@ -125,14 +125,34 @@ Write-Host "== 1/3 winres（图标 / DPI 清单 / 版本资源）"
   & go build -trimpath -ldflags '-s -w' -o internal/update/launcher-amd64.com ./internal/update/launcher
   if ($LASTEXITCODE -ne 0) { throw "launcher 构建失败（exit $LASTEXITCODE）" }
 
-  Write-Host "== 3/3 主 exe（-tags production,comlauncher，windowsgui）"
-  & go build -tags 'production,comlauncher' -trimpath `
+  # 上游 v0.1.7xxx 起提供 assetpack/datapack/chatpack 与 packedassets,grpcnotrace，
+  # 将 UI 与静态数据压成 Zstandard/gzip 嵌入，大幅降低 exe 体积以控制在宿主 128 MiB 单文件上限内。
+  $buildTags = 'production,comlauncher'
+  if (Test-Path (Join-Path $Upstream 'build\assetpack')) {
+    Write-Host "== 2b/3 assets-pack（压缩 UI / 数据 / chat 资源）"
+    & go run ./build/assetpack internal/gui/assets internal/gui/assets.zip
+    if ($LASTEXITCODE -ne 0) { throw "assetpack 失败（exit $LASTEXITCODE）" }
+    if (Test-Path (Join-Path $Upstream 'build\datapack')) {
+      & go run ./build/datapack
+      if ($LASTEXITCODE -ne 0) { throw "datapack 失败（exit $LASTEXITCODE）" }
+    }
+    if (Test-Path (Join-Path $Upstream 'build\chatpack')) {
+      & go run ./build/chatpack internal/gateway/chatpage/chat-demo-v0.1.1.zip internal/gateway/chatpage/chat-demo.packed.zip
+      if ($LASTEXITCODE -ne 0) { throw "chatpack 失败（exit $LASTEXITCODE）" }
+    }
+    $buildTags = 'production,comlauncher,packedassets,grpcnotrace'
+  }
+
+  Write-Host "== 3/3 主 exe（-tags $buildTags，windowsgui）"
+  & go build -tags $buildTags -trimpath `
     -ldflags "-s -w -X main.version=$VersionTag -H windowsgui" -o $Out .
   if ($LASTEXITCODE -ne 0) { throw "主 exe 构建失败（exit $LASTEXITCODE）" }
 }
 finally {
   Remove-Item (Join-Path $Upstream 'rsrc_windows_*.syso') -Force -ErrorAction SilentlyContinue
   Remove-Item (Join-Path $Upstream 'internal/update/launcher-*.com') -Force -ErrorAction SilentlyContinue
+  Remove-Item (Join-Path $Upstream 'internal/gui/assets.zip') -Force -ErrorAction SilentlyContinue
+  Remove-Item (Join-Path $Upstream 'internal/gateway/chatpage/chat-demo.packed.zip') -Force -ErrorAction SilentlyContinue
   Pop-Location
 }
 

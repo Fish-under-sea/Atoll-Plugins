@@ -7,7 +7,7 @@ import {identity} from './stage-development.mjs';
 // 身份与发行目录共用 tools/stage-development.mjs 里的 identity：作者是数组，没有 maintainer。
 export const PLUGINS = [
   {id: 'feishu', name: '飞书通知', description: '飞书群机器人通知、事件筛选和签名测试', licenses: []},
-  {id: 'clash', name: 'Clash 代理', description: 'mihomo、订阅、节点、模式和系统代理', licenses: ['mihomo.txt']},
+  {id: 'clash', name: 'Clash 代理', description: 'Concord（FlClash 同款 Rust 内核）、订阅、节点、模式和系统代理', licenses: ['concord.txt']},
   {id: 'magpie', name: 'Magpie 网关', description: '独立 Magpie 网关和原生管理页', licenses: ['Magpie.txt']},
 ].map(plugin => ({...plugin, authors: identity[plugin.id].authors, ...(identity[plugin.id].note ? {note: identity[plugin.id].note} : {})}));
 

@@ -35,13 +35,13 @@ This repository hosts the three official plugins for Atoll along with configurat
 
 Each plugin stores its configuration and credentials in an isolated namespace (`~/.atoll/.atoll-plugin-*`), starts on demand, and never shares secrets across plugins. This repository publishes plugin packages only; desktop installers live in [Atoll](https://github.com/Fish-under-sea/Atoll).
 
-Current release (`catalog/stable.json` is the single source of truth): Magpie **3.0.1**, Clash **3.0.1** (bundles mihomo 1.19.34), and Feishu **3.0.1** (all require Atoll ≥ 3.0.0); see [3.0.1 Release Notes](docs/releases/3.0.1.md).
+Current release (`catalog/stable.json` is the single source of truth): Magpie **3.1.0**, Clash **3.1.0** (bundles FlClash's Concord v0.1.1+3 Rust core), and Feishu **3.0.1** (all require Atoll ≥ 3.0.0); see [3.1.0 Release Notes](docs/releases/3.1.0.md).
 
 **Recent Releases** (showing the latest 3 releases; full history in [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases))
 
-- **3.0.1** · Liquid glass 3-zone polish & sheet isolation: updates Magpie build to `v0.1.5940+fish.55` isolating `.msheet` / `.mnames` / `.mnhead` from editor bleed-through under full glass; simplifies Magpie and Clash glass UI into 3 collapsible zones (`Surfaces & cards`, `Overlays & sheets`, `Controls & pills`), refines `clear` to 0% + 8px micro-blur with high-contrast default typography; updates Feishu to `3.0.1`. → [Notes](docs/releases/3.0.1.md)
+- **3.1.0** · Magpie synced to upstream `v0.1.7154` (`fish.56`) with `packedassets,grpcnotrace` (124.7 MB exe), memory & Obsidian disabled by default (no writes while off, full managed cleanup on disable), and removal of `Artifacts`, `Claude plugins`, `RTK`, `billion-context`, and `context-mode`; Clash switched to FlClash's **Concord `v0.1.1+3`** Rust core (`geoip.metadb`, 24.8 MB archive); Feishu remains `3.0.1`. → [Notes](docs/releases/3.1.0.md)
+- **3.0.1** · Liquid glass 3-zone polish & sheet isolation (`v0.1.5940+fish.55`). → [Notes](docs/releases/3.0.1.md)
 - **3.0.0** · Atoll 3.0.0 rebrand & unified release (`atoll.*`, `.atoll-plugin`, `window.Atoll`, Magpie `v0.1.5940+fish.54`, `AtollClashTun`). → [Notes](docs/releases/3.0.0.md)
-- **2.5.4** · Final 2.x Magpie hotfix release (`v0.1.5173+fish.53`). → [Notes](docs/releases/2.5.4.md)
 - **2.5.3 and earlier** · See [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) (all historical release notes in `docs/releases/` remain intact).
 
 > ⚠️ **3.0.0 is a major contract upgrade**: Official plugin IDs, data directories, `.atoll-plugin` archives, and the `window.Atoll` browser SDK require **Atoll ≥ 3.0.0**. When upgrading from 2.x, the Atoll 3.0.0 installer automatically migrates and verifies your existing data directories.
@@ -56,7 +56,7 @@ Feishu (Lark) group bot notification plugin supporting event filtering, message 
 
 ### Clash Proxy
 
-Desktop proxy controller built on `mihomo` (`v1.19.34`) with bundled `GeoSite.dat` and `GeoIP.dat` rule databases. Supports multi-subscription validation and switching, proxy-group and node latency checks, Windows system-proxy and user environment-proxy (`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`) lease management with self-healing watchdog, Windows TUN virtual adapter service management (`AtollClashTun`), and a dedicated Appearance page with 360° Fresnel liquid glass, Atoll theme/glass follow, and separate dark-mode font colors. Binds strictly to loopback addresses. Authors: Elysia395, FISH.
+Desktop proxy controller built on FlClash's Rust core **Concord (`v0.1.1+3`)** with bundled `GeoSite.dat` and `geoip.metadb` rule databases. Supports multi-subscription validation and switching, proxy-group and node latency checks, Windows system-proxy and user environment-proxy (`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`) lease management with self-healing watchdog, Windows TUN virtual adapter service management (`AtollClashTun`), and a dedicated Appearance page with 360° Fresnel liquid glass, Atoll theme/glass follow, and separate dark-mode font colors. Binds strictly to loopback addresses. Authors: Elysia395, FISH.
 
 <p align="center"><img src="assets/readme/clash.png" width="760" alt="Clash Proxy Plugin UI"></p>
 

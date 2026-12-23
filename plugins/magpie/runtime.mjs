@@ -6,8 +6,8 @@ import {embedProxy,freePort} from './embed-proxy.mjs';
 import {available,startChild} from '../../shared/child.mjs';
 import {magpieEnvironment} from './environment.mjs';
 import {preparePortableRuntime} from './portable-runtime.mjs';
-import {prepareKnowledgeVault,deployObsidianPlugin} from './knowledge-vault.mjs';
-import {registerObsidianVault,openObsidianUri} from './obsidian.mjs';
+import {prepareKnowledgeVault,deployObsidianPlugin,eraseObsidianIntegration} from './knowledge-vault.mjs';
+import {registerObsidianVault,unregisterObsidianVault,openObsidianUri} from './obsidian.mjs';
 import {startObsidianBridge} from './obsidian-bridge.mjs';
 import {gatewayAddr,gatewayHost,gatewayPortCandidates,readMagpiePrefs} from './network.mjs';
 import {registerBuiltinPlugins,normalizePageTitles} from './page-seed.mjs';
@@ -194,15 +194,22 @@ export function createRuntime(context,{sourceVault='',connectObsidian=false,dock
     // 共享时绑全网卡：MAGPIE_ADDR 一旦钉住回环，Magpie 自己不会放开绑定，局域网
     // 共享开关就不生效（internal/gateway/lan.go 的 pinnedHost / LANURLs）。
     const prefs=await readMagpiePrefs(portable.data);
-    const obsidianEnabled=prefs.obsidianEnabled!==false;
-    try{
-     knowledge=await prepareKnowledgeVault({data:portable.data,sourceVault,signal,onPhase:()=>track('prepare-data')});
-     knowledgeRoot=obsidianEnabled?knowledge.root:'';
-     if(obsidianEnabled)await deployObsidianPlugin(knowledge.root);
-    }catch(error){if(error.name==='AbortError')throw error;throw Object.assign(serviceError('DATA_MIGRATION_FAILED'),{cause:error})}
-    // A missing or busy Obsidian never prevents the model gateway from starting.
-    // Register without opening a window; the user opens the new vault explicitly.
-    if(connectObsidian&&obsidianEnabled)try{knowledge.obsidian=await registerObsidianVault(knowledge.root)}catch(error){knowledge.obsidian={registered:false,reason:error.message}}
+    const obsidianEnabled=prefs.obsidianEnabled===true;
+    if(obsidianEnabled){
+     try{
+      knowledge=await prepareKnowledgeVault({data:portable.data,sourceVault,signal,onPhase:()=>track('prepare-data')});
+      knowledgeRoot=knowledge.root;
+      await deployObsidianPlugin(knowledge.root);
+     }catch(error){if(error.name==='AbortError')throw error;throw Object.assign(serviceError('DATA_MIGRATION_FAILED'),{cause:error})}
+     // A missing or busy Obsidian never prevents the model gateway from starting.
+     // Register without opening a window; the user opens the new vault explicitly.
+     if(connectObsidian)try{knowledge.obsidian=await registerObsidianVault(knowledge.root)}catch(error){knowledge.obsidian={registered:false,reason:error.message}}
+    }else{
+     knowledgeRoot='';
+     // Idempotent cleanup of any previously created Obsidian integration files/registration.
+     await eraseObsidianIntegration({data:portable.data,unregister:unregisterObsidianVault}).catch(()=>{});
+     knowledge={enabled:false};
+    }
     // #30：不论是否共享都走同一套固定候选——共享只改绑定范围，不改端口值。
     const listening=await gatewayPortFor({configured:gatewayPort,prefs,port,upstreamPort});
     listeningPort=listening.port;

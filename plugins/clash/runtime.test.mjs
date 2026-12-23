@@ -85,9 +85,8 @@ test('代理组生成 Verge 风格组树：主组引用 providers，过滤信息
  // 组引用的名称全部存在（组名或内置），不存在悬空引用。
  const known=new Set([...names,'DIRECT','REJECT','REJECT-DROP','PASS','COMPATIBLE']);
  for(const g of groups)for(const name of g.proxies||[])assert.ok(known.has(name),`未知引用 ${name}`);
- // geo 数据走国内镜像，首启不依赖 github 直连。
- assert.ok(Array.isArray(c['geo-download-urls'])&&c['geo-download-urls'].length>=2);
- assert.ok(c['geo-download-urls'].every(u=>/^https:\/\/.+\/$/.test(u)));
+ // Concord 不再读取 geo-download-urls；geo 文件由 ensureGeoData 随包分发。
+ assert.equal(c['geo-download-urls'],undefined);
 });
 test('无 geo 数据时降级为不依赖 GEOSITE/GEOIP 的规则，组树仍完整且 GitHub/npm 走代理',()=>{
  const a='sub-00000000-0000-0000-0000-000000000001';
@@ -120,7 +119,7 @@ test('通用高性能配置：对标 Clash Verge 轻快 DNS/Sniffer、关闭 str
  assert.equal(off['unified-delay'],true);
  assert.equal(off['keep-alive-interval'],30,'吸收 FlClash TCP 长连接保活周期 30s');
  assert.equal(off['keep-alive-idle'],600,'吸收 FlClash 600s 空闲保活窗口，避免 15s 过短断链');
- assert.equal(off['global-client-fingerprint'],'chrome','吸收 FlClash 全局 chrome TLS 指纹');
+ assert.equal(off['global-client-fingerprint'],undefined,'Concord 已移除 global-client-fingerprint，避免配置告警');
  assert.deepEqual(off.profile,{'store-selected':true,'store-fake-ip':true});
  assert.equal(off.dns.enable,true);
  assert.equal(off.dns['enhanced-mode'],undefined,'普通代理模式禁止开启 fake-ip，以免污染系统真实解析');

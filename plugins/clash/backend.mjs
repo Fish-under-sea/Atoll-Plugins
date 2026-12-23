@@ -60,8 +60,9 @@ createPlugin({id:'atoll.clash',activate:async context=>{
  // 内置 geo 数据随插件分发，位于插件自己的 service 目录（与 tun-service.exe 同级）。
  const geoDir=fileURLToPath(new URL('./service',import.meta.url));
  const runtime=createRuntime({...context,tun:createTun({context,programData}),geoDir});
- const kernel=fileURLToPath(new URL('../../service/mihomo.exe',import.meta.url));
- const defaultKernel=(await stat(kernel).catch(()=>null))?.isFile()?kernel:'';
+ const kernel=fileURLToPath(new URL('../../service/concord.exe',import.meta.url));
+ const fallbackKernel=fileURLToPath(new URL('../../service/mihomo.exe',import.meta.url));
+ const defaultKernel=(await stat(kernel).catch(()=>null))?.isFile()?kernel:(await stat(fallbackKernel).catch(()=>null))?.isFile()?fallbackKernel:'';
  service=createClash({context,runtime,pluginVersion:await pluginVersion(),defaultKernel});
  // 宿主只在「随 Atoll 启动」这一次传 ATOLL_PLUGIN_AUTOSTART=1（#22）；安装、点启用、回滚
  // 与手动启动都不传 1。自启动判定放在最前面，activate 立刻返回，剩下的交给后台。
