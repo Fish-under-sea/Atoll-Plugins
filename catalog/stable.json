@@ -47,12 +47,12 @@
         "FISH",
         "Jassdingk"
       ],
-      "version": "3.1.1",
+      "version": "3.1.2",
       "hostApi": 1,
       "platform": "windows-x86_64",
-      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.1/magpie.atoll-plugin",
-      "sha256": "9f0196cd8a9c77352ca0446ee06a5664b04c20dd93b3138d3ff7fc752f37fbf5",
-      "bytes": 56785098,
+      "url": "https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.2/magpie.atoll-plugin",
+      "sha256": "840c148576fe373b5711a91399aee41d43157bbdbeac46d86207ae11aa28cc94",
+      "bytes": 56787178,
       "dependencies": [
         "Atoll >=3.0.0",
         "Node.js 24（宿主提供）"

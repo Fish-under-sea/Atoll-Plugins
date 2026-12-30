@@ -35,14 +35,14 @@
 
 每个插件独立保存配置与凭据，按需启动，不共享业务密钥。插件仓只发布插件资源，桌面安装包请前往 [Atoll](https://github.com/Fish-under-sea/Atoll) 。
 
-当前发行（以 `catalog/stable.json` 为唯一权威）：Magpie **3.1.1**、Clash **3.1.0**（内置 FlClash 同款 Concord v0.1.1+3 Rust 内核）、飞书 **3.0.1**（全部要求 Atoll ≥ 3.0.0）；详见 [3.1.1 发行说明](docs/releases/3.1.1.md) 。
+当前发行（以 `catalog/stable.json` 为唯一权威）：Magpie **3.1.2**、Clash **3.1.0**（内置 FlClash 同款 Concord v0.1.1+3 Rust 内核）、飞书 **3.0.1**（全部要求 Atoll ≥ 3.0.0）；详见 [3.1.2 发行说明](docs/releases/3.1.2.md) 。
 
 **最近版本**（仅展示最近 3 版；完整历史见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) ）
 
+- **3.1.2** · 修复 `3.1.1` 资源库页面因移除 `artifacts.js` 引发的渲染空白回归（`v0.1.8044+fish.58`），完整恢复侧栏折叠与「指令 / MCP 服务器 / 技能」三项；全站统一设置同步/导出/导入、全局搜索、内置插件简介、MCP 市场、网关密钥、断开 Agent 提示与五语种 i18n 口径并消除重复键 `console.error`，经无头 Chrome 全页实测零异常通过；Clash 保持 `3.1.0`、飞书保持 `3.0.1`。→ [说明](docs/releases/3.1.2.md)
 - **3.1.1** · Magpie 追平上游 `v0.1.8044`（`fish.57`），资源库精简为仅保留「指令 / MCP 服务器 / 技能」三项，全面移除插件市场与供应商面板中的赞助商广告与展示计数遥测，彻底剥离 Obsidian 知识库与旧 NearToken 兼容层、默认关闭 OTel，并修复打包包含 `patches/` 的膨胀缺陷，包体由 `63.2 MB` 缩至 **`54.2 MB`**（仅 28 个纯运行时文件）；Clash 保持 `3.1.0`、飞书保持 `3.0.1`。→ [说明](docs/releases/3.1.1.md)
 - **3.1.0** · Magpie 追平上游 `v0.1.7154`（`fish.56`）、启用 `packedassets,grpcnotrace` 瘦身至 124.7 MB、记忆与 Obsidian 默认关闭且未启用不写入/关闭完整擦除、移除 `Artifacts` / `Claude 插件` / `RTK` / `billion-context` / `context-mode`；Clash 内核切换为 FlClash 同款 **Concord `v0.1.1+3`**（`geoip.metadb`，包体缩至 24.8 MB）；飞书保持 `3.0.1`。→ [说明](docs/releases/3.1.0.md)
-- **3.0.1** · 液态玻璃三区统一与面板隔离优化（`v0.1.5940+fish.55`）。→ [说明](docs/releases/3.0.1.md)
-- **3.0.0 及更早** · 见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) （`docs/releases/` 历史原文全部完整保留）。
+- **3.0.1 及更早** · 见 [历史发行说明](docs/releases) 与 [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) （`docs/releases/` 历史原文全部完整保留）。
 
 > ⚠️ **3.0.0 是大版本切换**：插件 ID、数据目录、归档后缀（`.atoll-plugin`）与浏览器 SDK（`window.Atoll`）全部升级为 Atoll 3.0.0 契约，要求宿主 **Atoll ≥ 3.0.0**。从 2.x 升级时，Atoll 3.0.0 安装器会自动将既有数据目录平滑迁移并校验后接管。
 
@@ -86,7 +86,7 @@
 | --- | --- | --- |
 | 飞书 3.0.1 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.1) |
 | Clash 3.1.0 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.0/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.1.0) |
-| Magpie 3.1.1 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.1/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.1.1) |
+| Magpie 3.1.2 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.2/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.1.2) |
 
 <h2 id="packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-packages-dark.png"><img src="assets/readme/section-packages-light.png" alt="PACKAGES · npm 单包" width="100%"></picture></h2>
 
@@ -96,7 +96,7 @@
 | --- | --- | --- | --- |
 | `@fish-under-sea/atoll-plugin-feishu` | 3.0.1 | `atoll-plugin-feishu` | 含 `feishu.atoll-plugin` |
 | `@fish-under-sea/atoll-plugin-clash` | 3.1.0 | `atoll-plugin-clash` | 含 `clash.atoll-plugin` 与 concord 许可 |
-| `@fish-under-sea/atoll-plugin-magpie` | 3.1.1 | `atoll-plugin-magpie` | 含 `magpie.atoll-plugin` 与 Magpie 许可 |
+| `@fish-under-sea/atoll-plugin-magpie` | 3.1.2 | `atoll-plugin-magpie` | 含 `magpie.atoll-plugin` 与 Magpie 许可 |
 
 ```powershell
 npm install @fish-under-sea/atoll-plugin-clash@3.0.1
@@ -130,7 +130,7 @@ node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.t
 | [自编译 Magpie](plugins/magpie/tools/README.md) | 补丁清单与每一处为什么补、构建命令、版本标识、跟着上游升级时会踩的坑 |
 | [签到&探针说明](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) | 宿主提供哪些读与调用、「预装插件美化」开关怎么工作、素材为什么编进 exe |
 | [厂商素材来源](https://github.com/Fish-under-sea/magpie-checkin-relay-probe/tree/main/page/checkin/logos) | 每张厂商图的来源、裁切范围与授权状况 |
-| [发行说明](docs/releases/) | 逐版本的改动与验证；最新是 [3.1.1](docs/releases/3.1.1.md) |
+| [发行说明](docs/releases/) | 逐版本的改动与验证；最新是 [3.1.2](docs/releases/3.1.2.md) |
 | [第三方许可](THIRD_PARTY_NOTICES.md) | 随包运行时的许可与来源（mihomo 的 GPL-3.0、Magpie 的随包许可等） |
 | [README 头图维护](assets/readme/MAINTAINING.md) | 头图怎么渲染、字号与卡片尺寸的约束、哪些东西不能换 |
 
