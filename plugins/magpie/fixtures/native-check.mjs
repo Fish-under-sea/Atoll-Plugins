@@ -9,7 +9,6 @@ import {createRuntime} from '../runtime.mjs';
 import {freePort} from '../embed-proxy.mjs';
 import {preparePortableRuntime} from '../portable-runtime.mjs';
 import {checkRelay} from './relay-check.mjs';
-import {checkVault} from './vault-check.mjs';
 
 const root=process.env.ATOLL_TEST_ROOT;
 assert.ok(root&&process.env.HOME===root&&process.env.USERPROFILE===root);
@@ -133,8 +132,7 @@ try{
   console.log('PASS browser: adding self-only ancestors rejects Dock nesting; token-scoped pages render 0 calls; external network/storage/parent access remain blocked even in another embedding page');
  }else console.log('SKIP browser: set ATOLL_TEST_PLAYWRIGHT to the installed playwright module');
 
- await checkVault({data:portable.data,origin,cookie,gatewayPort:instance.gatewayPort});
- await checkRelay({origin,cookie,data:portable.data});
+ await checkRelay({origin,cookie});
  await instance.stop();assert.equal(instance.alive(),false);
  await assert.rejects(fetch(origin+'/',{signal:AbortSignal.timeout(1000)}));
  instance=await runtime.start({executable:process.env.ATOLL_TEST_MAGPIE,port,gatewayPort});

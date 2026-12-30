@@ -15,12 +15,12 @@ export const DEFAULT_GATEWAY_PORT=3426;
 // 只当没有设置。
 export async function readMagpiePrefs(data){
  let raw;
- try{raw=await fs.readFile(path.join(data,'settings.json'),'utf8')}catch{return {lan:false,port:0,obsidianEnabled:false}}
+ try{raw=await fs.readFile(path.join(data,'settings.json'),'utf8')}catch{return {lan:false,port:0}}
  let json;
- try{json=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{return {lan:false,port:0,obsidianEnabled:false}}
- if(!json||typeof json!=='object'||Array.isArray(json))return {lan:false,port:0,obsidianEnabled:false};
+ try{json=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{return {lan:false,port:0}}
+ if(!json||typeof json!=='object'||Array.isArray(json))return {lan:false,port:0};
  const port=Number.isInteger(json.port)&&json.port>=1024&&json.port<=65535?json.port:0;
- return {lan:json.lan===true,port,obsidianEnabled:json.fishObsidianEnabled===true};
+ return {lan:json.lan===true,port};
 }
 
 // gatewayHost 是 MAGPIE_ADDR 的主机部分：共享时绑全网卡（含回环，Dock 内部

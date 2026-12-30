@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import {once} from 'node:events';
-import fs from 'node:fs/promises';
-import path from 'node:path';
 
 // 真实网关接合成多级 URL；静默阶段只在客户端确实收到保活后结束。
-export async function checkRelay({origin,cookie,data}){
+export async function checkRelay({origin,cookie}){
  let finish,requests=0;const seen=[];
  const up=http.createServer(async(req,res)=>{
   const chunks=[];for await(const chunk of req)chunks.push(chunk);
@@ -43,15 +41,6 @@ export async function checkRelay({origin,cookie,data}){
   const served=await (await fetch(settings.gateway+'/v1/models')).json();
   const ids=(served.data||[]).map(m=>m.id);
   assert.deepEqual(ids,['relay-fixture/fixture-model'],'gateway must serve only the fixture provider, got '+ids.slice(0,5).join(', '));
-  if(data){
-   const cfg=JSON.parse(await fs.readFile(path.join(data,'fish-obsidian-connection.json'),'utf8'));
-   const headers={authorization:`Bearer ${cfg.token}`,'content-type':'application/json'};
-   const models=await (await fetch(new URL('/models',cfg.url),{headers})).json();
-   assert.ok(models.models.some(m=>m.id==='relay-fixture/fixture-model'));
-   const chatReply=await fetch(new URL('/chat',cfg.url),{method:'POST',headers,body:JSON.stringify({model:'relay-fixture/fixture-model',messages:[{role:'user',content:'vault-chat-fixture'}]}),signal:AbortSignal.timeout(15000)});
-   assert.equal(chatReply.status,200);assert.equal(await chatReply.text(),'fixture-chat-response');
-   console.log('PASS Obsidian chat: paired desktop model list and real native gateway streaming through a local synthetic provider; no paid API');
-  }
   const response=await fetch(settings.gateway+'/v1/responses',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:'relay-fixture/fixture-model',input:'fixture only',stream:true}),signal:AbortSignal.timeout(120000)});
   // Never await the entire successful stream just to format an assertion:
   // the synthetic upstream ends only after this reader receives keepalives.

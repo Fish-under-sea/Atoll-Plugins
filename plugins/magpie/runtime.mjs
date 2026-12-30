@@ -6,9 +6,6 @@ import {embedProxy,freePort} from './embed-proxy.mjs';
 import {available,startChild} from '../../shared/child.mjs';
 import {magpieEnvironment} from './environment.mjs';
 import {preparePortableRuntime} from './portable-runtime.mjs';
-import {prepareKnowledgeVault,deployObsidianPlugin,eraseObsidianIntegration} from './knowledge-vault.mjs';
-import {registerObsidianVault,unregisterObsidianVault,openObsidianUri} from './obsidian.mjs';
-import {startObsidianBridge} from './obsidian-bridge.mjs';
 import {gatewayAddr,gatewayHost,gatewayPortCandidates,readMagpiePrefs} from './network.mjs';
 import {registerBuiltinPlugins,normalizePageTitles} from './page-seed.mjs';
 import {ensurePreinstallState,preinstallEnabled,seedPreinstalled} from './preinstall.mjs';
@@ -154,7 +151,7 @@ async function gatewayPortFor({configured,prefs,port,upstreamPort}){
  }
  return {port:0,fellBack:false};
 }
-export function createRuntime(context,{sourceVault='',connectObsidian=false,dockTheme=null,onGlassState=null}={}){
+export function createRuntime(context,{dockTheme=null,onGlassState=null}={}){
  return {async start({executable,port,gatewayPort,signal,onPhase=()=>{}}){
   // 阶段名只用于失败记录与页面进度，内部记住最后一个是哪一段。
   let phase=null;const track=value=>{phase=value;onPhase(value)};
@@ -178,38 +175,21 @@ export function createRuntime(context,{sourceVault='',connectObsidian=false,dock
    // 之后几十秒的复制、页面同步、就绪等待期间端口一直在手，别的实例抢不走，也就
    // 不会出现「magpie 已经拉起来，最后一步绑端口失败再被回滚」。
    // key 传进代理：它在转发时补鉴权 cookie，Dock 的跨站 iframe 里页面资源才不会 401。
-  // 知识库根要到 prepareKnowledgeVault 之后才知道，而代理先于它建好：
-  // 用 getter 读，请求到达时它已经就绪；空串表示「还没准备好」，那时不接管本库链接。
-  let knowledgeRoot='';
- const proxy=await embedProxy({port,upstreamPort,key,signal,openFolder:context.openFolder,
-  chooseFolder:typeof context.dialogs?.chooseFolder==='function'?options=>context.dialogs.chooseFolder(options):null,
-  obsidian:{root:()=>knowledgeRoot,open:uri=>openObsidianUri(uri)},dockTheme,onGlassState});
+  const proxy=await embedProxy({port,upstreamPort,key,signal,openFolder:context.openFolder,
+   chooseFolder:typeof context.dialogs?.chooseFolder==='function'?options=>context.dialogs.chooseFolder(options):null,
+   dockTheme,onGlassState});
 	// #30：listeningPort / fellBack 要留到 return 那一行用，声明必须在 try 外面——
 	// 之前写在 try 里，启动成功时 return 反而抛 ReferenceError，插件永远报服务异常。
-	let portable,child,bridge,knowledge,listeningPort=0,fellBack=false;
+	let portable,child,listeningPort=0,fellBack=false;
    try{
     signal?.throwIfAborted();
     // web --addr 仅设置管理页；模型网关需独立地址。
     portable=await preparePortableRuntime(executable,credentials,{signal,onPhase:track});
+    // 清理早期版本遗留的 Obsidian 桥接连接文件，不碰任何用户笔记目录。
+    await fs.rm(path.join(portable.data,'fish-obsidian-connection.json'),{force:true}).catch(()=>{});
     // 共享时绑全网卡：MAGPIE_ADDR 一旦钉住回环，Magpie 自己不会放开绑定，局域网
     // 共享开关就不生效（internal/gateway/lan.go 的 pinnedHost / LANURLs）。
     const prefs=await readMagpiePrefs(portable.data);
-    const obsidianEnabled=prefs.obsidianEnabled===true;
-    if(obsidianEnabled){
-     try{
-      knowledge=await prepareKnowledgeVault({data:portable.data,sourceVault,signal,onPhase:()=>track('prepare-data')});
-      knowledgeRoot=knowledge.root;
-      await deployObsidianPlugin(knowledge.root);
-     }catch(error){if(error.name==='AbortError')throw error;throw Object.assign(serviceError('DATA_MIGRATION_FAILED'),{cause:error})}
-     // A missing or busy Obsidian never prevents the model gateway from starting.
-     // Register without opening a window; the user opens the new vault explicitly.
-     if(connectObsidian)try{knowledge.obsidian=await registerObsidianVault(knowledge.root)}catch(error){knowledge.obsidian={registered:false,reason:error.message}}
-    }else{
-     knowledgeRoot='';
-     // Idempotent cleanup of any previously created Obsidian integration files/registration.
-     await eraseObsidianIntegration({data:portable.data,unregister:unregisterObsidianVault}).catch(()=>{});
-     knowledge={enabled:false};
-    }
     // #30：不论是否共享都走同一套固定候选——共享只改绑定范围，不改端口值。
     const listening=await gatewayPortFor({configured:gatewayPort,prefs,port,upstreamPort});
     listeningPort=listening.port;
@@ -252,17 +232,14 @@ export function createRuntime(context,{sourceVault='',connectObsidian=false,dock
      });
     }catch(error){throw spawnFailure(error)}
     signal?.throwIfAborted();
-    if(obsidianEnabled)bridge=await startObsidianBridge({data:portable.data,upstreamPort,key});
-    signal?.throwIfAborted();
    }catch(error){
-    if(bridge)try{await bridge.stop()}catch{}
     // 启动失败要把已占住的端口和已拉起的子进程一起还回去，不留半套。
     try{await proxy.stop()}catch{}
     if(child)try{await child.stop()}catch{}
     throw error;
    }
    // #30：把实际监听的网关端口回给上层，它写回配置后下次启动就能复用同一个端口。
-   return {alive:child.alive,url,upstreamPort,gatewayPort:listeningPort,gatewayPortFellBack:fellBack,runtime:{executable:portable.executable,sha256:portable.sha256,knowledge},async stop(){try{await bridge?.stop()}finally{try{await proxy.stop()}finally{await child.stop()}}}};
+   return {alive:child.alive,url,upstreamPort,gatewayPort:listeningPort,gatewayPortFellBack:fellBack,runtime:{executable:portable.executable,sha256:portable.sha256},async stop(){try{await proxy.stop()}finally{await child.stop()}}};
   }catch(error){
    if(error?.name!=='AbortError')await recordGatewayError(context.dataDirectory,{error,phase,port});
    throw error;

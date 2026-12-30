@@ -67,7 +67,7 @@ if (-not (Test-Path (Join-Path $Goroot 'bin\go.exe'))) { throw "找不到 Go 工
 $env:GOROOT = $Goroot
 $env:PATH = "$Goroot\bin;$env:PATH"
 $env:GOPATH = if ($CacheRoot) { Join-Path $CacheRoot 'gopath' } else { Join-Path $T 'go-path' }
-$env:GOMODCACHE = Join-Path $env:GOPATH 'pkg\mod'
+if (-not $env:GOMODCACHE) { $env:GOMODCACHE = Join-Path $env:GOPATH 'pkg\mod' }
 $env:GOCACHE = if ($CacheRoot) { Join-Path $CacheRoot 'cache' } else { Join-Path $T 'go-cache' }
 # 本机 %TEMP% 对受限进程不可写（mkdir Access is denied），go build 的工作目录必须落在工作区里。
 $env:GOTMPDIR = if ($CacheRoot) { Join-Path $CacheRoot 'tmp' } else { Join-Path $T 'go-tmp' }
@@ -121,15 +121,12 @@ Write-Host "== 1/3 winres（图标 / DPI 清单 / 版本资源）"
     --file-version "$FileVersion" --product-version "$FileVersion"
   if ($LASTEXITCODE -ne 0) { throw "winres 失败（exit $LASTEXITCODE）" }
 
-  Write-Host "== 2/3 launcher .com（终端 magpie 命令的等待器，被主 exe embed）"
-  & go build -trimpath -ldflags '-s -w' -o internal/update/launcher-amd64.com ./internal/update/launcher
-  if ($LASTEXITCODE -ne 0) { throw "launcher 构建失败（exit $LASTEXITCODE）" }
-
-  # 上游 v0.1.7xxx 起提供 assetpack/datapack/chatpack 与 packedassets,grpcnotrace，
-  # 将 UI 与静态数据压成 Zstandard/gzip 嵌入，大幅降低 exe 体积以控制在宿主 128 MiB 单文件上限内。
-  $buildTags = 'production,comlauncher'
+  # Atoll 仅通过 `magpie.exe web --addr ... --no-open` 启动，不安装到系统 PATH、也不需要
+  # 独立的终端等待器 magpie.com（省略 comlauncher 可省 1.81 MB）；同时以 atoll_noartifacts
+  # 跳过已移除 Artifacts 功能的离岸 JS/字体嵌入（仅保留 README 用 mermaid.js.gz，再省 ~2.5 MB）。
+  $buildTags = 'production,atoll_noartifacts'
   if (Test-Path (Join-Path $Upstream 'build\assetpack')) {
-    Write-Host "== 2b/3 assets-pack（压缩 UI / 数据 / chat 资源）"
+    Write-Host "== 2/3 assets-pack（压缩 UI / 数据 / chat 资源）"
     & go run ./build/assetpack internal/gui/assets internal/gui/assets.zip
     if ($LASTEXITCODE -ne 0) { throw "assetpack 失败（exit $LASTEXITCODE）" }
     if (Test-Path (Join-Path $Upstream 'build\datapack')) {
@@ -140,15 +137,45 @@ Write-Host "== 1/3 winres（图标 / DPI 清单 / 版本资源）"
       & go run ./build/chatpack internal/gateway/chatpage/chat-demo-v0.1.1.zip internal/gateway/chatpage/chat-demo.packed.zip
       if ($LASTEXITCODE -ne 0) { throw "chatpack 失败（exit $LASTEXITCODE）" }
     }
-    $buildTags = 'production,comlauncher,packedassets,grpcnotrace'
+    $buildTags = 'production,packedassets,grpcnotrace,atoll_noartifacts'
+  }
+
+  # 上游 v0.1.8xxx 起提供 build/leandeps.sh 等价机制：把 Wails 复制到临时 .leandeps，
+  # 去掉会触发 reflect.MethodByName 保留全量导出方法的 getMethods，单 exe 立减 ~10-15 MB。
+  $modfileArgs = @()
+  $leanDir = Join-Path $Upstream '.leandeps'
+  if (Test-Path (Join-Path $Upstream 'build\leandeps.sh')) {
+    Write-Host "== 2c/3 leandeps（剥离 Wails reflect 死方法保留，减重 ~10+ MB）"
+    $wailsSrc = (& go list -m -f '{{.Dir}}' github.com/wailsapp/wails/v3).Trim()
+    if (-not $wailsSrc -or -not (Test-Path $wailsSrc)) {
+      & go mod download github.com/wailsapp/wails/v3 | Out-Null
+      $wailsSrc = (& go list -m -f '{{.Dir}}' github.com/wailsapp/wails/v3).Trim()
+    }
+    if (-not $wailsSrc -or -not (Test-Path $wailsSrc)) { throw "leandeps: 找不到 Wails 模块目录" }
+    if (Test-Path $leanDir) { Remove-Item $leanDir -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $leanDir | Out-Null
+    Copy-Item -Path $wailsSrc -Destination (Join-Path $leanDir 'wails') -Recurse -Force
+    Get-ChildItem (Join-Path $leanDir 'wails') -Recurse -File | ForEach-Object { $_.IsReadOnly = $false }
+    $bindFile = Join-Path $leanDir 'wails\pkg\application\bindings.go'
+    $bindText = Get-Content $bindFile -Raw
+    $needle = 'func getMethods(value any) ([]*BoundMethod, error) {'
+    if (-not $bindText.Contains($needle)) { throw "leandeps: $bindFile 签名变化，请核对上游 build/leandeps.sh" }
+    $stub = "// magpie (build/leandeps.sh): magpie binds no services, and reflect`n// here keeps every exported method of every type in the binary.`nfunc getMethods(value any) ([]*BoundMethod, error) {`n`treturn nil, fmt.Errorf(`"this build of magpie binds no services: %T`", value)`n}`n`nfunc getMethodsReflect(value any) ([]*BoundMethod, error) {"
+    $bindText = $bindText.Replace($needle, $stub)
+    [IO.File]::WriteAllText($bindFile, $bindText, (New-Object System.Text.UTF8Encoding($false)))
+    Copy-Item (Join-Path $Upstream 'go.mod') (Join-Path $leanDir 'go.mod') -Force
+    Copy-Item (Join-Path $Upstream 'go.sum') (Join-Path $leanDir 'go.sum') -Force
+    Add-Content (Join-Path $leanDir 'go.mod') "`nreplace github.com/wailsapp/wails/v3 => ./.leandeps/wails" -Encoding utf8
+    $modfileArgs = @("-modfile=$($leanDir)\go.mod")
   }
 
   Write-Host "== 3/3 主 exe（-tags $buildTags，windowsgui）"
-  & go build -tags $buildTags -trimpath `
-    -ldflags "-s -w -X main.version=$VersionTag -H windowsgui" -o $Out .
+  & go build @modfileArgs -tags $buildTags -trimpath `
+    -ldflags "-s -w -X runtime.godebugDefault=profstackdepth=20 -X main.version=$VersionTag -H windowsgui" -o $Out .
   if ($LASTEXITCODE -ne 0) { throw "主 exe 构建失败（exit $LASTEXITCODE）" }
 }
 finally {
+  Remove-Item (Join-Path $Upstream '.leandeps') -Recurse -Force -ErrorAction SilentlyContinue
   Remove-Item (Join-Path $Upstream 'rsrc_windows_*.syso') -Force -ErrorAction SilentlyContinue
   Remove-Item (Join-Path $Upstream 'internal/update/launcher-*.com') -Force -ErrorAction SilentlyContinue
   Remove-Item (Join-Path $Upstream 'internal/gui/assets.zip') -Force -ErrorAction SilentlyContinue

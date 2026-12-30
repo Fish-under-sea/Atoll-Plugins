@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {build,archive} from './build-release.mjs';
 import {buildNpmPackages} from './build-npm-packages.mjs';
 import {verifyArchive,verifyRelease} from './verify-release.mjs';
@@ -30,4 +31,23 @@ test('包内 ES 模块语法错误在发行校验阶段被拒绝',()=>{
  }
  const result=build({out:path.join(root,'build'),sdk,only:'feishu'});
  assert.throws(()=>verifyArchive(archive(path.join(root,'build/staged/feishu'))),/语法错误/);
+});
+
+test('Magpie 发行包混入 patches/tools/fixtures 等非运行时目录时被校验拒绝',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'atoll-verify-magpie-')),sdk=path.join(root,'sdk');
+ for(const name of ['node/plugin.mjs','browser/bridge.js']){
+  const file=path.join(sdk,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,'export const ok = true;\n');
+ }
+ const magpie=path.join(root,'magpie.exe');fs.writeFileSync(magpie,'synthetic-binary');
+ const result=build({out:path.join(root,'build'),sdk,magpie,only:'magpie',version:'3.1.1'});
+ assert.equal(verifyRelease({dist:result.dist}).plugins[0].id,'atoll.magpie');
+ const staged=path.join(root,'build/staged/magpie');
+ const leak=path.join(staged,'plugins/magpie/patches/leak.patch');
+ fs.mkdirSync(path.dirname(leak),{recursive:true});
+ fs.writeFileSync(leak,'leaked patch');
+ const manifestPath=path.join(staged,'plugin.json');
+ const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
+ manifest.files['plugins/magpie/patches/leak.patch']=createHash('sha256').update('leaked patch').digest('hex');
+ fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
+ assert.throws(()=>verifyArchive(archive(staged)),/非运行时目录/);
 });

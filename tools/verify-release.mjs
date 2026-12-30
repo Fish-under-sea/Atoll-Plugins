@@ -6,7 +6,6 @@ import {inflateRawSync} from 'node:zlib';
 import {spawnSync} from 'node:child_process';
 import {crc32} from './crc32.mjs';
 import {fileURLToPath} from 'node:url';
-import {obsidianResources} from '../plugins/magpie/knowledge-vault.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const check=(condition,message)=>{if(!condition)throw Error(message)};
 // 摘要只能证明包没被改动，证明不了包内的 ES 模块能解析。2.3.8 的 SDK 快照把
@@ -77,11 +76,9 @@ export function verifyArchive(bytes) {
  }[manifest.id];
  if(required)check(files.has(required),`服务入口缺失：${required}`);
  if(manifest.id==='atoll.magpie'){
-  const base='plugins/magpie/obsidian-plugin/';
-  for(const name of obsidianResources)check(files.has(base+name),`Obsidian 插件入口缺失：${name}`);
-  const obsidian=JSON.parse(files.get(base+'manifest.json').toString('utf8'));
-  check(obsidian.id==='atoll-magpie-memory'&&obsidian.isDesktopOnly===true&&/^\d+\.\d+\.\d+$/.test(obsidian.version),'Obsidian 插件清单无效');
-  for(const name of files.keys())if(name.startsWith(base))check(obsidianResources.includes(name.slice(base.length)),'Obsidian 发行资源不在白名单');
+  for(const forbidden of ['plugins/magpie/patches/','plugins/magpie/tools/','plugins/magpie/fixtures/','plugins/magpie/obsidian-plugin/']){
+   for(const name of files.keys())check(!name.startsWith(forbidden),`Magpie 发行包不应包含非运行时目录：${name}`);
+  }
  }
  return {id:manifest.id,version:manifest.version,files:files.size,bytes:bytes.length,sha256:hash(bytes)};
 }

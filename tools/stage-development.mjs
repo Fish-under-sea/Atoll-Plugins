@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {obsidianResources} from '../plugins/magpie/knowledge-vault.mjs';
 const repository=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 // 发行与开发暂存共用当前插件清单，不注册退役插件。
@@ -37,14 +36,13 @@ export function stage({out,sdk,magpie,mihomo,concord,only,include}={}){
   for(const item of fs.readdirSync(path.join(repository,'plugins',key),{withFileTypes:true})){
    const source=path.join(repository,'plugins',key,item.name),target=path.join(root,'plugins',key,item.name);
    // 插件目录允许子目录（例如 Clash 的 service/tun-service.exe）；构建期 .cs 源码不进包。
-   // 以点开头的目录是本地构建缓存（magpie 的 .tools 里有 Go 工具链与模块缓存，上万文件
-   // 且含链接），不进包，否则 copyDir 会撞上非普通文件而中止。
-   if(key==='magpie'&&item.name==='obsidian-plugin'&&item.isDirectory()){
-    // Desktop Obsidian release files only. No npm dependencies, pairing data,
-    // dev fixtures or user vaults may hitch a ride in the Atoll archive.
-    for(const name of obsidianResources)copy(path.join(source,name),path.join(target,name));
-   }else if(item.isDirectory()&&!item.name.startsWith('.'))copyDir(source,target);
-   else if(item.isFile()&&!item.name.includes('.test.')&&item.name!=='stage.mjs'&&!item.name.endsWith('.cs'))copy(source,target);
+   // 以点开头的目录是本地构建缓存（magpie 的 .tools 里有 Go 工具链与模块缓存），不进包；
+   // Magpie 的源码补丁、构建工具与回归夹具（patches/、tools/、fixtures/）仅用于研发与编译，
+   // 严禁打进 .atoll-plugin 发行包。
+   const nonRuntimeMagpieDirs=new Set(['patches','tools','fixtures','obsidian-plugin']);
+   if(item.isDirectory()){
+    if(!item.name.startsWith('.')&&!(key==='magpie'&&nonRuntimeMagpieDirs.has(item.name)))copyDir(source,target);
+   }else if(item.isFile()&&!item.name.includes('.test.')&&item.name!=='stage.mjs'&&!item.name.endsWith('.cs'))copy(source,target);
   }
   // Magpie 的内置插件（签到&探针、破甲）不随包分发目录：它们以 npm spec 写进
   // magpie 的 plugins.json（page-seed.mjs），首装与更新都走 magpie 自己的更新

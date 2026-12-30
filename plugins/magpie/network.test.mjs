@@ -11,29 +11,29 @@ async function dataWith(contents){
  return root;
 }
 
-test('没有设置文件时按未共享、没有保存端口、Obsidian 默认关闭处理',async()=>{
- assert.deepEqual(await readMagpiePrefs(await dataWith()),{lan:false,port:0,obsidianEnabled:false});
+test('没有设置文件时按未共享、没有保存端口处理',async()=>{
+ assert.deepEqual(await readMagpiePrefs(await dataWith()),{lan:false,port:0});
 });
 
-test('读到 lan、保存的端口与 Obsidian 总控开关，带 BOM 的设置也能读',async()=>{
- const root=await dataWith('\uFEFF'+JSON.stringify({lan:true,port:3480,theme:'dark',fishObsidianEnabled:true}));
- assert.deepEqual(await readMagpiePrefs(root),{lan:true,port:3480,obsidianEnabled:true});
+test('读到 lan 与保存的端口，带 BOM 的设置也能读',async()=>{
+ const root=await dataWith('\uFEFF'+JSON.stringify({lan:true,port:3480,theme:'dark'}));
+ assert.deepEqual(await readMagpiePrefs(root),{lan:true,port:3480});
 });
 
-test('lan 与 obsidianEnabled 只看布尔真值，端口越界或非整数按没有处理',async()=>{
+test('lan 只看布尔真值，端口越界或非整数按没有处理',async()=>{
  for(const [body,want] of [
-  [{lan:'true',port:3480,fishObsidianEnabled:'true'},{lan:false,port:3480,obsidianEnabled:false}],
-  [{lan:1,fishObsidianEnabled:1},{lan:false,port:0,obsidianEnabled:false}],
-  [{lan:true,port:80},{lan:true,port:0,obsidianEnabled:false}],
-  [{lan:true,port:70000},{lan:true,port:0,obsidianEnabled:false}],
-  [{lan:true,port:'3480'},{lan:true,port:0,obsidianEnabled:false}],
-  [[],{lan:false,port:0,obsidianEnabled:false}],
-  [null,{lan:false,port:0,obsidianEnabled:false}],
+  [{lan:'true',port:3480},{lan:false,port:3480}],
+  [{lan:1},{lan:false,port:0}],
+  [{lan:true,port:80},{lan:true,port:0}],
+  [{lan:true,port:70000},{lan:true,port:0}],
+  [{lan:true,port:'3480'},{lan:true,port:0}],
+  [[],{lan:false,port:0}],
+  [null,{lan:false,port:0}],
  ])assert.deepEqual(await readMagpiePrefs(await dataWith(JSON.stringify(body))),want,JSON.stringify(body));
 });
 
 test('设置文件损坏时退回默认，不抛错',async()=>{
- assert.deepEqual(await readMagpiePrefs(await dataWith('{not json')),{lan:false,port:0,obsidianEnabled:false});
+ assert.deepEqual(await readMagpiePrefs(await dataWith('{not json')),{lan:false,port:0});
 });
 
 test('绑定范围只由共享开关决定',()=>{

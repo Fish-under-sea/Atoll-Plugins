@@ -41,6 +41,9 @@ test('单独发布 Magpie 补丁，清单和目录版本一致',()=>{
  assert.match(result.plugins[0].url,/\/v3\.0\.1\/magpie\.atoll-plugin$/);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'out/staged/magpie/plugin.json')));
  assert.equal(manifest.version,'3.0.1');assert.ok(manifest.files['plugins/magpie/environment.mjs']);
+ for(const prefix of ['plugins/magpie/patches/','plugins/magpie/tools/','plugins/magpie/fixtures/','plugins/magpie/obsidian-plugin/']){
+  assert.equal(Object.keys(manifest.files).some(name=>name.startsWith(prefix)),false,`Magpie 包不应包含非运行时目录 ${prefix}`);
+ }
  assert.ok(manifest.capabilities.includes('dialogs'));
  assert.deepEqual(fs.readdirSync(result.dist).sort(),['SHA256SUMS.txt','magpie.atoll-plugin','stable.json']);
  assert.deepEqual(fs.readdirSync(path.join(root,'out/staged')).sort(),['development.json','magpie']);
