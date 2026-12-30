@@ -35,14 +35,14 @@ This repository hosts the three official plugins for Atoll along with configurat
 
 Each plugin stores its configuration and credentials in an isolated namespace (`~/.atoll/.atoll-plugin-*`), starts on demand, and never shares secrets across plugins. This repository publishes plugin packages only; desktop installers live in [Atoll](https://github.com/Fish-under-sea/Atoll).
 
-Current release (`catalog/stable.json` is the single source of truth): Magpie **3.1.0**, Clash **3.1.0** (bundles FlClash's Concord v0.1.1+3 Rust core), and Feishu **3.0.1** (all require Atoll ≥ 3.0.0); see [3.1.0 Release Notes](docs/releases/3.1.0.md).
+Current release (`catalog/stable.json` is the single source of truth): Magpie **3.1.1**, Clash **3.1.0** (bundles FlClash's Concord v0.1.1+3 Rust core), and Feishu **3.0.1** (all require Atoll ≥ 3.0.0); see [3.1.1 Release Notes](docs/releases/3.1.1.md).
 
 **Recent Releases** (showing the latest 3 releases; full history in [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases))
 
+- **3.1.1** · Magpie synced to upstream `v0.1.8044` (`fish.57`), Library slimmed down to only **Instructions / MCP servers / Skills**, all sponsor/partner ads and telemetry removed from Plugins Discover & Provider catalog, custom Obsidian Knowledge Vault & legacy NearToken host layer removed, OTel disabled by default, and packaging bloat fixed (`patches/`/`tools/`/`fixtures/` excluded), shrinking `magpie.atoll-plugin` from `63.2 MB` to **`54.2 MB`** (28 runtime files); Clash stays `3.1.0` and Feishu stays `3.0.1`. → [Notes](docs/releases/3.1.1.md)
 - **3.1.0** · Magpie synced to upstream `v0.1.7154` (`fish.56`) with `packedassets,grpcnotrace` (124.7 MB exe), memory & Obsidian disabled by default (no writes while off, full managed cleanup on disable), and removal of `Artifacts`, `Claude plugins`, `RTK`, `billion-context`, and `context-mode`; Clash switched to FlClash's **Concord `v0.1.1+3`** Rust core (`geoip.metadb`, 24.8 MB archive); Feishu remains `3.0.1`. → [Notes](docs/releases/3.1.0.md)
 - **3.0.1** · Liquid glass 3-zone polish & sheet isolation (`v0.1.5940+fish.55`). → [Notes](docs/releases/3.0.1.md)
-- **3.0.0** · Atoll 3.0.0 rebrand & unified release (`atoll.*`, `.atoll-plugin`, `window.Atoll`, Magpie `v0.1.5940+fish.54`, `AtollClashTun`). → [Notes](docs/releases/3.0.0.md)
-- **2.5.3 and earlier** · See [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) (all historical release notes in `docs/releases/` remain intact).
+- **3.0.0 and earlier** · See [Release Notes](docs/releases) and [GitHub Releases](https://github.com/Fish-under-sea/Atoll-Plugins/releases) (all historical release notes in `docs/releases/` remain intact).
 
 > ⚠️ **3.0.0 is a major contract upgrade**: Official plugin IDs, data directories, `.atoll-plugin` archives, and the `window.Atoll` browser SDK require **Atoll ≥ 3.0.0**. When upgrading from 2.x, the Atoll 3.0.0 installer automatically migrates and verifies your existing data directories.
 
@@ -62,7 +62,7 @@ Desktop proxy controller built on FlClash's Rust core **Concord (`v0.1.1+3`)** w
 
 ### Magpie Gateway
 
-Standalone multi-model API gateway and native desktop console for providers, API keys, smart routing groups, and usage analytics, paired with a built-in Obsidian Knowledge Vault Memory Agent (`atoll-magpie-memory`) connecting local coding agents. Admin UI, model gateway, and Atoll embed proxy each run on dedicated loopback ports and share the Atoll card's autostart switch. Supports four-region 360° Fresnel liquid glass, Atoll theme/glass follow, custom wallpapers, and multi-level font tinting. Built-in extension pages ("Check-in & Relay Probe" and "Purge") are registered as npm specs and updated by Magpie itself. Authors: FISH, Jassdingk.
+Standalone multi-model API gateway and native desktop console for providers, API keys, smart routing groups, usage analytics, and a streamlined Library (Instructions, MCP servers, and Skills) connecting local coding agents. Admin UI, model gateway, and Atoll embed proxy each run on dedicated loopback ports and share the Atoll card's autostart switch. Supports four-region 360° Fresnel liquid glass, Atoll theme/glass follow, custom wallpapers, and multi-level font tinting. Built-in extension pages ("Check-in & Relay Probe" and "Purge") are registered as npm specs and updated by Magpie itself. Authors: FISH, Jassdingk.
 
 <p align="center"><img src="assets/readme/magpie.png" width="760" alt="Magpie Gateway Plugin UI"></p>
 
@@ -85,8 +85,8 @@ Check your host version first: all 3.0.1 plugins (Feishu 3.0.1, Clash 3.0.1, Mag
 | Plugin | GitHub Archive | npm Single Package |
 | --- | --- | --- |
 | Feishu 3.0.1 | [`feishu.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/feishu.atoll-plugin) | [`@fish-under-sea/atoll-plugin-feishu`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-feishu/v/3.0.1) |
-| Clash 3.0.1 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.0.1) |
-| Magpie 3.0.1 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.0.1/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.0.1) |
+| Clash 3.1.0 | [`clash.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.0/clash.atoll-plugin) | [`@fish-under-sea/atoll-plugin-clash`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-clash/v/3.1.0) |
+| Magpie 3.1.1 | [`magpie.atoll-plugin`](https://github.com/Fish-under-sea/Atoll-Plugins/releases/download/v3.1.1/magpie.atoll-plugin) | [`@fish-under-sea/atoll-plugin-magpie`](https://www.npmjs.com/package/@fish-under-sea/atoll-plugin-magpie/v/3.1.1) |
 
 <h2 id="packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-packages-dark.png"><img src="assets/readme/section-packages-light.png" alt="PACKAGES" width="100%"></picture></h2>
 
@@ -95,8 +95,8 @@ Each npm package contains a single verified `.atoll-plugin` archive and its copy
 | npm Package | Version | CLI bin | Notes |
 | --- | --- | --- | --- |
 | `@fish-under-sea/atoll-plugin-feishu` | 3.0.1 | `atoll-plugin-feishu` | Bundles `feishu.atoll-plugin` |
-| `@fish-under-sea/atoll-plugin-clash` | 3.0.1 | `atoll-plugin-clash` | Bundles `clash.atoll-plugin` & mihomo license |
-| `@fish-under-sea/atoll-plugin-magpie` | 3.0.1 | `atoll-plugin-magpie` | Bundles `magpie.atoll-plugin` & Magpie license |
+| `@fish-under-sea/atoll-plugin-clash` | 3.1.0 | `atoll-plugin-clash` | Bundles `clash.atoll-plugin` & concord license |
+| `@fish-under-sea/atoll-plugin-magpie` | 3.1.1 | `atoll-plugin-magpie` | Bundles `magpie.atoll-plugin` & Magpie license |
 
 ```powershell
 npm install @fish-under-sea/atoll-plugin-clash@3.0.1
@@ -113,7 +113,7 @@ Requires Node.js 24 and the SDK from a sibling `Atoll` checkout. Use separate ou
 node tools/stage-development.mjs --out C:/work/preview-plugins --sdk ../Atoll/sdk --magpie C:/work/runtimes/magpie.exe --mihomo C:/work/runtimes/mihomo.exe
 node tools/build-release.mjs --out C:/work/release-3.0.0 --sdk ../Atoll/sdk --magpie C:/work/runtimes/magpie.exe --mihomo C:/work/runtimes/mihomo.exe --version 3.0.0
 node tools/build-npm-packages.mjs --dist C:/work/release-3.0.0/dist --out C:/work/npm-plugin-packages-3.0.0
-node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.test.mjs' 'plugins/magpie/*.test.mjs' 'shared/*.test.mjs' 'tools/*.test.mjs' 'plugins/magpie/obsidian-plugin/*.test.cjs'
+node --test --test-isolation=none 'plugins/feishu/*.test.mjs' 'plugins/clash/*.test.mjs' 'plugins/magpie/*.test.mjs' 'shared/*.test.mjs' 'tools/*.test.mjs'
 ```
 
 ### Documentation
@@ -130,7 +130,7 @@ Reference docs live alongside code (currently written in Chinese):
 | [Self-Built Magpie Guide](plugins/magpie/tools/README.md) | Patch manifest, build commands, version tags, and upstream rebase notes |
 | [Check-in & Relay Probe](https://github.com/Fish-under-sea/magpie-checkin-relay-probe) | Host read/call bridge, preinstalled plugin styling switch, and embedded logos |
 | [Provider Logo Sources](https://github.com/Fish-under-sea/magpie-checkin-relay-probe/tree/main/page/checkin/logos) | Attribution, cropping, and licensing for each vendor asset |
-| [Release Notes](docs/releases/) | Per-version changelogs and verification records; latest is [3.0.1](docs/releases/3.0.1.md) |
+| [Release Notes](docs/releases/) | Per-version changelogs and verification records; latest is [3.1.1](docs/releases/3.1.1.md) |
 | [Third-Party Notices](THIRD_PARTY_NOTICES.md) | Licenses and checksums for bundled runtimes (mihomo GPL-3.0, Magpie MIT, etc.) |
 | [README Header Maintenance](assets/readme/MAINTAINING.md) | Header rendering pipeline, typography constraints, and asset rules |
 
